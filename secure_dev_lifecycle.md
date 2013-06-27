@@ -9,7 +9,7 @@ This document describes the SDL (Security Development Lifecycle) which will fit 
 
 # Every iteration practices
 
-The first category consists of the SDL requirements that are essential to security [^sullivan-blackhat] [^ms-sdl]
+The first category consists of the SDL requirements that are essential to security (see the presentation of Sullivan Bryan[^sullivan-blackhat] or the ms-sdl[^ms-sdl])
 
 * Run static code analysis tools per build
 * Define a list of approved tools and associated security checks
