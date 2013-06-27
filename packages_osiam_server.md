@@ -10,7 +10,7 @@ This document is in an early state, it is more likely to get transformed into a 
 * org.osiam.dao - Data Access Objects
 * org.osiam.resources - resource server specific packages and a description how to manage resources
 * org.osiam.resources.provisioning - classes to generate entities from scim schema
-* org.osiam.resources.controller - html api
+* org.osiam.resources.controller - controller classes to offer the http api
 * org.osiam.resources.exceptions - exceptions, exception handler, ...
 * org.osiam.resources.scim - scim schema
 * org.osiam.resources.helper - helper classes
