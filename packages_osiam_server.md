@@ -12,7 +12,7 @@ This document is in an early state, it is more likely to get transformed into a 
 * org.osiam.resources.provisioning - classes to generate entities from scim schema
 * org.osiam.resources.controller - controller classes to offer the http api
 * org.osiam.resources.exceptions - exceptions, exception handler, ...
-* org.osiam.resources.scim - scim schema
+* org.osiam.resources.scim - representation classes of the scim resources (see http://tools.ietf.org/html/draft-ietf-scim-api-01 fur further details)
 * org.osiam.resources.helper - helper classes
 * org.osiam.security - security specific packages and a description which algorithm we use for what and which security related functionality we offer
 * org.osiam.security.authentication - authentication related classes 
