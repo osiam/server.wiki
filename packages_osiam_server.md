@@ -1,0 +1,16 @@
+This document is in an early state, it is more likely to get transformed into a sofa by the Infinite Improbability Drive than to get tomorrow the same information.
+
+# Packages of osiam-sever
+
+* org.osiam.storage - Contains all specific storage packages, as well as a description of supported databases etc
+* org.osiam.entities - Entity Classes
+* org.osiam.dao - Data Access Objects
+* org.osiam.resources - resource server specific packages and a description how to manage resources
+* org.osiam.resources.provisioning - classes to generate entities from scim schema
+* org.osiam.resources.controller - html api
+* org.osiam.resources.exceptions - exceptions, exception handler, ...
+* org.osiam.resources.scim - scim schema
+* org.osiam.resources.helper - helper classes
+* org.osiam.security - security specific packages and a description which algorithm we use for what and which security related functionality we offer
+* org.osiam.security.authentication - authentication related classes 
+* org.osiam.security.authorization - authorization related classes 
