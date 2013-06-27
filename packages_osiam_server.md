@@ -4,6 +4,7 @@ This document is in an early state, it is more likely to get transformed into a 
 
 [[/img/package_overview_draft.png]]
 
+* org.osiam - Contains three packages: org.osiam.storage, org.osiam.resources, org.osiam.security and a description of project purpose, functionality, state
 * org.osiam.storage - Contains all specific storage packages, as well as a description of supported databases etc
 * org.osiam.entities - Entity Classes
 * org.osiam.dao - Data Access Objects
