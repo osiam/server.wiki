@@ -8,7 +8,7 @@ Every performance test will create a log file in the csv format with the followi
 2. maximal time -- the maximal time of a call.
 3. average time -- the average time of all calls.
 3. timeout -- percent of calls which needed more time than configured.
-4- error -- percent of calls which failed completly.
+4- error -- percent of calls which failed completely.
 
 the output will look like:
 
@@ -55,7 +55,9 @@ the second column is the minimal time in ms, third is the maximal time in ms, av
 ## How to run a performance test
 
 To run one or more performance tests you need to have:
+
 1. a running osiam-server instance
+
 2. a running osiam-example-client instance
 
 than you go to:
@@ -89,18 +91,32 @@ tests = [{'resource': 'Group', 'method': 'delete'}]
 ```
 
 * name is mandatory String to identify the test
-* description is an optional String to descripe the test
+* description is an optional String to describe the test
 * configuration is an optional block.
-** with create you can crete either User or Groups it allows either per_call which means that for every call (calculated by iteration and parallel calls) a new user or group will be created or an integer value to represent the amount
-* tests represent the test calls, it is a list so you descripe more than one method call
-** resource in test is either Group or User
-** method is either delete, create, update, replace, get or search
+    * With create you can create either User or Groups it allows either per_call which means that for every call (calculated by iteration and parallel calls) a new user or group will be created or an integer value to represent the amount
+* tests represent the test calls, it is a list so you describe more than one method call
+    * resource in test is either Group or User
+    * method is either delete, create, update, replace, get or search
+
 
 ## Workflow of performance test
 
 [[img/osiam_test_concept.png]]
 
+The performance test scripts are separated in 
+* runner.py -- the script to start the tests
+* measuring.py -- contains the functionality to measure the time of the calls
+* obtain_access_token.py -- used to get an access_token from the osiam-server and example-client
+* prefill_osiam.py -- used to insert a huge amount of data before the actual execution of the testcases
+* utils.py -- some helper functionality
+* user.py --contains the methods read, delete, update, replace, create, search for user resource
+* group.py --contains the methods read, delete, update, replace, create, search for group resource
 
 ## How to extend
 
+To extend the performance scripts you just need to create a new method in user- or group.py.
 
+If you want to create a new resource create a new module for it (e.q. client.py) and use it 
+in the correct notation in your test definitions.
+
+If you want your new module to prefilled than you need to extend the runner.py in the method insert_data.
