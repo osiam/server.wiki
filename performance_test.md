@@ -122,7 +122,6 @@ def __update_group__(runs_for_profiling, group):
     return scim.update_group(group_ids.pop(), create_dynamic_group())
 ```
 
-If you want to create a new resource create a new module for it (e.q. client.py) and use it 
-in the correct notation in your test definitions.
+If you want to create a new resource create a new module for it (e.q. client.py) and use it in your test definitions in the correct notation .
 
 If you want your new module to prefilled than you need to extend the runner.py in the method insert_data.
