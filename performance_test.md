@@ -114,7 +114,13 @@ The performance test scripts are separated in
 
 ## How to extend
 
-To extend the performance scripts you just need to create a new method in user- or group.py.
+To extend the performance scripts you just need to create a new with @measuring.measure annoted method in user- or group.py, e.q.:
+
+```python
+@measuring.measure
+def __update_group__(runs_for_profiling, group):
+    return scim.update_group(group_ids.pop(), create_dynamic_group())
+```
 
 If you want to create a new resource create a new module for it (e.q. client.py) and use it 
 in the correct notation in your test definitions.
