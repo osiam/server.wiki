@@ -118,7 +118,7 @@ To extend the performance scripts you just need to create a new with @measuring.
 
 ```python
 @measuring.measure
-def __update_group__(runs_for_profiling, group):
+def __update_group__(group):
     return scim.update_group(group_ids.pop(), create_dynamic_group())
 ```
 
