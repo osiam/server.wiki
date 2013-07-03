@@ -8,7 +8,7 @@ Every performance test will create a log file in the csv format with the followi
 2. maximal time -- the maximal time of a call.
 3. average time -- the average time of all calls.
 3. timeout -- percent of calls which needed more time than configured.
-4- error -- percent of calls which failed completely.
+4. error -- percent of calls which failed completely.
 
 the output will look like:
 
