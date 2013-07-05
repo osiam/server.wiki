@@ -7,6 +7,8 @@ If you have any experience with other facebook connector and OSIAM please feel f
 
 You need a running instance of OSIAM and a running Liferay 6.1 System.
 
+Your client needs also the scope "email" in OSIAM.
+
 # Liferay Configuration
 
 To let liferay think that OSIAM is facebook you need to go to:
