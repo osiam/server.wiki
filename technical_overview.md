@@ -100,12 +100,12 @@ and start tomcat.
 
 To get an authorization code call:
 
-<http://localhost:8080/osiam-server/oauth/authorize?client_id=tonr&response_type=code&redirect_uri=http://localhost:8080/oauth2-client/accessToken>
+<http://localhost:8080/osiam-server/oauth/authorize?client_id=example-client&response_type=code&redirect_uri=$YOUR_REDIRCT_URI>
 
 To get an access_token call:
 
 ```sh
-curl --user tonr:secret -X POST -d "code=$CODE&grant_type=authorization_code&redirect_uri=http://localhost:8080/oauth2-client/accessToken" \
+curl --user example-client:secret -X POST -d "code=$CODE&grant_type=authorization_code&redirect_uri=$YOUR_REDIRCT_URI" \
  http://localhost:8080/osiam-server/oauth/token
 ```
 
