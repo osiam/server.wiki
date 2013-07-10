@@ -1,8 +1,15 @@
 # Overview of OSIAM
-This page contains some high level view on the OSIAM project.
+This page contains some high level view on the OSIAM project. Visit https://osiam.org for additional information on OSIAM.
 
 ## Functional overview
-OSIAM stands for Open Source Identity & Access Management. It is a secure identity store that handles also processes like authentication and authorization. OSIAM is based on open standards 
+OSIAM stands for Open Source Identity & Access Management. It is a secure and lightweight identity store that handles also processes like authentication and authorization. OSIAM is based on open standards. These standards in combination provide a secure way letting trusted or untrusted clients access.
+OSIAM is developed with the following use cases in mind:
+* secure storage of identity data for a web, cloud, mobile or legacy application
+* controlled access to identity data from multiple applications
+* central indentity management for cloud services
+* secure login (e.g. 2-factor authentication / step-up authentication)
+* single sign-on for applications
+* free SCIMv2 provider
 
 ### SCIMv2
 SCIM ([System for Cross-domain Identity Management](http://www.simplecloud.info)) is a standard with it's second incarnation being in draft phase at the IETF.
@@ -31,6 +38,10 @@ We have verified the compatiblity of our Facebook Connect endpoint using [LifeRa
 
 ### OSIAM specific interfaces
 While developing OSIAM we have the need to define interfaces that are not currently covered by an open standard. Like the Client interface we have developed for OSIAM before the discussion on a client interface was started in the SCIMv2 context. We try to keep the number of OSIAM specific interfaces low and will move to a standard based interface as soon as there is one in place. 
+
+### Interface / endpoint overview
+
+
 
 ## Community overview
 Beside this page and the other pages in the GitHub Wikis you can retrieve additional information from various places:
