@@ -63,7 +63,7 @@ To get a basic overview of OSIAMs API the following section shows lists of the H
 <tr><td> /me                     </td><td> Facebook  </td><td> EMAIL                      </td><td>                     </td></tr>
 </table>
 
-## Community overview
+## Community resources overview
 Beside this page and the other pages in the GitHub Wikis you can retrieve additional information from various places:
 
 ### Homepage
