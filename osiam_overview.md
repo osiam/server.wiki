@@ -62,16 +62,33 @@ Beside this page and the other pages in the GitHub Wikis you can retrieve additi
 
 ### Homepage
 Visit the homepage for general information about OSIAM including news and events where we can meetup:
-* (https://www.osiam.org)
+* https://www.osiam.org
+
+### The Forum
+If you have questions or inquiries or just get in contact with us for any other reason, please go to forum and drop us a posting at
+* https://groups.google.com/forum/?fromgroups#!forum/osiam
+
+### The Backlog
+If you want to know more about the next steps OSIAM is taking you can take a look into our product backlog at
+* https://jira.osiam.org
+
+If you need a general idea about the roadmap [osiam.org](https://www.osiam.org/display/ZLIintranet/Get+Started#GetStarted-What'snext?) will be the better place.
 
 ### Public CI
 We have an internal continuos integration server but also the OSIAM main module is built by an external CI in parallel, visit:
-* (https://www.travis-ci.org/osiam/server)
+* https://www.travis-ci.org/osiam/server
+
 We are working on enabling you to see out Sonar statistics as well, so you can easily ensure we really achive >90% test coverage and the 0 coding policy violation.
 
 ### Issue Tracker 
-Let us know if you want to put OSIAM into production using a different platform by creating a ticket in out [issue tracker](https://github.com/osiam/server/issues) or if you have issues with a certain platform.
+If you find a bug or you are missing a feature in OSIAM you can help us to improving OSIAM by creating a ticket in our issue tracker. Also if you want to run OSIAM on a currently not certified platform or  database, these are important requirements for us, so please add a ticket at the tracker:
+* https://github.com/osiam/server/issues
+
 ### Repositories
+The document you are reading is most likely part of the Wiki of OSIAM's main repository. See what other repositories are there by pointing your browser at:
+* https://github.com/osiam
+
+In each repository you should be able to find a README.md that gives you an idea what the contents of the repository are for.
 
 ## Technical overview
 ### Java
@@ -85,5 +102,3 @@ OSIAM has been up and running under various operating system (Fedora, CentOS, Wi
 ### Databases
 OSIAM uses database abstraction technologies (Hibernate) that enables us to support a wide variety of databases. For production you should only use certified platforms:
 * PostgreSQL 8.2
-
-## Repository overview
