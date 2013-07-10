@@ -5,11 +5,25 @@ This page contains some high level view on the OSIAM project.
 OSIAM stands for Open Source Identity & Access Management. It is a secure identity store that handles also processes like authentication and authorization. OSIAM is based on open standards 
 
 ### SCIMv2
-SCIM (System for Cross-domain Identity Management, [Homepage](http://www.simplecloud.info) is a standard with it's second incarnation being in draft phase at the IETF.
-SCIMv2 defines a REST based interface for managing users and groups with a focus on web based scenarios, though it is also a good choice for internal use cases to ensure interoperability and simplicity of the solution.
+SCIM ([System for Cross-domain Identity Management](http://www.simplecloud.info)) is a standard with it's second incarnation being in draft phase at the IETF.
+SCIMv2 defines a [REST](http://en.wikipedia.org/wiki/Representational_state_transfer) based interface for managing users and groups with a focus on web based scenarios, though it is also a good choice for internal use cases to ensure interoperability and simplicity of the solution.
 
 ### OAuth 2.0
-OAuth 2.0 utilized to secure the OSIAM API. There are different 
+[OAuth 2.0](http://oauth.net/2/) is utilized to secure the OSIAM API. OAuth is a widley accepted standard supported by all large service providers in the internet like Amazon, Google, LinkedIn and Salesforce [to name a few](http://en.wikipedia.org/wiki/OAuth#List_of_OAuth_service_providers).
+With OAuth 2.0 single sign-on can be implemented as well as data access authorization for data consumer. Most of the OSIAM interfaces can only be used if the user is authenticated against OSIAM and the user is actually authorized to make use of the interfaces.
+A so called "scope" in OAuth defines a certain action or data segment a client is allowed to access. A user gets scopes assigned so that the client can only take actions the logged in user is authorized for.
+OSIAM supports three different OAuth use cases - for detailed information please see the [OAuth 2.0 specification](http://tools.ietf.org/html/rfc6749):
+
+#### Authorization Code Grant
+This is a so called "3-legged" flow and the recommended and most secure option as the client does not get access to the user's login credentials, while it is still being verified that the user is allowed to access data that resides in OSIAM.
+In this scenario OSIAM provides the login page.
+ 
+#### Resource Owner Password Credentials Grant
+When a client can be trusted the user can provide the login credentials to the client and the client checks OSIAM if the authentication data is correct using a REST call. This is the less secure option for user login and authorization, especially as the authorization is done implicit.
+In this scenario the client provides the login page.
+
+#### Client Credentials Grant
+This authorization flow uses a basic authentication method to authenticate and authorize the client. The user is not involved in this process so basically the client is fully flexible in make API calls against OSIAM no matter what user is logged in. This flow is not recommended and only acceptable for certain setups.
 
 ### Facebook Connect
 Facebook Connect is based on OAuth 2.0 but it has some specialities. OSIAM can act as a Service Provider for the Facebook Connect login and logout process. That means you can easily run a Facebook Connect Service Consumer against OSIAM.
@@ -19,9 +33,17 @@ We have verified the compatiblity of our Facebook Connect endpoint using [LifeRa
 While developing OSIAM we have the need to define interfaces that are not currently covered by an open standard. Like the Client interface we have developed for OSIAM before the discussion on a client interface was started in the SCIMv2 context. We try to keep the number of OSIAM specific interfaces low and will move to a standard based interface as soon as there is one in place. 
 
 ## Community overview
+Beside this page and the other pages in the GitHub Wikis you can retrieve additional information from various places:
+
 ### Homepage
+Visit the homepage for general information about OSIAM including news and events where we can meetup:
+* (https://www.osiam.org)
+
 ### Public CI
-> internal sonar
+We have an internal continuos integration server but also the OSIAM main module is built by an external CI in parallel, visit:
+* (https://www.travis-ci.org/osiam/server)
+We are working on enabling you to see out Sonar statistics as well, so you can easily ensure we really achive >90% test coverage and the 0 coding policy violation.
+
 ### Issue Tracker 
 Let us know if you want to put OSIAM into production using a different platform by creating a ticket in out [issue tracker](https://github.com/osiam/server/issues) or if you have issues with a certain platform.
 ### Repositories
