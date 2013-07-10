@@ -39,9 +39,23 @@ We have verified the compatiblity of our Facebook Connect endpoint using [LifeRa
 ### OSIAM specific interfaces
 While developing OSIAM we have the need to define interfaces that are not currently covered by an open standard. Like the Client interface we have developed for OSIAM before the discussion on a client interface was started in the SCIMv2 context. We try to keep the number of OSIAM specific interfaces low and will move to a standard based interface as soon as there is one in place. 
 
-### Interface / endpoint overview
+### Interface / endpoint overview and status
 
 
+<table>
+<tr><td> Endpoint                </td><td> Type      </td><td> OAuth Scopes               </td><td> Comment             </td></tr>
+<tr><td> /oauth2/authorize       </td><td> OAuth 2.0 </td><td> public                     </td><td>                     </td></tr>
+<tr><td> /oauth2/token           </td><td> OAuth 2.0 </td><td> ???                        </td><td>                     </td></tr>
+<tr><td> /oauth2/revoke          </td><td> OAuth 2.0 </td><td> ???                        </td><td> not yet implemented </td></tr>
+<tr><td> /Users                  </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
+<tr><td> /Groups                 </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
+<tr><td> /Bulk                   </td><td> SCIMv2    </td><td> POST                       </td><td> not yet implemented </td></tr>
+<tr><td> /.search                </td><td> SCIMv2    </td><td> POST                       </td><td> not yet implemented </td></tr>
+<tr><td> /ServiceProviderConfigs </td><td> SCIMv2    </td><td> public                     </td><td>                     </td></tr>
+<tr><td> /Schemas                </td><td> SCIMv2    </td><td> public                     </td><td> not yet implemented </td></tr>
+<tr><td> /Clients                </td><td> OSIAM     </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
+<tr><td> /me                     </td><td> Facebook  </td><td> EMAIL                      </td><td>                     </td></tr>
+</table>
 
 ## Community overview
 Beside this page and the other pages in the GitHub Wikis you can retrieve additional information from various places:
