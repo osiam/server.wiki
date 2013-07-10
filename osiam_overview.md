@@ -99,6 +99,9 @@ The document you are reading is most likely part of the Wiki of OSIAM's main rep
 In each repository you should be able to find a README.md that gives you an idea what the contents of the repository are for.
 
 ## Technical overview
+
+Below you can find the technical prerequisites and limitations. Whenever these are causing problem for you when using OSIAM either for testing and development or in production, please let us known by creating a [ticket](https://github.com/osiam/server/issues).
+
 ### Java
 OSIAM is based on Java technology utilizing parts of the Spring framework. It is in general independed of the platform it runs on as long as the proper Java environment is in place. OSIAM requires one of the following JDKs / JREs:
 * OpenJDK / OpenJRE 7
@@ -110,4 +113,4 @@ OSIAM has been up and running under various operating system (Fedora, CentOS, Wi
 
 ### Databases
 OSIAM uses database abstraction technologies (Hibernate) that enables us to support a wide variety of databases. For production you should only use certified platforms:
-* PostgreSQL 8.2
+* PostgreSQL 9.2
