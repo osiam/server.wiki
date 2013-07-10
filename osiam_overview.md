@@ -42,16 +42,19 @@ While developing OSIAM we have the need to define interfaces that are not curren
 
 ### Interface / endpoint overview and status
 
+#### Technical endpoints (authentication / authorization)
+<table>
+<tr><td> Endpoint          </td><td> Type      </td><td> Public</td><td>Comment              </td></tr>
+<tr><td> /oauth2/authorize </td><td> OAuth 2.0 </td><td> yes   </td><td>                     </td></tr>
+<tr><td> /oauth2/token     </td><td> OAuth 2.0 </td><td> no    </td><td>                     </td></tr>
+<tr><td> /oauth2/revoke    </td><td> OAuth 2.0 </td><td> no    </td><td> not yet implemented </td></tr>
+</table>
 
 <table>
-<tr><td> Endpoint                </td><td> Type      </td><td> OAuth Scopes               </td><td> Comment             </td></tr>
-<tr><td> /oauth2/authorize       </td><td> OAuth 2.0 </td><td> public                     </td><td>                     </td></tr>
-<tr><td> /oauth2/token           </td><td> OAuth 2.0 </td><td> ???                        </td><td>                     </td></tr>
-<tr><td> /oauth2/revoke          </td><td> OAuth 2.0 </td><td> ???                        </td><td> not yet implemented </td></tr>
 <tr><td> /Users                  </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
 <tr><td> /Groups                 </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
 <tr><td> /Bulk                   </td><td> SCIMv2    </td><td> POST                       </td><td> not yet implemented </td></tr>
-<tr><td> /.search                </td><td> SCIMv2    </td><td> POST                       </td><td> not yet implemented </td></tr>
+<tr><td> /.search                </td><td> SCIMv2    </td><td> GET POST                   </td><td> not yet implemented </td></tr>
 <tr><td> /ServiceProviderConfigs </td><td> SCIMv2    </td><td> public                     </td><td>                     </td></tr>
 <tr><td> /Schemas                </td><td> SCIMv2    </td><td> public                     </td><td> not yet implemented </td></tr>
 <tr><td> /Clients                </td><td> OSIAM     </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
