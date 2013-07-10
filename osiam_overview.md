@@ -41,6 +41,7 @@ We have verified the compatiblity of our Facebook Connect endpoint using [LifeRa
 While developing OSIAM we have the need to define interfaces that are not currently covered by an open standard. Like the Client interface we have developed for OSIAM before the discussion on a client interface was started in the SCIMv2 context. We try to keep the number of OSIAM specific interfaces low and will move to a standard based interface as soon as there is one in place. 
 
 ### Interface / endpoint overview and status
+To get a basic overview of OSIAMs API the following section shows lists of the HTTP end points OSIAM has implemented or that require implementation based on the related standard. Additional OSIAM specific end points may be added to the list upon implementation.
 
 #### Technical endpoints (authentication / authorization)
 <table>
@@ -50,6 +51,7 @@ While developing OSIAM we have the need to define interfaces that are not curren
 <tr><td> /oauth2/revoke    </td><td> OAuth 2.0 </td><td> no    </td><td> not yet implemented </td></tr>
 </table>
 
+#### Functional endpoints (resources)
 <table>
 <tr><td> /Users                  </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
 <tr><td> /Groups                 </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
@@ -57,7 +59,7 @@ While developing OSIAM we have the need to define interfaces that are not curren
 <tr><td> /.search                </td><td> SCIMv2    </td><td> GET POST                   </td><td> not yet implemented </td></tr>
 <tr><td> /ServiceProviderConfigs </td><td> SCIMv2    </td><td> public                     </td><td>                     </td></tr>
 <tr><td> /Schemas                </td><td> SCIMv2    </td><td> public                     </td><td> not yet implemented </td></tr>
-<tr><td> /Clients                </td><td> OSIAM     </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
+<tr><td> /Clients                </td><td> OSIAM     </td><td> GET PUT POST DELETE UPDATE </td><td> SCIM based implementation as soon as the standard is defined</td></tr>
 <tr><td> /me                     </td><td> Facebook  </td><td> EMAIL                      </td><td>                     </td></tr>
 </table>
 
@@ -82,7 +84,9 @@ If you need a general idea about the roadmap [osiam.org](https://www.osiam.org/d
 We have an internal continuos integration server but also the OSIAM main module is built by an external CI in parallel, visit:
 * https://www.travis-ci.org/osiam/server
 
-We are working on enabling you to see out Sonar statistics as well, so you can easily ensure we really achive >90% test coverage and the 0 coding policy violation.
+### Software Quality Analytics
+Our Sonar is checking static parameters of our software quality and we have quite challanging targets for that in our Definition of Done, e.g. 0 violations policy, >90% test coverage. Have a look yourself if we meet our targets by visiting:
+* https://sonar.osiam.org
 
 ### Issue Tracker 
 If you find a bug or you are missing a feature in OSIAM you can help us to improving OSIAM by creating a ticket in our issue tracker. Also if you want to run OSIAM on a currently not certified platform or  database, these are important requirements for us, so please add a ticket at the tracker:
