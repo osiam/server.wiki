@@ -100,8 +100,9 @@ In each repository you should be able to find a README.md that gives you an idea
 
 ## Technical overview
 ### Java
-OSIAM is based on Java technology utilizing parts of the Spring framework. It is in general independed of the platform it runs on as long as the proper Java environment is in place. 
-OSIAM is developed using Open JDK 7.
+OSIAM is based on Java technology utilizing parts of the Spring framework. It is in general independed of the platform it runs on as long as the proper Java environment is in place. OSIAM requires one of the following JDKs / JREs:
+* OpenJDK / OpenJRE 7
+* OracleJDK / OracleJRE 7
 
 ### Operating System
 OSIAM has been up and running under various operating system (Fedora, CentOS, Windows) utilizing their available Java7 stack. For production you should only use certified platforms:
