@@ -33,7 +33,7 @@ The client authentication should be done via [Basic Access Authentication](http:
 All scim calls are secured by oauth2, so you'll have to send an access_token in order to get access, e.g.:
 
 ```sh
-curl -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" http://localhost:8080/osiam-server/User/{id}
+curl -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" http://localhost:8080/osiam-server/User/$ID
 ```
 
 ### Service provider configuration
@@ -143,68 +143,157 @@ startIndex = will define the start index of the search. Default is 0
 To paginate through the results increase the startIndex to the next desired position.
 
 ```http
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&count=5&startIndex=0
+http://localhost:8080/osiam-server/User?access_token=$YOUR_ACCESSTOKEN&count=5&startIndex=0
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&count=5&startIndex=5
+http://localhost:8080/osiam-server/User?access_token=$YOUR_ACCESSTOKEN&count=5&startIndex=5
 ```
 
 ### User
 
+This section will descripe the handling of user in the osiam context.
+
 #### Get a single User
 
-If you want to get a single user, you need to extend User with the external ID of the user:
+To get a single user you need to send a GET request to the url 
 
-```http
- http://localhost:8080/osiam-server/User/{id}
+<http://localhost:8080/osiam-server/User/$ID>
+
+the response will be a osiam user in json.
+
+e.q.:
+
+```sh
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET localhost:8080/osiam-server/User/$ID
 ```
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.2.1) for further details.
 
 #### Create a new User
 
+To create a new user you need to send the user input as json via post to the url
+
+<http://localhost:8080/osiam-server/User>
+
+the response will be the created user in json.
+
+e.q.:
+
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X POST localhost:8080/osiam-server/User -d '{"schemas":["urn:scim:schemas:core:1.0"],"externalId":"marissa","userName":"Arthur Dent","password":""}'
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST localhost:8080/osiam-server/User -d '{"schemas":["urn:scim:schemas:core:1.0"],"externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
+
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
 
 #### Replace an old User
+To replace an existing user you need to send the user input as json via post to the url
+
+<http://localhost:8080/osiam-server/User/$ID>
+
+the response will be the replaced user in json.
+
+e.q.:
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X PUT localhost:8080/osiam-server/User/{id} -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT localhost:8080/osiam-server/User/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
+
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.1) for further details.
 
 #### Update an User
+To update an existing user you need to send the fields you which to update oder delete as json via patch to the url
+
+<http://localhost:8080/osiam-server/User/$ID>
+
+the response will be the updated user in json.
+
+e.q.:
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X PATCH localhost:8080/osiam-server/User/{id} -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PATCH localhost:8080/osiam-server/User/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.2) for further details.
 
 #### Delete an User
+To delete an existing user you need to call the url via delete
+
+<http://localhost:8080/osiam-server/User/$ID>
+
+the response will be the http status.
+
+e.q.:
+
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X DELETE localhost:8080/osiam-server/User/{id}
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-server/User/$ID
 ```
 
 ### Group
 
+This section will descripe the handling of user in the osiam context.
+
 #### Get a single Group
 
-If you want to get a single group, you need to extend Group with the external ID of the group:
+To get a single group you need to send a GET request to the url 
 
-```http
- http://localhost:8080/osiam-server/Group/{id}
+<http://localhost:8080/osiam-server/Group/$ID>
+
+the response will be a osiam group in json.
+
+e.q.:
+
+```sh
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET localhost:8080/osiam-server/Group/$ID
 ```
+
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.2.1) for further details.
 
 #### Create a new Group
+To create a new group you need to send the group input as json via post to the url
+
+<http://localhost:8080/osiam-server/User>
+
+the response will be the created group in json.
+
+e.q.:
 
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X POST localhost:8080/osiam-server/Group -d '{"schemas":["urn:scim:schemas:core:1.0"],"displayName":"marissasGroup"}'
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST localhost:8080/osiam-server/Group -d '{"schemas":["urn:scim:schemas:core:1.0"],"displayName":"marissasGroup"}'
 ```
+
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
 
 #### Replace an old Group
+To replace a group you need to send the group input as json via post to the url
+
+<http://localhost:8080/osiam-server/User/$ID>
+
+the response will be the replaced group in json.
+
+e.q.:
+
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X PUT localhost:8080/osiam-server/Group/{id} -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"Group1"}'
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT localhost:8080/osiam-server/Group/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"Group1"}'
 ```
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.1) for further details.
 
 #### Update an Group
+To updatea group you need to send the fields you which to update oder delete as json via patch to the url
+
+<http://localhost:8080/osiam-server/User/$ID>
+
+the response will be the updated group in json.
+
+e.q.:
+
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X PATCH localhost:8080/osiam-server/Group/{id} -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"marissasGroup"}'
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PATCH localhost:8080/osiam-server/Group/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"marissasGroup"}'
 ```
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.2) for further details.
 
 #### Delete an Group
+To delete a group you need to call the url via delete
+
+<http://localhost:8080/osiam-server/User/$ID>
+
+the response will be status.
+
+e.q.:
+
 ```sh
-curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer {YOUR_ACCESS_TOKEN}" -X DELETE localhost:8080/osiam-server/Group/{id}
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-server/Group/$ID
