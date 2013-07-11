@@ -22,9 +22,9 @@ This behavior depends on the client configuration. How to configure the client t
 First step is to get an auth code. This happens with the so called [Authorization Request](http://tools.ietf.org/html/rfc6749#section-4.1.1).
 An example request is shown below.
 
-'''
+```
 http://HOST:8080/osiam-server/oauth/authorize?client_id=THE_CLIENT_ID&response_type=code&redirect_uri=CLIENT_PROVIDED_URI&scope=ACCESSTOKEN_SCOPES
-'''
+```
 
 At this point the user is asked to provide his credentials. After a successfull authentication he will be asked to authorize the client.
 After that was done the server will send the [Authorization Response](http://tools.ietf.org/html/rfc6749#section-4.1.2) including the code.
@@ -33,9 +33,9 @@ If something goes wrong the [Error Response](http://tools.ietf.org/html/rfc6749#
 Know the client is able to issue the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.1.3)
 [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used to issue the client credentials.
 
-'''
+```
 curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "code=$CODE&grant_type=authorization_code&redirect_uri=CLIENT_PROVIDED_URI" 	http://HOST:8080/osiam-server/oauth/token
-'''
+```
 
 The [Access Token Response](http://tools.ietf.org/html/rfc6749#section-4.1.4) includes the access token.
 
@@ -44,19 +44,19 @@ This grant provides a possibility to get an access token without user interactio
 That means no Authorization Request is needed, only the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.3.2)
 [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used to issue the client credentials.
 
-'''
+```
 curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "grant_type=password&username=USER_NAME&password=PASSWORD&scope=ACCESSTOKEN_SCOPES" http://HOST:8080/osiam-server/oauth/token
-'''
+```
 
 ### Client credentials grant
 This grant provides a possibility to get an access token without user interaction and needs only client credentials.
 That means no Authorization Request is needed, only the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.4.2)
 [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used to issue the client credentials.
 
-'''
+```
 curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "grant_type=client_credentials&scope=ACCESSTOKEN_SCOPES"
 http://HOST:8080/osiam-server/oauth/token
-'''
+```
 
 ## Scopes
 
