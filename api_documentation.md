@@ -4,7 +4,7 @@
 An authorization grant is a credential representing the resource owner's authorization
 (to access its protected resources) used by the client to obtain an access token.
 
-[OAuth2 Spec](http://tools.ietf.org/html/rfc6749#section-1.3)
+[OAuth2 Grants](http://tools.ietf.org/html/rfc6749#section-1.3)
 
 Osiam supports three grant types:
 * authorization code
@@ -22,7 +22,7 @@ This behavior depends on the client configuration. How to configure the client t
 First step is to get an auth code. This happens with the so called [Authorization Request](http://tools.ietf.org/html/rfc6749#section-4.1.1).
 An example request is shown below.
 
-```
+```http
 http://HOST:8080/osiam-server/oauth/authorize?client_id=THE_CLIENT_ID&response_type=code&redirect_uri=CLIENT_PROVIDED_URI&scope=ACCESSTOKEN_SCOPES
 ```
 
@@ -33,7 +33,7 @@ If something goes wrong the [Error Response](http://tools.ietf.org/html/rfc6749#
 Know the client is able to issue the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.1.3)
 [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used to issue the client credentials.
 
-```
+```sh
 curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "code=$CODE&grant_type=authorization_code&redirect_uri=CLIENT_PROVIDED_URI" 	http://HOST:8080/osiam-server/oauth/token
 ```
 
@@ -44,7 +44,7 @@ This grant provides a possibility to get an access token without user interactio
 That means no Authorization Request is needed, only the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.3.2)
 [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used to issue the client credentials.
 
-```
+```sh
 curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "grant_type=password&username=USER_NAME&password=PASSWORD&scope=ACCESSTOKEN_SCOPES" http://HOST:8080/osiam-server/oauth/token
 ```
 
@@ -53,7 +53,7 @@ This grant provides a possibility to get an access token without user interactio
 That means no Authorization Request is needed, only the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.4.2)
 [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used to issue the client credentials.
 
-```
+```sh
 curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "grant_type=client_credentials&scope=ACCESSTOKEN_SCOPES"
 http://HOST:8080/osiam-server/oauth/token
 ```
@@ -77,26 +77,31 @@ We use the http methods and email as scopes, this means:
 All scim calls are secured by oauth2, so you'll have to send an access_token in order to get access, e.g.:
 
 ```sh
-curl -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" http://localhost:8080/osiam-server/User/$ID
+curl -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" http://HOST:8080/osiam-server/User/$ID
 ```
 
 ## Service provider configuration
 
 The following URI provides the actual supported service provider configuration
 
-URI:
-http://localhost:8080/osiam-server/ServiceProviderConfig
+```http
+http://HOST:8080/osiam-server/ServiceProviderConfig
+```
 
 ## Search
 Searches are possible for users and groups.
 
-User URI:
+## User URI:
+This is the URI where the search across users is done.
+```
+http://HOST:8080/osiam-server/User
+```
 
-http://localhost:8080/osiam-server/User
-
-Group URI:
-
-http://localhost:8080/osiam-server/Group
+## Group URI:
+This is the URI where the search across groups is done.
+```
+http://HOST:8080/osiam-server/Group
+```
 
 ### Filtering including logical operators
 
@@ -119,34 +124,34 @@ lt = less than
 le = less equals
 
 ```http
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20eq%20"TheUserName"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20eq%20"TheUserName"
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20co%20"someValue"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20co%20"someValue"
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20sw%20"someValue"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20sw%20"someValue"
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=displayName%20pr
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=displayName%20pr
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20gt%20"2013-05-23T13:12:45.672#;4302:00"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20gt%20"2013-05-23T13:12:45.672#;4302:00"
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20ge%20<an existing time>
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20ge%20<an existing time>
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20lt%20"2013-05-23T13:12:45.672#;4302:00"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20lt%20"2013-05-23T13:12:45.672#;4302:00"
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20le%20<an existing time>
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=meta.created%20le%20<an existing time>
 ```
 
 Additionally "AND" and "OR" as logical operators are supported, including grouping with parentheses.
 
 ```http
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20eq%20"TheUserName"%20and%20meta.created%20lt%20"2013-05-23T13:12:45.672#;4302:00"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20eq%20"TheUserName"%20and%20meta.created%20lt%20"2013-05-23T13:12:45.672#;4302:00"
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20eq%20"TheUserName"%20or%20userName%20eq%20"TheUserName1"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=userName%20eq%20"TheUserName"%20or%20userName%20eq%20"TheUserName1"
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=(userName%20eq%20"TheUserName"%20or%20userName%20eq%20"TheUserName1")%20and%20meta.created%20gt%20"2013-05-23T13:12:45.672#;4302:00"
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&filter=(userName%20eq%20"TheUserName"%20or%20userName%20eq%20"TheUserName1")%20and%20meta.created%20gt%20"2013-05-23T13:12:45.672#;4302:00"
 ```
 
-#### Limiting the output to predefined attributes
+### Limiting the output to predefined attributes
 
 It is possible to search and limit the output to a the given list of attributes. To define more than one separate them with comma.
 
@@ -155,7 +160,7 @@ The parameter is:
 attributes = defining the attributes to be included in the response
 
 ```http
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&attributes=userName,displayName,meta.created
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&attributes=userName,displayName,meta.created
 ```
 
 ### Sorting
@@ -169,9 +174,9 @@ sortOrder = ascending and descending. Default is ascending
 sortBy = the attribute so sort by. For example "userName". The default is "id"
 
 ```http
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&sortBy=meta.created&sortOrder=ascending
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&sortBy=meta.created&sortOrder=ascending
 
-http://localhost:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&sortBy=meta.created&sortOrder=descending
+http://HOST:8080/osiam-server/User?access_token=YOUR_ACCESSTOKEN&sortBy=meta.created&sortOrder=descending
 ```
 
 ### Paging
@@ -187,12 +192,12 @@ startIndex = will define the start index of the search. Default is 0
 To paginate through the results increase the startIndex to the next desired position.
 
 ```http
-http://localhost:8080/osiam-server/User?access_token=$YOUR_ACCESSTOKEN&count=5&startIndex=0
+http://HOST:8080/osiam-server/User?access_token=$YOUR_ACCESSTOKEN&count=5&startIndex=0
 
-http://localhost:8080/osiam-server/User?access_token=$YOUR_ACCESSTOKEN&count=5&startIndex=5
+http://HOST:8080/osiam-server/User?access_token=$YOUR_ACCESSTOKEN&count=5&startIndex=5
 ```
 
-## User
+## User management
 
 This section will descripe the handling of user in the osiam context.
 
@@ -200,11 +205,13 @@ This section will descripe the handling of user in the osiam context.
 
 To get a single user you need to send a GET request to the url 
 
-<http://localhost:8080/osiam-server/User/$ID>
+```http
+http://localhost:8080/osiam-server/User/$ID
+```
 
-the response will be a osiam user in json.
+the response will be a osiam user in json format.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET localhost:8080/osiam-server/User/$ID
@@ -215,11 +222,13 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 
 To create a new user you need to send the user input as json via post to the url
 
-<http://localhost:8080/osiam-server/User>
+```http
+http://localhost:8080/osiam-server/User
+```
 
-the response will be the created user in json.
+the response will be the created user in json format.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST localhost:8080/osiam-server/User -d '{"schemas":["urn:scim:schemas:core:1.0"],"externalId":"marissa","userName":"Arthur Dent","password":""}'
@@ -230,11 +239,13 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 ### Replace an old User
 To replace an existing user you need to send the user input as json via post to the url
 
-<http://localhost:8080/osiam-server/User/$ID>
+```http
+http://localhost:8080/osiam-server/User/$ID
+```
 
-the response will be the replaced user in json.
+the response will be the replaced user in json format.
 
-e.q.:
+e.g.:
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT localhost:8080/osiam-server/User/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
@@ -244,11 +255,13 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 ### Update an User
 To update an existing user you need to send the fields you which to update oder delete as json via patch to the url
 
-<http://localhost:8080/osiam-server/User/$ID>
+```http
+http://localhost:8080/osiam-server/User/$ID
+```
 
-the response will be the updated user in json.
+the response will be the updated user in json format.
 
-e.q.:
+e.g.:
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PATCH localhost:8080/osiam-server/User/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
@@ -257,17 +270,19 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 ### Delete an User
 To delete an existing user you need to call the url via delete
 
-<http://localhost:8080/osiam-server/User/$ID>
+```http
+http://localhost:8080/osiam-server/User/$ID
+```
 
 the response will be the http status.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-server/User/$ID
 ```
 
-## Group
+## Group management
 
 This section will descripe the handling of user in the osiam context.
 
@@ -275,11 +290,13 @@ This section will descripe the handling of user in the osiam context.
 
 To get a single group you need to send a GET request to the url 
 
-<http://localhost:8080/osiam-server/Group/$ID>
+```http
+http://localhost:8080/osiam-server/Group/$ID
+```
 
-the response will be a osiam group in json.
+the response will be a osiam group in json format.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET localhost:8080/osiam-server/Group/$ID
@@ -290,11 +307,13 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 ### Create a new Group
 To create a new group you need to send the group input as json via post to the url
 
-<http://localhost:8080/osiam-server/User>
+```http
+http://localhost:8080/osiam-server/User
+```
 
-the response will be the created group in json.
+the response will be the created group in json format.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST localhost:8080/osiam-server/Group -d '{"schemas":["urn:scim:schemas:core:1.0"],"displayName":"marissasGroup"}'
@@ -305,11 +324,13 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 ### Replace an old Group
 To replace a group you need to send the group input as json via post to the url
 
-<http://localhost:8080/osiam-server/User/$ID>
+```http
+http://localhost:8080/osiam-server/User/$ID
+```
 
-the response will be the replaced group in json.
+the response will be the replaced group in json format.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT localhost:8080/osiam-server/Group/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"Group1"}'
@@ -319,11 +340,13 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 ### Update an Group
 To updatea group you need to send the fields you which to update oder delete as json via patch to the url
 
-<http://localhost:8080/osiam-server/User/$ID>
+```http
+http://localhost:8080/osiam-server/User/$ID
+```
 
-the response will be the updated group in json.
+the response will be the updated group in json format.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PATCH localhost:8080/osiam-server/Group/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"marissasGroup"}'
@@ -333,22 +356,42 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 ### Delete an Group
 To delete a group you need to call the url via delete
 
-<http://localhost:8080/osiam-server/User/$ID>
+```http
+http://localhost:8080/osiam-server/User/$ID
+```
 
 the response will be status.
 
-e.q.:
+e.g.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-server/Group/$ID
 ```
 
-
-
 # OSIAM
 
 ## Client Management
-TBD
+The client management is a osiam defined endpoint to manage the clients needed for the oauth flow.
+
+The client role in oauth is described as follows:
+
+An application making protected resource requests on behalf of the resource owner and with its authorization.  The term "client" does
+not imply any particular implementation characteristics (e.g., whether the application executes on a server, a desktop, or other
+devices).
+
+[OAuth2 Roles](http://tools.ietf.org/html/rfc6749#section-1.1)
+
+### Client configuration
+description of client fields follows
+
+### Get an client
+description and curl example follows
+### Add an client
+description and curl example follows
+### Update an client
+description and curl example follows
+### Delete an client
+description and curl example follows
 
 #Other
 
@@ -356,9 +399,11 @@ TBD
 
 To get information about who granted the access_token you can call:
 
-<http://localhost:8080/osiam-server/me>
+```http
+http://localhost:8080/osiam-server/me
+```
 
-e.q.:
+e.g.:
 ```sh
 curl -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" localhost:8080/osiam-server/me
 ```
@@ -385,5 +430,3 @@ The response is like the result of facebooks /me:
 }
 
 ```
-
-
