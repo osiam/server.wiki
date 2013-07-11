@@ -2,9 +2,13 @@
 
 This document describes how to install and configure OSIAM.
 
+If you are looking into rolling out a number of OSIAM installations our [Puppet project](https://github.com/osiam/osiam-puppet) is going to make things a lot easier.
+
+For convenience reasons we will provide OSIAM in the near future also packaged as .deb or .rpm.
+
 ## Requirements
 
-It is based on the following prerequisites. 
+This document takes the following prerequisites as basis:
 <table>
 <tr><td>Category</td><td>Prerequisite</td><td>Comment</td></tr>
 <tr><td>Operating System</td><td>Debian Wheezy</td><td>Minimal installation with system tools and SSH server only</td></tr>
@@ -12,21 +16,17 @@ It is based on the following prerequisites.
 <tr><td>Application Server</td><td>Tomcat 7.0.28</td><td>apt-get install tomcat7</td></tr>
 <tr><td>Database</td><td>PostgreSQL 9.1.9</td><td>apt-get install </td></tr>
 </table>
-All of the items are freshly installed. If you use a minimum Debian installation you may want to install additional packages that are required for the described process:
+All of the items are freshly installed. If you use a minimum Debian installation you may want to install additional packages thatare required for the described process:
 
 	$ apt-get install unzip sudo curl
 
 If you have an existing and older installation, you are using different version or a different OS, AppServer or DB this document may not match your situation. 
 
-You could look into our Puppet installation as an alternative.
-
-For convenience reasons you in the near future also OSIAM packages as .deb or .rpm.
-
 ## The operating system
 
-For this document we are working with the user "osiam". In principle can work with your own non priviledged user to follow the description.
+For this document we are working with the user "osiam". In principle you can work with your own non priviledged user to follow the steps in this document.
 
-After the installation of the requirements verify the application server and database server are up and running. When looking at the process list:
+Verify the application server and database server are up and running after the installation of the requirements above. When looking at the process list:
 
 	$ ps aux 
 
@@ -53,7 +53,7 @@ and unpack the sources
 
 ## Database setup
 
-First add the user osiam and the database osiam in our PostgreSQL database.
+First add the user osiam and the database osiam to the PostgreSQL database.
 
 Start the database commandline:
 
@@ -76,7 +76,7 @@ while being in the directory where you unpacked the sources.
 
 ## Configuring OSIAM
 
-OSIAM needs to be instructed how to connect to the database and some additional information. Create the file 
+OSIAM needs to be instructed on how to connect to the database and some additional information. Create the file 
 
 	/etc/osiam/server.properties
 
@@ -91,7 +91,7 @@ with content based on this example:
 The init.sql executed earlier set some defaults in the database for the new OSIAM instance:
 
 * Demo user with name 'marissa' and password 'koala'.
-* Default client with an redirect URI set to localhost. 
+* Default client with an redirect URI set to ``http://localhost:5000/stuff``. 
 
 ## Deployment into the application server
 
@@ -99,7 +99,7 @@ To deploy OSIAM in the previously installed Tomcat the downloaded .war file need
 
 	$ sudo mv osiam-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-server.war
 
-Edit the file ``/etc/tomcat7/catalina.properties``. To the parameter ``shared.loader`` add the complete path of the directory where the file ``server.properties`` was put earlier, e.g.
+Edit the file ``/etc/tomcat7/catalina.properties``. Add to the parameter ``shared.loader`` the complete path of the directory where the file ``server.properties`` was put earlier, e.g.
 
 	shared.loader=/var/lib/tomcat7/shared/classes,/var/lib/tomcat7/shared/*.jar,/etc/osiam
 
@@ -111,8 +111,6 @@ to
 
 	JAVA_OPTS="-Djava.awt.headless=true -Xms512m -Xmx1024m -XX:+UseConcMarkSweepGC"
 
-add the directory where the ``server.properties`` was put earlier needs to be added to the ``shared.loader`` parameter, e.g.
-
 And now restart Tomcat:
 
 	$ sudo /etc/init.d/tomcat7 restart
@@ -123,7 +121,6 @@ You should see the following output:
 	[ ok ] Starting Tomcat servlet engine: tomcat7.
 
 ## Next Steps
-
 
 ### Testing OSIAM's availablility
 
@@ -141,10 +138,10 @@ SCIM and OAuth 2.0 are standards that require SSL to be enabled. An exhaustive e
 
 ### Users and Clients
 
-It is important to understand the concept of OSIAM that is basically the concept of the 'Authorization Code Grant' defined in [OAuth 2.0](http://tools.ietf.org/html/rfc6749). There are a lot of resources out there that explain the topic in detail, the following sections are an OSIAM related summary.
+It is important to understand the concept of OSIAM that is basically the concept of the 'Authorization Code Grant' defined in [OAuth 2.0](http://tools.ietf.org/html/rfc6749). There are a lot of webpages out there explaining the topic in detail, the following sections are an OSIAM related summary.
 
 OSIAM has two kinds of interfaces:
-* The authx interface - also called technical interface: Used for authentication and authorization
+* The authx interface - also called technical interface: Used for authentication (authn) and authorization (authz)
 * The resource interface - also called functional interface: Used for management of the data (identities) within OSIAM
 
 OSIAM basically communicates with two parties:
@@ -153,8 +150,8 @@ OSIAM basically communicates with two parties:
 
 OSIAM needs to know both parties to provide its services. 
 * The client has to be configured in OSIAM including a secret phrase, so OSIAM can verify that it is an authentic client is sending requests.
-* The user needs to be stored in the OSIAM database as well, including an authentication parameter (e.g. password) and the so called 'scopes'. The scopes define what actions an user can perform on the OSIAM resource interface.
+* The user needs to be stored in the OSIAM database as well, including an authentication parameter (e.g. a password) and the so called 'scopes'. The scopes define what actions an user can perform on the OSIAM resource interface.
 
-In order for a client to access the resource interface of OSIAM the client needs to be authorized. This is done by the user. In the standard flow the user gets redirected to a login screen provided by OSIAM to authenticate himself (e.g. using a password), when successful he gets redirected back to the client. Now the client can make user of OSIAM's resource interface based on the scopes defined on the user's record.
+In order for a client to access the resource interface of OSIAM the client needs to be authorized. This is done by the user. In the standard flow the user gets to see a login screen provided by OSIAM to authenticate himself (e.g. using a password). If successful the client can make use of OSIAM's resource interface based on the scopes defined on the user's record.
 
 So in short words: OSIAM needs to know at least about a single user and one client to provide its services.
