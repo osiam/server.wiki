@@ -372,6 +372,7 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 # OSIAM
 
 ## Client Management
+TBD
 
 #Other
 
@@ -410,5 +411,3 @@ The response is like the result of facebooks /me:
 ```
 
 
-# Client management
-TBD
