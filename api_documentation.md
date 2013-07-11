@@ -80,6 +80,21 @@ All scim calls are secured by oauth2, so you'll have to send an access_token in 
 curl -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" http://localhost:8080/osiam-server/User/$ID
 ```
 
+## Specific implementation
+
+* the default maxResults of a filter is 100
+* xmlDataFormat is not supported
+
+## Known Limitations
+
+* etag is not yet supported
+
+
+## Not yet implemented
+
+* it is not possible yet to use bulk 
+* the root search got disabled
+
 ## Service provider configuration
 
 The following URI provides the actual supported service provider configuration
