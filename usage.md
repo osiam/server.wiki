@@ -1,8 +1,22 @@
+
 # Usage
 
-To get an authorization code call:
+The usage of OSIAM is oriented towards scim and uses OAuth2 for authorization see [https://github.com/osiam/server/wiki/osiam_overview#interface--endpoint-overview-and-status] for an endpoint overview.
+
+## How to get an Access-Token
+
+All examples are based on curl, so that you can try it out even without a working client, however you can rebuild those steps with your client.
+
+
+To get an authoriation code you need to go via your browser to:
 
 <http://localhost:8080/osiam-server/oauth/authorize?client_id=example-client&response_type=code&redirect_uri=$YOUR_REDIRCT_URI>
+
+The redirect_uri is optional.
+
+When you got logged in you can authorize a client, after the authorization the server will try to redirect you to $YOUR_REDIRECT_URI, if the redirect_uri is not send osiam will use the one from the database, with a code as parameter --or an error response. If you don't have an endpoint there just copy the code of the url.
+
+The next step would be to exchange the code with an access_token therefor you need to send the client credentials, the grant_type=authorization_code and the code to http://localhost:8080/osiam-server/oauth/token.
 
 To get an access_token call:
 
@@ -11,7 +25,7 @@ curl --user example-client:secret -X POST -d "code=$CODE&grant_type=authorizatio
  http://localhost:8080/osiam-server/oauth/token
 ```
 
-The client authentication is done via [Basic Access Authentication](http://tools.ietf.org/html/rfc2617).
+The client authentication should be done via [Basic Access Authentication](http://tools.ietf.org/html/rfc2617).
 
 
 ## Resource Server
