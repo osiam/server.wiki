@@ -297,3 +297,39 @@ e.q.:
 
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-server/Group/$ID
+```
+
+## me 
+
+To get information about who granted the access_token you can call:
+
+<http://localhost:8080/osiam-server/me>
+
+e.q.:
+```sh
+curl -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" localhost:8080/osiam-server/me
+```
+
+In order to be functional the name and a primary email address of the user must exists.
+
+The response is like the result of facebooks /me:
+
+```json
+
+{
+    "id":"cef9452e-00a9-4cec-a086-d171374ffbef",
+    "name":"Mar Issa",
+    "first_name":"Issa",
+    "last_name":"Mar",
+    "link":"not supported.",
+    "userName":"marissa",
+    "gender":"female",
+    "email":"mari@ssa.ma",
+    "timezone":2,
+    "locale":null,
+    "verified":true,
+    "updated_time":"2011-10-10T00:00:00.000+02:00"
+}
+
+```
+
