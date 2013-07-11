@@ -11,7 +11,7 @@ This is the central place for the OSIAM documentation. We have serveral types of
 
 ## Connector based integration
 * [OSIAM Connector for Java](https://github.com/osiam/connector4java/blob/master/README.md)
-* [OSIAM Connector for Ruby](https://github.com/osiam/connector4python/blob/master/README.md)
+* [OSIAM Connector for Python](https://github.com/osiam/connector4python/blob/master/README.md)
 * [Facebook Login for OSIAM](https://github.com/osiam/server/wiki/facebook_connect)
 
 ## API based integration
