@@ -15,7 +15,7 @@ This is the central place for the OSIAM documentation. We have serveral types of
 * [Facebook Login for OSIAM](https://github.com/osiam/server/wiki/facebook_connect)
 
 ## API based integration
-* OSIAM API documentation
+* [OSIAM API documentation](https://github.com/osiam/server/wiki/api_documentation)
 
 ## Development of OSIAM
 * How to develop new OSIAM connectors
