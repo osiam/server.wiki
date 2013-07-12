@@ -47,7 +47,9 @@ OSIAM implements some additional features for the client authorization that are 
 
 Getting an "authorization code". This happens with the so called [Authorization Request](http://tools.ietf.org/html/rfc6749#section-4.1.1).
 
-```http://{HOST}:8080/osiam-server/oauth/authorize?client_id={CLIENT_ID}&response_type=code&redirect_uri={CLIENTS_REDIRECT_URI}&scope={ACCESSTOKEN_SCOPES}```
+```http
+http://{HOST}:8080/osiam-server/oauth/authorize?client_id={CLIENT_ID}&response_type=code&redirect_uri={CLIENTS_REDIRECT_URI}&scope={ACCESSTOKEN_SCOPES}
+```
 
 At this point the user is asked to provide his credentials. After a successfull authentication he will be asked to authorize the client.
 After that was done the server will send the [Authorization Response](http://tools.ietf.org/html/rfc6749#section-4.1.2) including the code.
