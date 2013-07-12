@@ -252,7 +252,7 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
 
 ### Replace an old User
-To replace an existing user you need to send the user input as json via post to the url
+To replace an existing user you need to send the user input as json via put to the url
 
 ```http
 http://localhost:8080/osiam-server/User/$ID
@@ -337,7 +337,7 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
 
 ### Replace an old Group
-To replace a group you need to send the group input as json via post to the url
+To replace a group you need to send the group input as json via put to the url
 
 ```http
 http://localhost:8080/osiam-server/User/$ID
@@ -388,6 +388,11 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 ## Client Management
 The client management is a osiam defined endpoint to manage the clients needed for the oauth flow.
 
+URI:
+```http
+http://localhost:8080/osiam-server/Client
+```
+
 The client role in oauth is described as follows:
 
 An application making protected resource requests on behalf of the resource owner and with its authorization.  The term "client" does
@@ -397,16 +402,77 @@ devices).
 [OAuth2 Roles](http://tools.ietf.org/html/rfc6749#section-1.1)
 
 ### Client configuration
-description of client fields follows
+A client in Osiam consists of the following configurable values:
 
-### Get an client
-description and curl example follows
-### Add an client
-description and curl example follows
-### Update an client
-description and curl example follows
+accessTokenValiditySeconds = is the validity in seconds of an access token
+refreshTokenValiditySeconds = is tha validity in seconds of an refresh token
+redirectUri = is the uri for user agnet redirection as described in [OAuth2 RFC](http://tools.ietf.org/html/rfc6749#section-3.1.2)
+clientSecret = the clients secret is part of the client credentials and will be generated
+scope = the access token scopes which are allowed for the client
+grants = the allowed grants for the client. Default is authorization_grant and refresh_token
+implicit = the value indicates whether the client authorization to access protected resources is done with or without asking the user
+validityInSeconds = is the validity in seconds for the client authorization to access protected resources if implicit is not wanted
+expiry = the day of expiry of the client authorization to access protected resources. Is generated in dependence on validityInSeconds
+
+### Get a single client
+To get a single client you need to send a GET request to the url 
+
+```http
+http://localhost:8080/osiam-server/Client/$ID
+```
+the response will be a osiam client in json format.
+
+e.g.:
+
+```sh
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET localhost:8080/osiam-server/Client/$ID
+```
+
+### Create a client
+To create a new client you need to send the client input as json via post to the url
+
+```http
+http://localhost:8080/osiam-server/Client
+```
+
+the response will be the created client in json format.
+
+e.g.:
+
+```sh
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST localhost:8080/osiam-server/Client -d '{"id": "client_id", "accessTokenValiditySeconds": "1337", "refreshTokenValiditySeconds": "1337", "redirectUri": "http://HOST:5000/stuff", "scope": ["POST", "PUT", "GET", "DELETE", "PATCH"], "validityInSeconds": "1337", "implicit": "false", "grants": ["authorization_code", "client_credentials", "password", "refresh-token"]}'
+```
+
+### Replace an client
+To replace a client you need to send the client input as json via put to the url
+
+```http
+http://localhost:8080/osiam-server/Client/$ID
+```
+
+the response will be the replaced client in json format.
+
+e.g.:
+
+```sh
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT localhost:8080/osiam-server/Client/$ID 
+-d '{"id": "client_id", "accessTokenValiditySeconds": "1337", "refreshTokenValiditySeconds": "1337", "redirectUri": "http://HOST:5000/stuff", "scope": ["POST", "PUT", "GET", "DELETE", "PATCH"], "validityInSeconds": "1337", "implicit": "false", "grants": ["authorization_code", "client_credentials", "password", "refresh-token"]}'
+```
+
 ### Delete an client
-description and curl example follows
+To delete a client you need to call the url via delete
+
+```http
+http://localhost:8080/osiam-server/Client/$ID
+```
+
+the response will be status.
+
+e.g.:
+
+```sh
+curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-server/Client/$ID
+```
 
 #Other
 
