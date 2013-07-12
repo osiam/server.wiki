@@ -21,4 +21,4 @@ This is the central place for the OSIAM documentation. We have serveral types of
 ## Development of OSIAM
 * [How to develop new OSIAM connectors](https://github.com/osiam/server/wiki/osiam_connectors#externally-built-osiam-connectors)
 * [Secure Development Lifecycle for OSIAM](https://github.com/osiam/server/wiki/secure_dev_lifecycle)
-* [Stresstesting OSIAM](https://github.com/osiam/server/wiki/performance_test)
+* [Stresstesting OSIAM](https://github.com/osiam/connector4python/wiki/performance_framework)
