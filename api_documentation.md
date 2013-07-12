@@ -1,30 +1,50 @@
-# OAuth2
-## Grants
+# API Documentation
 
-An authorization grant is a credential representing the resource owner's authorization
-(to access its protected resources) used by the client to obtain an access token.
+## Basics
 
-[OAuth2 Grants](http://tools.ietf.org/html/rfc6749#section-1.3)
+OSIAM uses the [OAuth 2.0](http://tools.ietf.org/html/rfc6749) standard the provide a secure API. The standard supports different ways of getting access to a secured API. They are called "grants". OSIAM support three different grants, while the concept of OSIAM is based on the grant providing the best security. It is important to understand the concept of the so called 'Authorization Code Grant'.
 
-Osiam supports three grant types:
+There are a lot of webpages out there explaining that topic in detail, the following sections are an OSIAM related summary.
+
+OSIAM has two types of interfaces:
+* The authx interface - also called technical interface, implementing the OAuth 2.0 standard: Used for authentication (authn) and authorization (authz)
+* The resource interface - also called functional interface, implementing the SCIMv2 standard: Used for management of the data (identities) within OSIAM
+
+OSIAM basically communicates with two parties:
+* The client: Is an application that wants to work with the data stored in OSIAM 
+* The user: Is the one who is using the client.
+
+OSIAM needs to know both parties to provide its services. 
+* The client has to be configured in OSIAM including a secret phrase, so OSIAM can verify that it is an authentic client is sending requests.
+* The user needs to be stored in the OSIAM database as well, including an authentication parameter (e.g. a password) and the so called 'scopes'. The scopes define what actions an user can perform on the OSIAM resource interface.
+
+In order for a client to access the resource interface of OSIAM the client needs to be authorized. This is done by the user. In the standard flow the user gets to see a login screen provided by OSIAM to authenticate himself (e.g. using a password). If successful the client can make use of OSIAM's resource interface based on the scopes defined on the user's record.
+
+So in short words: OSIAM needs to know at least about a single user and one client to provide its services. That is the reason why an OSIAM installation comes with the default user 'marissa' (with password 'koala') and a default client.
+
+## OAuth2
+### Supported Grants
+
+An authorization grant is a credential representing the authorization to access protected resources. This credential is called "access token". Once a client has the access token it has to use the token everytime it accesses a protected resource until the token gets invalid. 
+More details can be found in the [OAuth 2.0 specifictaion](http://tools.ietf.org/html/rfc6749#section-1.3).
+
+OSIAM supports three OAuth 2.0 grant types:
 * authorization code
 * resource owner password credentials
 * client credentials
 
 ### Authorization code grant
-With this grant the user needs to authenticate himself, the user has to authorize the client to access the protected resources
-and last but not least the registerd client needs to authenticate himself.
+This is the most secure grant and is recommended for every production use case. 
 
-Osiam implements some additional features for the client authorization.
-The authorization server will never ask and do the authorization implicit or it ask's only once for a predefined period.
-This behavior depends on the client configuration. How to configure the client that way will be described in the [client management section](#Client management)
+With this grant the user needs to authenticate himself, the user has to authorize the client to access the protected resources and last but not least the registered client needs to authenticate himself.
 
-First step is to get an auth code. This happens with the so called [Authorization Request](http://tools.ietf.org/html/rfc6749#section-4.1.1).
-An example request is shown below.
+OSIAM implements some additional features for the client authorization that are [configurable per client](#Client management):
+* Authorization behaviour: OSIAM can skip the step of the user authorization by performing an internal implicit authorization or the a authorization once given by the user can be store as valid for a configurable period of time, instead of asking the user for authorization on every login.
 
-```http
-http://HOST:8080/osiam-server/oauth/authorize?client_id=THE_CLIENT_ID&response_type=code&redirect_uri=CLIENT_PROVIDED_URI&scope=ACCESSTOKEN_SCOPES
-```
+#### How to get the access token?
+1. Getting an "authorization code". This happens with the so called [Authorization Request](http://tools.ietf.org/html/rfc6749#section-4.1.1).
+
+```http://<HOST>:8080/osiam-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENTS_REDIRECT_URI>&scope=<ACCESSTOKEN_SCOPES>```
 
 At this point the user is asked to provide his credentials. After a successfull authentication he will be asked to authorize the client.
 After that was done the server will send the [Authorization Response](http://tools.ietf.org/html/rfc6749#section-4.1.2) including the code.
