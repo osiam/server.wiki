@@ -22,6 +22,8 @@ In order for a client to access the resource interface of OSIAM the client needs
 
 So in short words: OSIAM needs to know at least about a single user and one client to provide its services. That is the reason why an OSIAM installation comes with the default user 'marissa' (with password 'koala') and a default client.
 
+#### CLIENT MANAGEMENT COMES HERE ####
+
 ## OAuth2
 ### Supported Grants
 
@@ -42,9 +44,10 @@ OSIAM implements some additional features for the client authorization that are 
 * Authorization behaviour: OSIAM can skip the step of the user authorization by performing an internal implicit authorization or the a authorization once given by the user can be store as valid for a configurable period of time, instead of asking the user for authorization on every login.
 
 #### How to get the access token?
-1. Getting an "authorization code". This happens with the so called [Authorization Request](http://tools.ietf.org/html/rfc6749#section-4.1.1).
 
-```http://<HOST>:8080/osiam-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENTS_REDIRECT_URI>&scope=<ACCESSTOKEN_SCOPES>```
+Getting an "authorization code". This happens with the so called [Authorization Request](http://tools.ietf.org/html/rfc6749#section-4.1.1).
+
+```http://{HOST}:8080/osiam-server/oauth/authorize?client_id={CLIENT_ID}&response_type=code&redirect_uri={CLIENTS_REDIRECT_URI}&scope={ACCESSTOKEN_SCOPES}```
 
 At this point the user is asked to provide his credentials. After a successfull authentication he will be asked to authorize the client.
 After that was done the server will send the [Authorization Response](http://tools.ietf.org/html/rfc6749#section-4.1.2) including the code.
