@@ -100,7 +100,7 @@ curl -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" http://HOST:8080/osiam-server
 The following URI provides the actual supported service provider configuration
 
 ```http
-http://HOST:8080/osiam-server/ServiceProviderConfig
+http://HOST:8080/osiam-server/ServiceProviderConfigs
 ```
 
 ## Search
@@ -404,15 +404,15 @@ devices).
 ### Client configuration
 A client in Osiam consists of the following configurable values:
 
-accessTokenValiditySeconds = is the validity in seconds of an access token
-refreshTokenValiditySeconds = is tha validity in seconds of an refresh token
-redirectUri = is the uri for user agnet redirection as described in [OAuth2 RFC](http://tools.ietf.org/html/rfc6749#section-3.1.2)
-clientSecret = the clients secret is part of the client credentials and will be generated
-scope = the access token scopes which are allowed for the client
-grants = the allowed grants for the client. Default is authorization_grant and refresh_token
-implicit = the value indicates whether the client authorization to access protected resources is done with or without asking the user
-validityInSeconds = is the validity in seconds for the client authorization to access protected resources if implicit is not wanted
-expiry = the day of expiry of the client authorization to access protected resources. Is generated in dependence on validityInSeconds
+* accessTokenValiditySeconds = is the validity in seconds of an access token
+* refreshTokenValiditySeconds = is tha validity in seconds of an refresh token
+* redirectUri = is the uri for user agnet redirection as described in [OAuth2 RFC](http://tools.ietf.org/html/rfc6749#section-3.1.2)
+* clientSecret = the clients secret is part of the client credentials and will be generated
+* scope = the access token scopes which are allowed for the client
+* grants = the allowed grants for the client. Default is authorization_grant and refresh_token
+* implicit = the value indicates whether the client authorization to access protected resources is done with or without asking the user
+* validityInSeconds = is the validity in seconds for the client authorization to access protected resources if implicit is not wanted
+* expiry = the day of expiry of the client authorization to access protected resources. Is generated in dependence on validityInSeconds
 
 ### Get a single client
 To get a single client you need to send a GET request to the url 
