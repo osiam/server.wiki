@@ -14,7 +14,7 @@ This document takes the following prerequisites as basis:
 <tr><td>Operating System</td><td>Debian Wheezy</td><td>Minimal installation with system tools and SSH server only</td></tr>
 <tr><td>Runtime Environment</td><td>Java 1.7, OpenJDK 1.7.0_03 JRE</td><td>apt-get install openjdk-7-jre</td></tr>
 <tr><td>Application Server</td><td>Tomcat 7.0.28</td><td>apt-get install tomcat7</td></tr>
-<tr><td>Database</td><td>PostgreSQL 9.1.9</td><td>apt-get install </td></tr>
+<tr><td>Database</td><td>PostgreSQL 9.1.9</td><td>apt-get install postgresql-9.1</td></tr>
 </table>
 All of the items are freshly installed. If you use a minimum Debian installation you may want to install additional packages thatare required for the described process:
 
@@ -30,7 +30,7 @@ Verify the application server and database server are up and running after the i
 
 	$ ps aux 
 
-You should be able to find some processes running under the postgres user and at least one running unter the tomcat7 user:
+You should be able to find some processes running under the postgres user and at least one running under the tomcat7 user:
 
 	tomcat7  18461  0.2  1.5 373412 65468 ?        Sl   10:52   0:16 /usr/lib/jvm/java-7-openjdk-i386/bin/java [..]
 	postgres 19926  0.0  0.1  47188  7480 ?        S    10:54   0:01 /usr/lib/postgresql/9.1/bin/postgres [..]
