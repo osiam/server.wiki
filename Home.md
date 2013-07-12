@@ -3,11 +3,11 @@
 This is the central place for the OSIAM documentation. We have serveral types of documentation:
 
 ## Cross categories
-* [OSIAM Overview](https://github.com/osiam/server/wiki/osiam_overview): A high level view on OSIAM
+* [OSIAM Overview](https://github.com/osiam/server/wiki/osiam_overview)
 * [Frequently Asked Questions/F.A.Q](https://www.osiam.org/pages/viewpage.action?pageId=1016171)
 
 ## Installation & configuration
-* [Install & Config](https://github.com/osiam/server/wiki/detailed_reference_installation)
+* [Installation & Configuration](https://github.com/osiam/server/wiki/detailed_reference_installation)
 
 ## Connector based integration
 * [OSIAM Connector for Java](https://github.com/osiam/connector4java/blob/master/README.md)
