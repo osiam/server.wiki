@@ -136,22 +136,6 @@ Everything is fine when you see a JSON string as response that looks like this:
 
 SCIM and OAuth 2.0 are standards that require SSL to be enabled. An exhaustive explanation how to setup SSL for HTTP connections in Tomcat 7 can be found [here](http://tomcat.apache.org/tomcat-7.0-doc/ssl-howto.html). 
 
-### Users and Clients
+### Next steps
 
-It is important to understand the concept of OSIAM that is basically the concept of the 'Authorization Code Grant' defined in [OAuth 2.0](http://tools.ietf.org/html/rfc6749). There are a lot of webpages out there explaining the topic in detail, the following sections are an OSIAM related summary.
-
-OSIAM has two kinds of interfaces:
-* The authx interface - also called technical interface: Used for authentication (authn) and authorization (authz)
-* The resource interface - also called functional interface: Used for management of the data (identities) within OSIAM
-
-OSIAM basically communicates with two parties:
-* The client: Is an application that wants to work with the data stored in OSIAM 
-* The user: Is the one who is using the client.
-
-OSIAM needs to know both parties to provide its services. 
-* The client has to be configured in OSIAM including a secret phrase, so OSIAM can verify that it is an authentic client is sending requests.
-* The user needs to be stored in the OSIAM database as well, including an authentication parameter (e.g. a password) and the so called 'scopes'. The scopes define what actions an user can perform on the OSIAM resource interface.
-
-In order for a client to access the resource interface of OSIAM the client needs to be authorized. This is done by the user. In the standard flow the user gets to see a login screen provided by OSIAM to authenticate himself (e.g. using a password). If successful the client can make use of OSIAM's resource interface based on the scopes defined on the user's record.
-
-So in short words: OSIAM needs to know at least about a single user and one client to provide its services.
+Now you are ready to work with OSIAM, either using a [connector](https://github.com/osiam/server/wiki#connector-based-integration) or directly the [API](https://github.com/osiam/server/wiki/api_documentation) itself.
