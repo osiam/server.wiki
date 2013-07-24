@@ -3,7 +3,7 @@
 This is the central place for the OSIAM documentation. We have serveral types of documentation:
 
 ## Cross categories
-* [OSIAM Overview](https://github.com/osiam/server/wiki/osiam_overview)
+* [OSIAM Overview](https://github.com/osiam/server/wiki/OSIAM-Overview)
 * [Frequently Asked Questions/F.A.Q](https://www.osiam.org/pages/viewpage.action?pageId=1016171)
 
 ## Installation & configuration
