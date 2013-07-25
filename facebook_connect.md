@@ -1,5 +1,6 @@
-The facebook connect mode was tested with Liferay 6.1 and its Facebook authentication plugin.
+OSIAM provides an api, compatible to the facebook connect api. With this feature, it is possible to use the facebook connect plugins in several web applications and link them against OSIAM insted of facebook.
 
+The facebook connect mode was tested with Liferay 6.1 and its Facebook authentication plugin.
 However, this does not mean that the federation does not work with other facebook connector as well, but we didn't test it. 
 
 If you have any experience with other facebook connector and OSIAM please feel free to inform us.
