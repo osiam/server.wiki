@@ -379,10 +379,10 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.1) for further details.
 
 ### Update an Group
-To updatea group you need to send the fields you which to update oder delete as json via patch to the url
+To update a group you need to send the fields you which to update oder delete as json via patch to the url
 
 ```http
-http://OSIAMHOST:8080/osiam-server/Users/$ID
+http://OSIAMHOST:8080/osiam-server/Groups/$ID
 ```
 
 the response will be the updated group in json format.
