@@ -398,7 +398,7 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 To delete a group you need to call the url via delete
 
 ```http
-http://OSIAMHOST:8080/osiam-server/Users/$ID
+http://OSIAMHOST:8080/osiam-server/Groups/$ID
 ```
 
 the response will be status.
