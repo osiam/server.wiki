@@ -349,7 +349,7 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 To create a new group you need to send the group input as json via post to the url
 
 ```http
-http://OSIAMHOST:8080/osiam-server/Users
+http://OSIAMHOST:8080/osiam-server/Groups
 ```
 
 the response will be the created group in json format.
@@ -366,7 +366,7 @@ See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section
 To replace a group you need to send the group input as json via put to the url
 
 ```http
-http://OSIAMHOST:8080/osiam-server/Users/$ID
+http://OSIAMHOST:8080/osiam-server/Groups/$ID
 ```
 
 the response will be the replaced group in json format.
