@@ -4,8 +4,8 @@ Connectors are important for OSIAM and the adoption of OSIAM. They make it easie
 
 ## OSIAM maintened connectors
 The OSIAM core developers are maintaining some connectors themselves. Currently there are:
-* A [Python connector](https://github.com/osiam/connector4java/blob/master/README.md): This one is also used for the internal tests and a demo client.
-* A [Java connector](https://github.com/osiam/connector4python/blob/master/README.md): In development during July & August 2013, more details to come
+* A [Python connector](https://github.com/osiam/connector4python/blob/master/README.md): This one is also used for the internal tests and a demo client.
+* A [Java connector](https://github.com/osiam/connector4java/blob/master/README.md): In development during July & August 2013, more details to come
 
 ## Tested connectors
 As we are implementing open standards. Connectors that implement these standards as well may also be used to talk to the OSIAM API. For OAuth 2.0 there are a lot of implementations out there, we do not know about other SCIMv2 connectors yet. If you know, let us know :)
