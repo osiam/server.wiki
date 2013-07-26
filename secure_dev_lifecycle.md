@@ -17,7 +17,7 @@ http://www.microsoft.com/security/sdl/discover/sdlagile.aspx)
 * Threat model all new features, determine risks from those threats, and establish appropriate countermeasures 
 * Secure coding: cross-site scripting, interpreter injections (SQL, LDAP, JSON injections and so on), use only strong crypto, use filtering and escaping
 * Secure design: attack surface reduction, principle of least privilege (a user should have only as many rights as it needs to do its job), secure defaults	
-* Security review: Includes an examination of threat models, tools outputs, and performance against the quality gates and bug bars (a bug bar is a list of security vulnerabilities with then according severity: for example there can be a constraint that there will be no release if there are known vulnerabilities in the application with a ``critical'' or ``important'' rating). It results in one of three different outcomes: Passed, Passed with exceptions, failed  
+* Security review: Includes an examination of threat models, tools outputs, and performance against the quality gates and bug bars (a bug bar is a list of security vulnerabilities with then according severity: for example there can be a constraint that there will be no release if there are known vulnerabilities in the application with a "critical" or "important" rating). It results in one of three different outcomes: Passed, Passed with exceptions, failed  
 
 
 # Bucket Requirements
