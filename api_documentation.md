@@ -155,11 +155,11 @@ http://OSIAMHOST:8080/osiam-server/ServiceProviderConfigs
 OSIAM supports search on both SCIM resource types, user
 * Users: 
 ```
-http://OSIAMHOST:8080/osiam-server/Userss
+http://OSIAMHOST:8080/osiam-server/Users
 ```
 * Groups
 ```
-http://OSIAMHOST:8080/osiam-server/Groupss
+http://OSIAMHOST:8080/osiam-server/Groups
 ```
 
 ### Search filtering including logical operators
