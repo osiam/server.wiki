@@ -39,7 +39,12 @@ You should be able to find some processes running under the postgres user and at
 	postgres 19930  0.0  0.0  47620  2372 ?        Ss   10:54   0:00 postgres: autovacuum launcher process
 	postgres 19931  0.0  0.0  17388  1344 ?        Ss   10:54   0:00 postgres: stats collector process
 
-Download the OSIAM .war file 
+Choose the OSIAM version
+* latest version: 0.6
+* recommended versions: 0.6 and later
+* versions before 0.6 are not compatible to this guide
+
+Download the OSIAM .war file
 
 	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-server/<VERSION>/osiam-server-<VERSION>.war
 
@@ -78,7 +83,7 @@ while being in the directory where you unpacked the sources.
 
 OSIAM needs to be instructed on how to connect to the database and some additional information. Create the file 
 
-	/etc/osiam/server.properties
+	/etc/osiam/osiam.properties
 
 with content based on this example:
 
