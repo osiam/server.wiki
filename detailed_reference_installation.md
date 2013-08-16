@@ -131,7 +131,7 @@ You should see the following output:
 
 Now you can check from the commandline if OSIAM started correctly using the following command:
 
-	$ curl http://localhost:8080/osiam-server/ServiceProviderConfig
+	$ curl http://localhost:8080/osiam-server/ServiceProviderConfigs
 
 Everything is fine when you see a JSON string as response that looks like this:
 
