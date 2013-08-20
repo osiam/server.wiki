@@ -104,7 +104,7 @@ To deploy OSIAM in the previously installed Tomcat the downloaded .war file need
 
 	$ sudo mv osiam-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-server.war
 
-Edit the file ``/etc/tomcat7/catalina.properties``. Add to the parameter ``shared.loader`` the complete path of the directory where the file ``server.properties`` was put earlier, e.g.
+Edit the file ``/etc/tomcat7/catalina.properties``. Add to the parameter ``shared.loader`` the complete path of the directory where the file ``osiam.properties`` was put earlier, e.g.
 
 	shared.loader=/var/lib/tomcat7/shared/classes,/var/lib/tomcat7/shared/*.jar,/etc/osiam
 
