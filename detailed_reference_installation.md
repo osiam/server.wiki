@@ -98,7 +98,7 @@ The init.sql executed earlier set some defaults in the database for the new OSIA
 
 ## Deployment into the application server
 
-To deploy OSIAM in the previously installed Tomcat the downloaded .war file needs to be moved into Tomcat's webapp directory:
+To deploy OSIAM in the previously installed Tomcat the downloaded .war file needs to be renamed and moved into Tomcat's webapp directory:
 
 	$ sudo mv osiam-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-server.war
 
