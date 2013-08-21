@@ -39,10 +39,8 @@ You should be able to find some processes running under the postgres user and at
 	postgres 19930  0.0  0.0  47620  2372 ?        Ss   10:54   0:00 postgres: autovacuum launcher process
 	postgres 19931  0.0  0.0  17388  1344 ?        Ss   10:54   0:00 postgres: stats collector process
 
-Choose the OSIAM version
-* latest version: 0.6
-* recommended versions: 0.6 and later
-* versions before 0.6 are not compatible to this guide
+We recommend to choose the latest OSIAM release version:
+* https://github.com/osiam/server/releases
 
 Download the OSIAM .war file
 
