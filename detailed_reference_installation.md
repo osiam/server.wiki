@@ -72,9 +72,9 @@ and run the following commands:
 
 to create the user and the database, granting the user full access to the database and finally quitting the database commandine.
 
-Now initializing the database by calling 
+Now initializing the database as user osiam by calling 
 
-	$ psql -f ./sql/init.sql
+	$ psql -f ./sql/init.sql -U osiam
 
 while being in the directory where you unpacked the sources.
 
