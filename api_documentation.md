@@ -300,7 +300,7 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 ```
 See [SCIMv2 specification](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.2.1) for further details.
 
-### Get a single User by his access token
+### Get a single User by his access token ("OSIAM Me")
 
 To get a single user by his access token you need to send a GET or POST request to the URL:
 
@@ -315,7 +315,7 @@ e.g.:
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET OSIAMHOST:8080/osiam-server/Users/me
 ```
-This functionality is specific to OSIAM and not covered by the SCIMv2 specification.
+This functionality is specific to OSIAM and not covered by the SCIMv2 specification. It is inspired by Facebook's /me but returns a SCIM compliant record of the user, as mentioned above.
 
 ### Create a new User
 
