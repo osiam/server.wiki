@@ -54,6 +54,7 @@ To get a basic overview of OSIAMs API the following section shows lists of the H
 #### Functional endpoints (resources)
 <table>
 <tr><td> /Users                  </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
+<tr><td> /Users/me                  </td><td> OSIAM    </td><td> GET POST </td><td>                     </td></tr>
 <tr><td> /Groups                 </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
 <tr><td> /Bulk                   </td><td> SCIMv2    </td><td> POST                       </td><td> not yet implemented </td></tr>
 <tr><td> /.search                </td><td> SCIMv2    </td><td> GET POST                   </td><td> not yet implemented </td></tr>
