@@ -72,7 +72,7 @@ and run the following commands:
 
 to create the user and the database, granting the user full access to the database and finally quitting the database commandine.
 
-To run the following initializing script with given username & password, PostgreSQL has to be configured in the pg_hba.conf from peer authentication to password.
+To run the following initialization script with given username & password, PostgreSQL has to be configured in the pg_hba.conf from peer authentication to password.
 
 Now initializing the database as user osiam by calling 
 
