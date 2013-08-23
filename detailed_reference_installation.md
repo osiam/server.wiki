@@ -18,7 +18,7 @@ This document takes the following prerequisites as basis:
 </table>
 All of the items are freshly installed. If you use a minimum Debian installation you may want to install additional packages thatare required for the described process:
 
-	$ apt-get install unzip sudo curl
+	# apt-get install unzip sudo curl
 
 If you have an existing and older installation, you are using different version or a different OS, AppServer or DB this document may not match your situation. 
 
