@@ -52,7 +52,7 @@ Their are 2 gateways between the auth-server and the resource-server.
 - GET: used to get the needed information about the client and the user who wants to log in
 - PUT: used to store the expire date of a given access token into the database since only the ressource server has access to the database
 
-** resource-server -> auth-server**
+**resource-server -> auth-server**
 - GET: validates a given access token
 
 ![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/index.php/File:ArchitectureModel.jpg)
