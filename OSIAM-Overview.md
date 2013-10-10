@@ -3,6 +3,7 @@ This page contains some high level view on the OSIAM project. Visit https://osia
 
 Chapters:
 - [Functional overview](https://github.com/osiam/server/wiki/OSIAM-Overview#functional-overview)
+  - [Architecture model](https://github.com/osiam/server/wiki/OSIAM-Overview#architecture-model)
   - [SCIMv2](https://github.com/osiam/server/wiki/OSIAM-Overview#scimv2)
   - [OAuth 2.0](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20)
   - [Facebook Connect](https://github.com/osiam/server/wiki/OSIAM-Overview#facebook-connect)
@@ -48,11 +49,11 @@ The purpose of the Resource server is to handle all User and Group relevant data
 
 Their are 2 gateways between the auth-server and the resource-server.
 
-**auth-server -> resource-server**
+**auth-server >> resource-server**
 - GET: used to get the needed information about the client and the user who wants to log in
 - PUT: used to store the expire date of a given access token into the database since only the ressource server has access to the database
 
-**resource-server -> auth-server**
+**resource-server >> auth-server**
 - GET: validates a given access token
 
 ![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/index.php/File:ArchitectureModel.jpg)
