@@ -20,6 +20,23 @@ Chapters:
   - [Operating System](https://github.com/osiam/server/wiki/OSIAM-Overview#operating-system)
   - [Databases](https://github.com/osiam/server/wiki/OSIAM-Overview#databases)
 
+## Architecture model
+
+The OSIAM server is splitted into the authentication - and the resource - server.
+
+### Authentication Server
+
+The purpose of the Authentication Server is to valid the User or the service who wants to log in into the system.
+It also checks if the given accesstoken is valid.
+
+### Resource Server
+
+The purpose of the Resource server is to handle all User and Group relevant data. 
+
+![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/index.php/File:ArchitectureModel.jpg)
+
+
+
 ## Functional overview
 OSIAM stands for Open Source Identity & Access Management. It is a secure and lightweight identity store that handles also processes like authentication and authorization. OSIAM is based on open standards. These standards in combination provide a secure way letting trusted or untrusted clients access.
 OSIAM is developed with the following use cases in mind:
