@@ -6,6 +6,16 @@ If you are looking into rolling out a number of OSIAM installations our [Puppet 
 
 For convenience reasons we will provide OSIAM in the near future also packaged as .deb or .rpm.
 
+
+Chapters:
+- [Requirements](https://github.com/osiam/server/wiki/detailed_reference_installation#requirements)
+- [The operating system](https://github.com/osiam/server/wiki/detailed_reference_installation#the-operating-system)
+- [Database setup](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup)
+- [Configuring OSIAM](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-osiam)
+- [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
+- [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#next-steps)
+
+
 ## Requirements
 
 This document takes the following prerequisites as basis:
