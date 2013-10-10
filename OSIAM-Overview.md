@@ -20,22 +20,6 @@ Chapters:
   - [Operating System](https://github.com/osiam/server/wiki/OSIAM-Overview#operating-system)
   - [Databases](https://github.com/osiam/server/wiki/OSIAM-Overview#databases)
 
-## Architecture model
-
-The OSIAM server is splitted into the authentication - and the resource - server.
-
-### Authentication Server
-
-The purpose of the Authentication Server is to valid the User or the service who wants to log in into the system.
-It also checks if the given accesstoken is valid.
-
-### Resource Server
-
-The purpose of the Resource server is to handle all User and Group relevant data. 
-
-![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/index.php/File:ArchitectureModel.jpg)
-
-
 
 ## Functional overview
 OSIAM stands for Open Source Identity & Access Management. It is a secure and lightweight identity store that handles also processes like authentication and authorization. OSIAM is based on open standards. These standards in combination provide a secure way letting trusted or untrusted clients access.
@@ -46,6 +30,33 @@ OSIAM is developed with the following use cases in mind:
 * secure login (e.g. 2-factor authentication / step-up authentication)
 * single sign-on for applications
 * free SCIMv2 provider
+
+### Architecture model
+
+The OSIAM server is splitted into the authentication - and the resource - server.
+
+#### Authentication Server
+
+The purpose of the Authentication Server is to valid the User or the service who wants to log in into the system.
+It also checks if the given accesstoken is valid.
+
+#### Resource Server
+
+The purpose of the Resource server is to handle all User and Group relevant data. 
+
+#### Gateways between these systems
+
+Their are 2 gateways between the auth-server and the resource-server.
+
+**auth-server -> resource-server**
+- GET: used to get the needed information about the client and the user who wants to log in
+- PUT: used to store the expire date of a given access token into the database since only the ressource server has access to the database
+
+** resource-server -> auth-server**
+- GET: validates a given access token
+
+![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/index.php/File:ArchitectureModel.jpg)
+
 
 ### SCIMv2
 SCIM ([System for Cross-domain Identity Management](http://www.simplecloud.info)) is a standard with it's second incarnation being in draft phase at the IETF.
