@@ -56,7 +56,7 @@ Their are 2 gateways between the auth-server and the resource-server.
 **resource-server >> auth-server**
 - GET: validates a given access token
 
-![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/index.php/File:ArchitectureModel.jpg)
+![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/images/7/79/ArchitectureModel.jpg)
 
 
 ### SCIMv2
