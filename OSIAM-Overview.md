@@ -34,24 +34,25 @@ OSIAM is developed with the following use cases in mind:
 
 ### Architecture model
 
-The OSIAM server is splitted into the authentication - and the resource - server.
+The OSIAM server is splitted into the authentication server and the resource server.
 
 #### Authentication Server
 
-The purpose of the Authentication Server is to valid the User or the service who wants to log in into the system.
-It also checks if the given accesstoken is valid.
+The purpose of the Authentication Server is to authenticate the client and the user which are trying to get access to the resource server by providing a valid access token.
+
+It also validate the given access token for the resource server.
 
 #### Resource Server
 
-The purpose of the Resource server is to handle all User and Group relevant data. 
+The purpose of the Resource server is to handle all SCIM endpoints, the OAuth2 client endpoint and facebook's /me endpoint.
 
 #### Gateways between these systems
 
-Their are 2 gateways between the auth-server and the resource-server.
+There are 2 gateways between the auth-server and the resource-server.
 
 **auth-server >> resource-server**
 - GET: used to get the needed information about the client and the user who wants to log in
-- PUT: used to store the expire date of a given access token into the database since only the ressource server has access to the database
+- PUT: used to store the expiry date of the client approval into the database since only the ressource server has access to the it.
 
 **resource-server >> auth-server**
 - GET: validates a given access token
@@ -102,7 +103,6 @@ To get a basic overview of OSIAMs API the following section shows lists of the H
 #### Functional endpoints (resources)
 <table>
 <tr><td> /Users                  </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
-<tr><td> /Users/me                  </td><td> OSIAM    </td><td> GET POST </td><td>                     </td></tr>
 <tr><td> /Groups                 </td><td> SCIMv2    </td><td> GET PUT POST DELETE UPDATE </td><td>                     </td></tr>
 <tr><td> /Bulk                   </td><td> SCIMv2    </td><td> POST                       </td><td> not yet implemented </td></tr>
 <tr><td> /.search                </td><td> SCIMv2    </td><td> GET POST                   </td><td> not yet implemented </td></tr>
