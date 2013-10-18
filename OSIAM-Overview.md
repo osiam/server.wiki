@@ -98,6 +98,11 @@ To get a basic overview of OSIAMs API the following section shows lists of the H
 <tr><td> /oauth2/authorize </td><td> OAuth 2.0 </td><td> yes   </td><td>                     </td></tr>
 <tr><td> /oauth2/token     </td><td> OAuth 2.0 </td><td> no    </td><td>                     </td></tr>
 <tr><td> /oauth2/revoke    </td><td> OAuth 2.0 </td><td> no    </td><td> not yet implemented </td></tr>
+<tr><td> /authentication/user/{userId} </td><td> OAuth 2.0 </td><td> yes   </td><td> GET </td></tr>
+<tr><td> /authentication/client/{clientId} </td><td> OAuth 2.0 </td><td> yes   </td><td> GET </td></tr>
+<tr><td> /authentication/client/{clientId} </td><td> OAuth 2.0 </td><td> yes   </td><td> PUT </td></tr>
+<tr><td> /token/validate/{accessToken} </td><td> OAuth 2.0 </td><td> yes   </td><td> GET </td></tr>
+<tr><td> /token/{accessToken} </td><td> OAuth 2.0 </td><td> yes   </td><td> GET </td></tr>
 </table>
 
 #### Functional endpoints (resources)
