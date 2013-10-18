@@ -53,17 +53,21 @@ We recommend to choose the latest OSIAM release version.
 * Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/
 * GitHub Release Tags: https://github.com/osiam/server/releases
 
-Download the OSIAM .war file
+Download the OSIAM .war files for auth-server and resource-server
 
-	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-server/<VERSION>/osiam-server-<VERSION>.war
+	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-auth-server/<VERSION>/osiam-auth-server-<VERSION>.war
+
+	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-resource-server/<VERSION>/osiam-resource-server-<VERSION>.war
 
 and the OSIAM sources
 
-	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-server/<VERSION>/osiam-server-<VERSION>-sources.jar
+	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-auth-server/<VERSION>/osiam-auth-server-<VERSION>-sources.jar
+
+	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-resource-server/<VERSION>/osiam-resource-server-<VERSION>-sources.jar
 
 and unpack the sources
 
-	$ unzip osiam-server-<VERSION>-sources.jar
+	$ unzip osiam-resource-server-<VERSION>-sources.jar
 
 ## Database setup
 
@@ -103,6 +107,9 @@ with content based on this example:
 	db.username=osiam
 	db.password=<YOUR_PASSWORD>
 	osiam.profiling=false
+	osiam.server.port=8080
+	osiam.server.host=localhost
+	osiam.server.http.scheme=http
 
 The init.sql executed earlier set some defaults in the database for the new OSIAM instance:
 
@@ -111,9 +118,10 @@ The init.sql executed earlier set some defaults in the database for the new OSIA
 
 ## Deployment into the application server
 
-To deploy OSIAM in the previously installed Tomcat the downloaded .war file needs to be renamed and moved into Tomcat's webapp directory:
+To deploy OSIAM in the previously installed Tomcat the downloaded .war files needs to be renamed and moved into Tomcat's webapp directory:
 
-	$ sudo mv osiam-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-server.war
+	$ sudo mv osiam-auth-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-auth-server.war
+	$ sudo mv osiam-resource-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-resource-server.war
 
 Edit the file ``/etc/tomcat7/catalina.properties``. Add to the parameter ``shared.loader`` the complete path of the directory where the file ``osiam.properties`` was put earlier, e.g.
 
@@ -142,7 +150,7 @@ You should see the following output:
 
 Now you can check from the commandline if OSIAM started correctly using the following command:
 
-	$ curl http://localhost:8080/osiam-server/ServiceProviderConfigs
+	$ curl http://localhost:8080/osiam-resource-server/ServiceProviderConfigs
 
 Everything is fine when you see a JSON string as response that looks like this:
 
