@@ -21,7 +21,7 @@ Chapters:
 This document takes the following prerequisites as basis:
 <table>
 <tr><td>Category</td><td>Prerequisite</td><td>Comment</td></tr>
-<tr><td>Operating Systems</td><td>Debian Wheezy, Ubuntu 12.04 and later, Fedora 18 and later</td><td>Debian Wheezy recommended for minimal installation with system tools and SSH server only</td></tr>
+<tr><td>Operating Systems</td><td>Debian Wheezy, Ubuntu 12.04 and later, Fedora 18 and later</td><td>Debian Wheezy recommended. Install with "Standard system utilities" and "SSH server".</td></tr>
 <tr><td>Runtime Environment</td><td>Java 1.7, OpenJDK 1.7.0_03 JRE</td><td>apt-get install openjdk-7-jre</td></tr>
 <tr><td>Application Server</td><td>Tomcat 7.0.28</td><td>apt-get install tomcat7</td></tr>
 <tr><td>Database</td><td>PostgreSQL 9.1.9</td><td>apt-get install postgresql-9.1</td></tr>
