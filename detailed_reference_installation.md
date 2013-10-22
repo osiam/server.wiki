@@ -119,6 +119,7 @@ with content based on this example:
 
 	db.driver=org.postgresql.Driver
 	db.url=jdbc:postgresql://localhost:5432/osiam
+	db.dialect=org.hibernate.dialect.PostgresPlusDialect
 	db.username=osiam
 	db.password=<YOUR_PASSWORD>
 	osiam.profiling=false
