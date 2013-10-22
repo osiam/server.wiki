@@ -86,13 +86,28 @@ and run the following commands:
 
 to create the user and the database, granting the user full access to the database and finally quitting the database commandine.
 
-<!-- To run the following initialization script with given username & password, PostgreSQL has to be configured in the pg_hba.conf from peer authentication to password. -->
-
 Now initializing the database as user osiam by calling 
 
 	$ psql -f ./sql/init.sql -U osiam
 
 while being in the directory where you unpacked the sources.
+
+If you Linux user is not 'osiam' you may get an an error message like
+
+	psql: FATAL:  Peer authentication failed for user "osiam"
+
+In that case you must change the local authentication method for postgreSQL in
+
+	/etc/postgresql/9.1/main/pg_hba.conf
+
+Find the line 
+
+	local   all             all                                     peer
+
+and replace the "peer" with "md5". Afterwards restart the database and rerun the import command from above:
+
+	$ /etc/init.d/postgresql restart
+	$ psql -f ./sql/init.sql -U osiam
 
 ## Configuring OSIAM
 
