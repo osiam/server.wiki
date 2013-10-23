@@ -130,7 +130,7 @@ with content based on this example:
 The init.sql executed earlier set some defaults in the database for the new OSIAM instance:
 
 * Demo user with name 'marissa' and password 'koala'.
-* Default client with an redirect URI set to ``http://localhost:5000/oauth2``. 
+* Default client with ID 'example-client', secret 'secret' an the redirect URI set to ``http://localhost:5000/oauth2``. 
 
 ## Deployment into the application server
 
