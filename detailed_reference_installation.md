@@ -118,7 +118,7 @@ The init.sql script set some defaults in the database for the new OSIAM instance
 <tr><td>Password</td><td>koala</td></tr>
 <tr><td>Client ID</td><td>example client</td></tr>
 <tr><td>Client secret</td><td>secret</td></tr>
-<tr><td>Client redirect URI</td><td>``http://localhost:5000/oauth2``</td></tr>
+<tr><td>Client redirect URI</td><td>http://localhost:5000/oauth2</td></tr>
 <tr><td>Client scopes</td><td>GET POST PUT PATCH DELETE</td></tr>
 </table>
 
