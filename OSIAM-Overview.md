@@ -63,7 +63,7 @@ There are 2 gateways between the auth-server and the resource-server.
 ### SCIMv2
 SCIM ([System for Cross-domain Identity Management](http://www.simplecloud.info)) is a standard with it's second incarnation being in draft phase at the IETF.
 SCIMv2 defines a [REST](http://en.wikipedia.org/wiki/Representational_state_transfer) based interface for managing users and groups with a focus on web based scenarios, though it is also a good choice for internal use cases to ensure interoperability and simplicity of the solution.
-SCIM supports similar use cases LDAP does, it just does not care about care about the storage (e.g. directory, RDBMS, NoSQL-DB) and is made for todays decentral internet technology. The specification therefore also covers issues of user account provisioning and interoperability topics with existing internet standards.
+SCIM supports similar use cases LDAP does, it just does not care about the storage (e.g. directory, RDBMS, NoSQL-DB) and is made for todays decentral internet technology. The specification therefore also covers issues of user account provisioning and interoperability topics with existing internet standards.
 
 ### OAuth 2.0
 [OAuth 2.0](http://oauth.net/2/) is utilized to secure the OSIAM API. OAuth is a widley accepted standard supported by all large service providers in the internet like Amazon, Google, LinkedIn and Salesforce [to name a few](http://en.wikipedia.org/wiki/OAuth#List_of_OAuth_service_providers).
