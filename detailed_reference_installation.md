@@ -131,6 +131,7 @@ The init.sql executed earlier set some defaults in the database for the new OSIA
 
 * Demo user with name 'marissa' and password 'koala'.
 * Default client with ID 'example-client', secret 'secret' an the redirect URI set to ``http://localhost:5000/oauth2``. 
+* The client is authorized for the scopes GET, POST, PUT, PATCH and DELETE.
 
 ## Deployment into the application server
 
