@@ -23,13 +23,13 @@ Chapters:
      - [Get a single User] (https://github.com/osiam/server/wiki/api_documentation#get-a-single-user)
      - [Get a single User by his access token ("OSIAM Me")](https://github.com/osiam/server/wiki/api_documentation#get-a-single-user-by-his-access-token-osiam-me)
      - [Create a new User] (https://github.com/osiam/server/wiki/api_documentation#create-a-new-user)
-     - [Replace an old User] (https://github.com/osiam/server/wiki/api_documentation#replace-an-old-user)
+     - [Replace an existing User] (https://github.com/osiam/server/wiki/api_documentation#replace-an-existing-user)
      - [Update an User](https://github.com/osiam/server/wiki/api_documentation#update-an-user)
      - [Delete an User](https://github.com/osiam/server/wiki/api_documentation#delete-an-user)
  - [Group management](https://github.com/osiam/server/wiki/api_documentation#group-management)
      - [Get a single Group](https://github.com/osiam/server/wiki/api_documentation#get-a-single-group)
      - [Create a new Group](https://github.com/osiam/server/wiki/api_documentation#create-a-new-group)
-     - [Replace an old Group](https://github.com/osiam/server/wiki/api_documentation#replace-an-old-group)
+     - [Replace an existing Group](https://github.com/osiam/server/wiki/api_documentation#replace-an-existing-group)
      - [Update an Group](https://github.com/osiam/server/wiki/api_documentation#update-an-group)
      - [Delete an Group](https://github.com/osiam/server/wiki/api_documentation#delete-an-group)
 - [OSIAM] (https://github.com/osiam/server/wiki/api_documentation#osiam)
@@ -331,7 +331,7 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 
 See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
 
-### Replace an old User
+### Replace an existing User
 To replace an existing user you need to send the user input as json via put to the url
 
 ```http
@@ -416,7 +416,7 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 
 See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
 
-### Replace an old Group
+### Replace an existing Group
 To replace a group you need to send the group input as json via put to the url
 
 ```http
