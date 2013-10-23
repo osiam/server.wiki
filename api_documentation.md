@@ -94,7 +94,7 @@ First the "authorization code" is required. This happens with the so called [aut
 The client that wants to get the authorization code redirects the user's browser to the authorization server providing several parameters shown in the example request below:
 
 ```http
-https://OSIAMHOST:8443/osiam-auth-server/oauth/authorize?client_id=CLIENT_ID&response_type=code&redirect_uri=CLIENT_REDIRECT_URI&scope=ACCESSTOKEN_SCOPES
+https://<OSIAMHOST>:8443/osiam-auth-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENT_REDIRECT_URI>&scope=<SCOPES>
 ```
 
 This request an all consequent examples are based on an encrypted connection, if you do not have SSL enabled on your application server, the protocol prefix is only 'http://' and the port is likely to be '8080'.
@@ -103,10 +103,10 @@ The additional parameters in the example shortly explained:
 * OSIAMHOST - is the hostname or IP address of the machine OSIAM is running on. 
 * CLIENT_ID - is the identifier of the client the client was registered with on OSIAM's client management interface.
 * CLIENT_REDIRECT_URI - the redirect URI of the client. This URI must begin with the value of the redirect URI stored in OSIAM's database for that client, or it can be identical to it. So you can provide additional parameters for the redirect URI in the authorization request.
-* ACCESSTOKEN_SCOPES - the requested [scopes](#Scopes) for the access token.
+* SCOPES - the [scopes](#Scopes) the client wants to be authorized for when using the access token.
 
 ##### Interactive Authorization
-Now the user sees a page to authenticate himself (e.g. using a username and a password). After successful authentification and when the client is configured in the OSIAM database that way, the user will also be asked to authorize the client.
+Now the user sees a page to authenticate himself (e.g. using a username and a password). After successful authentication and when the client is configured in the OSIAM database that way, the user will also be asked to authorize the client.
 
 ##### Authorization Response
 The server now sends an [authorization response](http://tools.ietf.org/html/rfc6749#section-4.1.2) that includes the authorization code and redirects the user back to the client. If something goes wrong an [error response](http://tools.ietf.org/html/rfc6749#section-4.1.2.1) is send.
@@ -116,7 +116,7 @@ With the authentication code the client can now talk directly to the server to r
 [HTTP basic authentication](http://tools.ietf.org/html/rfc2617). An example access token request below:
 
 ```sh
-curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "code=AUTH_CODE&grant_type=authorization_code&redirect_uri=CLIENT_PROVIDED_URI" http://OSIAMHOST:8080/osiam-auth-server/oauth/token
+curl -H "Authorization: Basic <BASE64_CLIENT_CREDENTIALS>" -X POST -d "code=<AUTH_CODE>&grant_type=authorization_code&redirect_uri=<CLIENT_PROVIDED_URI>" http://<OSIAMHOST>:8080/osiam-auth-server/oauth/token
 ```
 
 The parameters (beside the OSIAMHOST are):
@@ -132,19 +132,31 @@ This grant provides the possibility to get an access token without user interact
 Authorization request/response from the authorization code grant is not required. is necessary, only the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.3.2) and [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used.
 
 ```sh
-curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "grant_type=password&username=USER_NAME&password=PASSWORD&scope=ACCESSTOKEN_SCOPES" http://OSIAMHOST:8080/osiam-auth-server/oauth/token
+curl -H "Authorization: Basic <BASE64_CLIENT_CREDENTIALS>" -X POST -d "grant_type=password&username=<USERNAME>&password=<PASSWORD>&scope=<SCOPES>" http://<OSIAMHOST>:8080/osiam-auth-server/oauth/token
 ```
 
 The parameters are similar to the access token request from the authorization code grant, but the user credentials are provided using the parameter
-* USER_NAME and
+* USERNAME and
 * PASSWORD
+
+An example based on [OSIAM's default setup](https://github.com/osiam/server/wiki/detailed_reference_installation#default-setup):
+
+```sh
+curl -H "Authorization: Basic ZXhhbXBsZS1jbGllbnQ6c2VjcmV0" -X POST -d "grant_type=password&username=marissa&password=koala&scope=GET POST PUT PATCH DELETE" http://localhost:8080/osiam-auth-server/oauth/token
+```
 
 ### Client Credentials Grant
 This grant provides a possibility to get an access token without user interaction and needs only client credentials, no authorization request is required, only the [Access Token Request](http://tools.ietf.org/html/rfc6749#section-4.4.2) and [HTTP Basic Authentication](http://tools.ietf.org/html/rfc2617) is used.
 
 ```sh
-curl -H "Authorization: Basic {BASE64_CLIENT_CREDENTIALS}" -X POST -d "grant_type=client_credentials&scope=ACCESSTOKEN_SCOPES"
-http://OSIAMHOST:8080/osiam-auth-server/oauth/token
+curl -H "Authorization: Basic <BASE64_CLIENT_CREDENTIALS>" -X POST -d "grant_type=client_credentials&scope=<SCOPES>"
+http://<OSIAMHOST>:8080/osiam-auth-server/oauth/token
+```
+
+An example based on [OSIAM's default setup](https://github.com/osiam/server/wiki/detailed_reference_installation#default-setup)
+
+```sh
+curl -H "Authorization: Basic ZXhhbXBsZS1jbGllbnQ6c2VjcmV0" -X POST -d "grant_type=client_credentials&scope=GET POST PUT PATCH DELETE" http://localhost:8080/osiam-auth-server/oauth/token
 ```
 
 ## Scopes
