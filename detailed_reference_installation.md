@@ -11,6 +11,7 @@ Chapters:
 - [Requirements](https://github.com/osiam/server/wiki/detailed_reference_installation#requirements)
 - [The operating system](https://github.com/osiam/server/wiki/detailed_reference_installation#the-operating-system)
 - [Database setup](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup)
+- [Default setup](https://github.com/osiam/server/wiki/detailed_reference_installation#default-setup)
 - [Configuring OSIAM](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-osiam)
 - [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
 - [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#next-steps)
@@ -109,6 +110,20 @@ and replace the "peer" with "md5". Afterwards restart the database and rerun the
 	$ /etc/init.d/postgresql restart
 	$ psql -f ./sql/init.sql -U osiam
 
+## Default setup
+The init.sql script set some defaults in the database for the new OSIAM instance.
+
+<table>
+<tr><td>Username</td><td>marissa</td></tr>
+<tr><td>Password</td><td>koala</td></tr>
+<tr><td>Client ID</td><td>example client</td></tr>
+<tr><td>Client secret</td><td>secret</td></tr>
+<tr><td>Client redirect URI</td><td>``http://localhost:5000/oauth2``</td></tr>
+<tr><td>Client scopes</td><td>GET POST PUT PATCH DELETE</td></tr>
+</table>
+
+The base64 encoded value for the default client's ID and secrect is ``ZXhhbXBsZS1jbGllbnQ6c2VjcmV0``
+
 ## Configuring OSIAM
 
 OSIAM needs to be instructed on how to connect to the database and some additional information. Create the file 
@@ -126,12 +141,6 @@ with content based on this example:
 	osiam.server.port=8080
 	osiam.server.host=localhost
 	osiam.server.http.scheme=http
-
-The init.sql executed earlier set some defaults in the database for the new OSIAM instance:
-
-* Demo user with name 'marissa' and password 'koala'.
-* Default client with ID 'example-client', secret 'secret' an the redirect URI set to ``http://localhost:5000/oauth2``. 
-* The client is authorized for the scopes GET, POST, PUT, PATCH and DELETE.
 
 ## Deployment into the application server
 
