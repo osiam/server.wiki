@@ -12,6 +12,7 @@ Chapters:
 - [The operating system](https://github.com/osiam/server/wiki/detailed_reference_installation#the-operating-system)
 - [Database setup](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup)
 - [Default setup](https://github.com/osiam/server/wiki/detailed_reference_installation#default-setup)
+- [Configuring Scim Extension](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension)
 - [Configuring OSIAM](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-osiam)
 - [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
 - [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#next-steps)
@@ -123,6 +124,18 @@ The init.sql script set some defaults in the database for the new OSIAM instance
 </table>
 
 The base64 encoded value for the default client's ID and secrect is ``ZXhhbXBsZS1jbGllbnQ6c2VjcmV0``
+
+## Configuring Scim Extension
+The previously executed init script will also add the tables to manage scim extensions.
+At the moment you can register an extension and all users will have this additional selfdefined fields. There are no pure scim core schema users anymore. The additional fields could be empty, so it will be optional for the users to fill them out with values.
+
+To add some selfdefined fields your previously have to define an extension with an URN. This URN must be unique. Here is an example of such an insert for postgres:
+
+`INSERT INTO scim_extension VALUES (UNIQUE_EXTENSION_ID, "UNIQUE_URN")`
+
+For adding the fields, you have to reference the previously added extension. You need to execute an insert something like this for postgres:
+
+`INSERT INTO scim_extension_field VALUES(UNIQUE_EXT_FIELD_ID, null, "SELFDEFINED_FIELD_NAME", null, UNIQUE_EXTENSION_ID)`
 
 ## Configuring OSIAM
 
