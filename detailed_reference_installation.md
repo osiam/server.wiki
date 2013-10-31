@@ -202,24 +202,31 @@ Earlier you saw what the default client and user credentials are. Of course you 
 
 Here is an example of how to replace to default setup:
 
-1. You need an access token in order to send commands to the server. So this is how you get it.
+You need an access token in order to send commands to the server. So this is how you get it.
+
 	$ curl -H "Authorization: Basic ZXhhbXBsZS1jbGllbnQ6c2VjcmV0" -X POST -d "grant_type=client_credentials&scope=GET POST PUT DELETE" http://localhost:8080/osiam-auth-server/oauth/token
+
 You will get an answer like:
+
 	{"access_token":“<YOUR_ACCESS_TOKEN>","token_type":"bearer","expires_in":716,"scope":"DELETE GET POST PUT"}
+
 Take the value from _access_token_ (shown in the example as <YOUR_ACCESS_TOKEN>) and put it in an environment variable.
 	$ YOUR_ACCESS_TOKEN=<YOUR_ACCESS_TOKEN>
 
-2. Add your client - see also [Parameters for clients](https://github.com/osiam/server/wiki/api_documentation#client-configuration)
+Add your client - see also [Parameters for clients](https://github.com/osiam/server/wiki/api_documentation#client-configuration)
+
 	curl -i -H "Accept:  application/json" -H "Content-type:  application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST localhost:8080/osiam-resource-server/Client -d '{"id": "<YOUR_CLIENT_ID>", "accessTokenValiditySeconds": "9999", "refreshTokenValiditySeconds": "9999", "redirectUri": "<YOUR_REDIRECT_URI>", "scope": ["POST", "PUT", "GET", "DELETE", "PATCH"], "validityInSeconds": "9999", "implicit": "false", "grants": ["authorization_code", "client_credentials", "refreshtoken"]}‘
 
-3. Delete default client
+Delete default client
+
 	curl -i -H "Accept:  application/json" -H "Content-type:  application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-resource-server/Client/example-client
 
-4. Get the default user‘s ID
+Get the default user‘s ID
+
 	curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET ‘localhost:8080/osiam-resource-server/Users?access_token=$YOUR_ACCESSTOKEN&filter=userName%20eq%20"marissa“’
+
 Extract the ID of the requested (default) user and use it in the following request to update the user with your preferred user credentials:
 
-5. Replace the default user
 	curl -i -H "Accept:  application/json" -H "Content-type:  application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT localhost:8080/osiam-resource-server/Users/<DEFAULT_USERS_ID> -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"","userName":"<YOUR_USERNAME>","password":"<YOUR_USERS_PASSWORD>"}' 
 
 ### SSL in Tomcat
