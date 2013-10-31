@@ -211,6 +211,7 @@ You will get an answer like:
 	{"access_token":“<YOUR_ACCESS_TOKEN>","token_type":"bearer","expires_in":716,"scope":"DELETE GET POST PUT"}
 
 Take the value from _access_token_ (shown in the example as <YOUR_ACCESS_TOKEN>) and put it in an environment variable.
+
 	$ YOUR_ACCESS_TOKEN=<YOUR_ACCESS_TOKEN>
 
 Add your client - see also [Parameters for clients](https://github.com/osiam/server/wiki/api_documentation#client-configuration)
