@@ -12,6 +12,7 @@ Chapters:
 - [The operating system](https://github.com/osiam/server/wiki/detailed_reference_installation#the-operating-system)
 - [Database setup](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup)
 - [Default setup](https://github.com/osiam/server/wiki/detailed_reference_installation#default-setup)
+- [Customized setup](https://github.com/osiam/server/wiki/detailed_reference_installation#customized-setup)
 - [Configuring Scim Extension](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension)
 - [Configuring OSIAM](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-osiam)
 - [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
@@ -194,6 +195,32 @@ Now you can check from the commandline if OSIAM started correctly using the foll
 Everything is fine when you see a JSON string as response that looks like this:
 
 	{"schemas":["urn:scim:schemas:core:1.0"],"patch":{"supported":true},"bulk":{"supported":false},"filter":{"supported":true,"maxResults":100},"changePassword":{"supported":false},"sort":{"supported":true},"etag":{"supported":false},"xmlDataFormat":{"supported":false},"authenticationSchemes":{"authenticationSchemes":[{"name":"Oauth2 Bearer","description":"OAuth2 Bearer access token is used for authorization.","specUrl":"http://tools.ietf.org/html/rfc6749","documentationUrl":"http://oauth.net/2/"}]}}r``
+
+### Customized Setup
+
+Earlier you saw what the default client and user credentials are. Of course you should use your own client and user credentials. 
+
+Here is an example of how to replace to default setup:
+
+1. You need an access token in order to send commands to the server. So this is how you get it.
+	$ curl -H "Authorization: Basic ZXhhbXBsZS1jbGllbnQ6c2VjcmV0" -X POST -d "grant_type=client_credentials&scope=GET POST PUT DELETE" http://localhost:8080/osiam-auth-server/oauth/token
+You will get an answer like:
+	{"access_token":“<YOUR_ACCESS_TOKEN>","token_type":"bearer","expires_in":716,"scope":"DELETE GET POST PUT"}
+Take the value from _access_token_ (shown in the example as <YOUR_ACCESS_TOKEN>) and put it in an environment variable.
+	$ YOUR_ACCESS_TOKEN=<YOUR_ACCESS_TOKEN>
+
+2. Add your client - see also [Parameters for clients](https://github.com/osiam/server/wiki/api_documentation#client-configuration)
+	curl -i -H "Accept:  application/json" -H "Content-type:  application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST localhost:8080/osiam-resource-server/Client -d '{"id": "<YOUR_CLIENT_ID>", "accessTokenValiditySeconds": "9999", "refreshTokenValiditySeconds": "9999", "redirectUri": "<YOUR_REDIRECT_URI>", "scope": ["POST", "PUT", "GET", "DELETE", "PATCH"], "validityInSeconds": "9999", "implicit": "false", "grants": ["authorization_code", "client_credentials", "refreshtoken"]}‘
+
+3. Delete default client
+	curl -i -H "Accept:  application/json" -H "Content-type:  application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X DELETE localhost:8080/osiam-resource-server/Client/example-client
+
+4. Get the default user‘s ID
+	curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET ‘localhost:8080/osiam-resource-server/Users?access_token=$YOUR_ACCESSTOKEN&filter=userName%20eq%20"marissa“’
+Extract the ID of the requested (default) user and use it in the following request to update the user with your preferred user credentials:
+
+5. Replace the default user
+	curl -i -H "Accept:  application/json" -H "Content-type:  application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT localhost:8080/osiam-resource-server/Users/<DEFAULT_USERS_ID> -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"","userName":"<YOUR_USERNAME>","password":"<YOUR_USERS_PASSWORD>"}' 
 
 ### SSL in Tomcat
 
