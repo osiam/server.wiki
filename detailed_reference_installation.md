@@ -95,6 +95,15 @@ Now initializing the database as user osiam by calling
 
 while being in the directory where you unpacked the sources.
 
+The default user and client inserts are moving from the **init.sql** script to the **insert.sql** script.
+Use the defaults for testing purpose or adapt them for non testing environments.
+
+After that you need to execute the inser.sql file as follows:
+
+	$ psql -f ./sql/insert.sql -U osiam
+
+while being in the directory where you unpacked the sources.
+
 If you Linux user is not 'osiam' you may get an an error message like
 
 	psql: FATAL:  Peer authentication failed for user "osiam"
