@@ -206,7 +206,7 @@ http://OSIAMHOST:8080/osiam-resource-server/ServiceProviderConfigs
 ```
 
 ## Search
-OSIAM supports search on both SCIM resource types, user
+OSIAM supports search on both SCIM resource types, user and group.
 * Users: 
 ```
 http://OSIAMHOST:8080/osiam-resource-server/Users
@@ -228,6 +228,8 @@ The following filter options are supported:
 * lt = less than
 * le = less equals
 
+**The value must be provided in double quotes. To provide a quote as part of the search value, the input must contain \" for each desired quote.**
+ 
 Here are some examples:
 
 ```http
@@ -256,6 +258,12 @@ http://OSIAMHOST:8080/osiam-resource-server/Users?access_token=YOUR_ACCESSTOKEN&
 http://OSIAMHOST:8080/osiam-resource-server/Users?access_token=YOUR_ACCESSTOKEN&filter=userName%20eq%20"TheUserName"%20or%20userName%20eq%20"TheUserName1"
 
 http://OSIAMHOST:8080/osiam-resource-server/Users?access_token=YOUR_ACCESSTOKEN&filter=(userName%20eq%20"TheUserName"%20or%20userName%20eq%20"TheUserName1")%20and%20meta.created%20gt%20"2013-05-23T13:12:45.672#;4302:00"
+```
+
+Also the "NOT" operator is supported. The parentheses are required and not optional. The "NOT" can also include filters already combined with "AND" and "OR".
+
+```http
+http://OSIAMHOST:8080/osiam-resource-server/Users?access_token=YOUR_ACCESSTOKEN&filter=active%20eq%20"true"%20and%20not%20(groups.display%20eq%20"TheGroupName")
 ```
 
 ### Limiting the output to predefined attributes
