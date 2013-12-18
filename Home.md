@@ -5,6 +5,7 @@ This is the central place for the OSIAM documentation. We have serveral types of
 ## Cross categories
 * [OSIAM Overview](https://github.com/osiam/server/wiki/OSIAM-Overview)
 * [Frequently Asked Questions/F.A.Q](https://www.osiam.org/pages/viewpage.action?pageId=1016171)
+* [Osiam Registration Module](https://github.com/osiam/server/wiki/OSIAM-Registration-Module)
 
 ## Installation & configuration
 * [Installation & Configuration](https://github.com/osiam/server/wiki/detailed_reference_installation)
