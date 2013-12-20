@@ -216,6 +216,82 @@ http://OSIAMHOST:8080/osiam-resource-server/Users
 http://OSIAMHOST:8080/osiam-resource-server/Groups
 ```
 
+### Parser grammar for search
+
+```h
+grammar LogicalOperatorRules;
+
+parse
+    : expression
+    ;
+
+expression
+    : expression OR expression    #orExp
+    | expression AND expression   #andExp
+    | NOT '(' expression ')'      #notExp
+    | '(' expression ')'          #braceExp
+    | FIELD PRESENT               #simplePresentExp
+    | FIELD OPERATOR VALUE        #simpleExp
+    ;
+
+OR
+    : 'or'
+    | 'Or'
+    | 'oR'
+    | 'OR'
+    ;
+
+AND
+    : 'and'
+    | 'And'
+    | 'aNd'
+    | 'anD'
+    | 'ANd'
+    | 'aND'
+    | 'AND'
+    ;
+
+NOT
+    : 'not'
+    | 'Not'
+    | 'nOt'
+    | 'noT'
+    | 'NOt'
+    | 'nOT'
+    | 'NOT'
+    ;
+
+PRESENT
+    : 'pr'
+    ;
+
+OPERATOR
+    : 'sw'
+    | 'co'
+    | 'eq'
+    | 'gt'
+    | 'ge'
+    | 'lt'
+    | 'le'
+    ;
+
+FIELD
+    : ([a-z] | [A-Z] | [0-9] | '.' | ':' | '_' | '-')+ 
+    ;
+
+ESCAPED_QUOTE
+    : '\\"'
+    ;
+
+VALUE
+    : '"'(ESCAPED_QUOTE | ~'"')*'"'
+    ;
+
+EXCLUDE
+    : [\b | \t | \r | \n]+ -> skip
+    ;
+```
+
 ### Search filtering including logical operators
 
 The following filter options are supported:
