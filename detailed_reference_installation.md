@@ -87,22 +87,25 @@ and run the following commands:
 	postgres=# GRANT ALL PRIVILEGES ON DATABASE osiam TO osiam;
 	postgres=# \q
 
-to create the user and the database, granting the user full access to the database and finally quitting the database commandine.
+to create the user and the database, granting the user full access to the database and finally quitting the database commandline.
+
+Go to the directory where you unpacked the sources.
+
+If you allready have a old setup delete all tables as user osiam by calling 
+
+	$ psql -f ./sql/drop_all.sql -U osiam
 
 Now initializing the database as user osiam by calling 
 
-	$ psql -f ./sql/init.sql -U osiam
+	$ psql -f ./sql/init_ddl.sql -U osiam
 
-while being in the directory where you unpacked the sources.
+Next you need to insert some basic data to the databse as user osiam by calling
 
-The default user and client inserts are moving from the **init.sql** script to the **insert.sql** script.
-Use the defaults for testing purpose or adapt them for non testing environments.
+	$ psql -f ./sql/init_data.sql -U osiam
 
-After that you need to execute the inser.sql file as follows:
+If you wan't to setup a test anviroment where you have some basic data to play with, you can create some scopes, grants, a test client and a simple user by calling
 
-	$ psql -f ./sql/insert.sql -U osiam
-
-while being in the directory where you unpacked the sources.
+	$ psql -f ./sql/example_data.sql -U osiam
 
 If you Linux user is not 'osiam' you may get an an error message like
 
