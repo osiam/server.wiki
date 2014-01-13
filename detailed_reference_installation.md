@@ -89,25 +89,25 @@ and run the following commands:
 
 to create the user and the database, granting the user full access to the database and finally quitting the database commandline.
 
-Go to the directory where you unpacked the sources.
+Go to the directory where you unpacked the sources. **Note:** The following statements have to be executed as the osiam database user.
 
-If you allready have a old setup delete all tables as user osiam by calling 
+If you already have an old setup delete all tables by calling 
 
 	$ psql -f ./sql/drop_all.sql -U osiam
 
-Now initializing the database as user osiam by calling 
+Now initialize the database by calling 
 
 	$ psql -f ./sql/init_ddl.sql -U osiam
 
-Next you need to insert some basic data to the databse as user osiam by calling
+Next you need to insert some basic data to the databse by calling
 
 	$ psql -f ./sql/init_data.sql -U osiam
 
-If you wan't to setup a test anviroment where you have some basic data to play with, you can create some scopes, grants, a test client and a simple user by calling
+If you want to setup a test environment where you have some basic data to play with, you can create some scopes, grants, a test client and a simple user by calling
 
 	$ psql -f ./sql/example_data.sql -U osiam
 
-If you Linux user is not 'osiam' you may get an an error message like
+If your Linux user is not 'osiam' you may get an an error message like
 
 	psql: FATAL:  Peer authentication failed for user "osiam"
 
@@ -119,13 +119,12 @@ Find the line
 
 	local   all             all                                     peer
 
-and replace the "peer" with "md5". Afterwards restart the database and rerun the import command from above:
+and replace the "peer" with "md5". Afterwards restart the database and rerun the import commands from above:
 
 	$ /etc/init.d/postgresql restart
-	$ psql -f ./sql/init.sql -U osiam
 
 ## Default setup
-The example_data.sql script set some defaults in the database for the new OSIAM instance.
+The example_data.sql script sets some defaults in the database for the new OSIAM instance.
 
 <table>
 <tr><td>Username</td><td>marissa</td></tr>
