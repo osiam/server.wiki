@@ -125,7 +125,7 @@ and replace the "peer" with "md5". Afterwards restart the database and rerun the
 	$ psql -f ./sql/init.sql -U osiam
 
 ## Default setup
-The init.sql script set some defaults in the database for the new OSIAM instance.
+The example_data.sql script set some defaults in the database for the new OSIAM instance.
 
 <table>
 <tr><td>Username</td><td>marissa</td></tr>
