@@ -1,4 +1,4 @@
-# API Documentation
+# HTTP API Documentation
 
 Chapters:
 - [Basics](https://github.com/osiam/server/wiki/api_documentation#basics)
