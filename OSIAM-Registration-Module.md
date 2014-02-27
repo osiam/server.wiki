@@ -1,9 +1,11 @@
-This module contains the OSIAM registration functionality.
+This module contains the OSIAM registration functionality. (DRAFT for next release!)
+* If you use the OSIAM Server Version 0.17.1 or before please jump to the [old configuration](https://github.com/osiam/server/wiki/OSIAM-Registration-Module/config-until-0.17.1)
+* otherwise follow the next chapters:
 
 The functionality consists of three parts which will be:
  * user registration
  * change password mechanism
- * change E-Mail mechanism
+ * change email mechanism
 
 # Deployment and configuration
 
@@ -35,7 +37,7 @@ The extension is configured with it's own namespace and will not conflict user d
 
 Start the database commandline:
 
-    $ sudo -u postgres psql
+    	$ sudo -u postgres psql
 
 Now insert it as user osiam by calling
 
@@ -50,164 +52,85 @@ For the registration module OSIAM needs some configuration values. Create the fi
 
 	/etc/osiam/osiam-registration.properties
 
-with content based on this example:
-
-    #The registration properties
-    osiam.web.registermail.from=
-    osiam.web.registermail.subject=
-    osiam.web.registermail.linkprefix=
-    osiam.web.registermail.content.path=
-    osiam.web.register.url=
-
-    #The change password properties
-    osiam.web.passwordlostmail.from=
-    osiam.web.passwordlostmail.subject=
-    osiam.web.passwordlostmail.linkprefix=
-    osiam.web.passwordlostmail.content.path=
-    osiam.web.password.url=
-
-    #The change e-mail properties
-    osiam.web.emailchange.from=
-    osiam.web.emailchange.subject=
-    osiam.web.emailchange.linkprefix=
-    osiam.web.emailchange.content.path=
-    osiam.web.email.url=
-    osiam.web.emailchange-info.subject=
-    osiam.web.emailchange-info.content.path=
-
-    #The required extension configuration including the needed field definition
-    #This are also the defaults and there is no need do change this values.
-    osiam.internal.scim.extension.urn=urn:scim:schemas:osiam:1.0:Registration
-    osiam.activation.token.field=activationToken
-    osiam.one.time.password.field=oneTimePassword
-    osiam.confirm.email.token.field=emailConfirmToken
-    osiam.temp.email.field=tempMail
-    
-    #The mail server configuration with defaults
-    osiam.mailServer.smtp.port=25
-    osiam.mailServer.host.name=localhost
-
-    #Configuration of the libs for bootstrap, jquery and angular.
-    #Change the versions if you prefer others than the defaults
-    osiam.html.dependencies.bootstrap=http://getbootstrap.com/dist/css/bootstrap.css
-    osiam.html.dependencies.angular=http://code.angularjs.org/1.2.0-rc.3/angular.min.js
-    osiam.html.dependencies.jquery=http://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js
+with content based on this [example](https://github.com/osiam/server/blob/4c56a7b8ff88664f31b37d3d5f75d41a982b0c64/registration-module/example/osiam-registration.properties)
 
 ### Configuration values explanation
 
-#### The registration values are:
+**osiam.mail.from**
 
-**osiam.web.registermail.from**
+The sender address from where the emails will be send to the user.
 
-The sender address from where the mail was send to the user.
+**osiam.mail.*.linkprefix**
+*register
+*changeemail
+*lostpassword
 
-**osiam.web.registermail.subject**
-
-The subject of the e-mail.
-
-**osiam.web.registermail.linkprefix**
-
-The controller URL on client side where the registration link will point to.
-This must be on client side and must not point directly to the osiam registration module due to security issues.
-The URL must end with either a '?' or a '&' character. This depends on whether you already have some parameter's or not.
+The controller URL on client side where the link will point to.
+This must be on client side and should not point directly to the osiam registration module due to security issues.
+The URL must end with either a '?' or a '&' character. This depends on whether you already have some parameters or not.
 If you don't have url parameter add the '?' character otherwise add the '&' character.
 
 Here some examples:
- * http://localhost:1234/client/activationMail?
- * http://localhost:1234/client/activationMail?someParameter=value&
+ * http://localhost:1234/client/action?
+ * http://localhost:1234/client/action?someParameter=value&
 
-**osiam.web.registermail.content.path**
+**osiam.html.*.url**
+*register
+*changeemail
+*lostpassword
 
-This is the path to the content text file for the e-mail. If no path is specified a default content will be used.
+The controller URL on client side where the call arrives, submitted by the HTML from.
+This must be a URL on client side and should not point directly to the osiam registration module due to security issues.
 
-**osiam.web.register.url**
-
-The controller URL on client side where the registration call arrives, submitted by the HTML from.
-This must be a URL on client side and must not point directly to the osiam registration module due to security issues.
-
-#### The change password values are:
-
-**osiam.web.passwordlostmail.from**
-
-The sender address from where the mail was send to the user.
-
-**osiam.web.passwordlostmail.subject**
-
-The subject of the e-mail.
-
-**osiam.web.passwordlostmail.linkprefix**
-
-The controller URL on client side where the change password link will point to.
-This must be on client side and must not point directly to the osiam registration module due to security issues.
-The URL must end with either a '?' or a '&' character. This depends on whether you already have some parameter's or not.
-If you don't have url parameter add the '?' character otherwise add the '&' character.
-
-Here some examples:
- * http://localhost:1234/client/activationMail?
- * http://localhost:1234/client/activationMail?someParameter=value&
-
-**osiam.web.passwordlostmail.content.path**
-
-This is the path to the content text file for the e-mail. If no path is specified a default content will be used.
-
-**osiam.web.password.url**
-
-The controller URL on client side where the change password call arrives, submitted by the HTML from.
-This must be a URL on client side and must not point directly to the osiam registration module due to security issues.
-
-#### The change E-Mail values are:
-
-**osiam.web.emailchange.from**
-
-The sender address from where the mail was send to the user.
-
-**osiam.web.emailchange.subject**
-
-The subject of the confirmation e-mail.
-
-**osiam.web.emailchange.linkprefix**
-
-The controller URL on client side where the change e-mail link will point to.
-This must be on client side and must not point directly to the osiam registration module due to security issues.
-The URL must end with either a '?' or a '&' character. This depends on whether you already have some parameter's or not.
-If you don't have url parameter add the '?' character otherwise add the '&' character.
-
-Here some examples:
- * http://localhost:1234/client/activationMail?
- * http://localhost:1234/client/activationMail?someParameter=value&
-
-**osiam.web.emailchange.content.path**
-
-This is the path to the content text file for the confirmation e-mail. If no path is specified a default content will be used.
-
-**osiam.web.email.url**
-
-The controller URL on client side where the change e-mail call arrives, submitted by the HTML from.
-This must be a URL on client side and must not point directly to the osiam registration module due to security issues.
-
-**osiam.web.emailchange-info.subject**
-
-The subject of the information e-mail. It will be send to the old address indicating the new address.
-
-**osiam.web.emailchange-info.content.path**
-
-The subject of the information e-mail. It will be send to the old address indicating the new address.
+TODO: all config values should explained
 
 ## Deployment into the application server
 To deploy the registration module into Tomcat server the downloaded .war files need to be renamed and moved into Tomcat's webapp directory:
 
 	$ sudo mv osiam-auth-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-auth-server.war
 
-For further information on Tomcat's configuration [read this section:](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
+For further information on Tomcat's configuration and how to add the /etc/osiam folder to the classpath, [read this section:](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
 
 # Integration
-For the integration in your app you need to define a client side mechanism for calling the registration module's HTTP API and
-to receive the user requests. The user agent will not directly speak with the registration module.
+For the integration in your app you need to define a client side mechanism for calling the registration module's HTTP API and to receive the user requests. The user agent will not directly speak with the registration module.
 
-You need also to enhance the request with the authorization header and a valid access token before sending to the
-registration modules HTTP endpoint.
+You need also to enhance the request with the authorization header and a valid access token before sending to the registration modules HTTP endpoint.
 
 The base URI for the module is: **http://HOST:PORT/osiam-registration-module**
+
+# The three mechanisms
+
+## Email templating
+As a new feature we decided to integrate the [thymeleaf](http://www.thymeleaf.org) template engine for
+creating email templates. Thymeleaf has a great integration with the actual version 4.0 of the Spring Framework which we use.
+
+### Template resolving
+
+For the three mechanisms mentioned below, we created default templates in english and german as HTML files. The default template language is english. You can have a look to the templates in the [resources folder](https://github.com/osiam/server/tree/5eab9fc54e2327b58f4a15673a79d66419bea511/registration-module/src/main/resources/registration-module/template/mail).
+
+The template file retrieving will be explained by the example of the registration email. We check the classpath for template files resolved by the following order:
+ * registration-*.html: Your registration email template with a specified language. You have to set the language code in the locale of the SCIM User Object and choose a standard language code (e.g. 'en') which is listed here: [Supported Locales](http://www.oracle.com/technetwork/java/javase/javase7locales-334809.html) e.g. registration-en.html
+ * registration.html: Your registration email template which will be taken, if the locale of the user is not set or the file with the language code not found. Could be your default language template, so you have to care only about one language file.
+ * registration-default-*.html: You can also create default templates with a specific language, but its not necessary.
+ * registration-default-de.html: The default template provided by OSIAM in german
+ * registration-default.html: The default template provided by OSIAM in english
+
+If you like to change also the other three email templates, you have to create files with the same concept mentioned above, but with the specific file name:
+ * changeemail.html
+ * changeemailinfo.html
+ * lostpassword.html
+
+You have to copy all your template files in your folder classpath: '''registration-module/template/mail''' which you can add like the osiam-registration.properties file and you have to configure your container like mentioned above.
+
+There are four different email templates each with two languages e.g. for the registration process we created the file registration-default.html which is the default template and will be chosen, if the user has no locale set or the locale is not available. If you want to create your own templates you have to create HTML files with the name registration.html and for other languages registration-de.html. You can chose the standard language by set it in the template without
+
+### Template engine
+Thymeleaf provides a wide range of functionality, which is explained in the [documentation](http://www.thymeleaf.org/doc/html/Using-Thymeleaf.html). So we just explain a few things, so you can handle your own templates.
+
+Thymeleaf is a engine that render your java objects which referenced in your templates into readable text and also provide a wide range of logical functionality. You will write standard HTML, but with some extensions of the thymeleaf engine. With thymeleaf you add th:* attributes to HTML elements and have access to the java object attributes by the ${object.attribute}-expression. This will just be rendered, if this expression is in an th:*-tag ([short introduction](http://www.thymeleaf.org/standarddialect5minutes.html) to the tags).
+In the [userinfos template file](https://github.com/osiam/server/blob/5eab9fc54e2327b58f4a15673a79d66419bea511/registration-module/src/main/resources/registration-module/template/mail/userinfos-en.html) you can have a look how to access attributes of an object:
+`<span id="greeting" th:remove="tag" th:text="${user.name} ? (${user.name.formatted}?: 'Sir or Madam') : 'Sir or Madam'"></span>`
+You have access to all attributes of the user which have a getter and also with an infinity depth of object graph (e.g. user.name.givenname). In the above example, the complex name object attribute of the SCIM user 
 
 # User registration
 The registration will be done via a double opt in mechanism.
@@ -227,7 +150,7 @@ There are three HTTP endpoints:
         <td> GET </td>
         <td> no access token needed </td>
         <td> Will provide a HTML form with the required fields for registration including validation.
-         The request will be submitted to the URL configured in the 'osiam.web.register.url' parameter. </td>
+         The request will be submitted to the URL configured in the 'osiam.html.register.url' parameter. </td>
     </tr>
     <tr>
         <td> /register/create </td>
@@ -235,7 +158,7 @@ There are three HTTP endpoints:
         <td> access token in the Authorization header as HTTP Bearer authorization </td>
         <td> Will create the user with activation token and will send you the HTTP status code as response.
          The user will be disabled until email confirmation and he is not able to login yet.
-         Also a email will be send to the user with the link pointing to the 'osiam.web.registermail.linkprefix' config parameter</td>
+         Also a email will be send to the user with the link pointing to the 'osiam.mail.register.linkprefix' config parameter</td>
     </tr>
     <tr>
         <td> /register/activate </td>
@@ -287,7 +210,7 @@ There are three HTTP endpoint:
     </tr>
 </table>
 
-# Change E-Mail mechanism
+# Change email mechanism
 The change e-mail mechanism has also multiple steps.
 
 First of all the user has to indicate on client side that he want to change his e-mail address.
@@ -304,9 +227,17 @@ There are three HTTP endpoint:
 
 <table>
  <tr>
+     <th> Uri </th>
+     <th> HTTP-Method </th>
+     <th> Access </th>
+     <th> Template </th>
+     <th> Description </th>
+ </tr>
+ <tr>
      <td> /email </td>
      <td> GET </td>
      <td> no access token needed </td>
+     <td> - </td>
      <td> Will provide a HTML form with the required fields for change e-mail including validation.
       The request will be submitted to the URL configured in the 'osiam.web.email.url' parameter. </td>
  </tr>
@@ -315,6 +246,7 @@ There are three HTTP endpoint:
      <td> POST </td>
      <td> access token in the Authorization header as HTTP Bearer authorization
       Parameters: 'newEmailValue' the new user's e-mail address. </td>
+     <td>  </td>
      <td> This will generate a confirmation token an sending the user an email with a confirmation link
       pointing to the 'osiam.web.emailchange.linkprefix' config parameter including the confirmation token.
       The response will be the HTTP status code. </td>
@@ -328,3 +260,4 @@ There are three HTTP endpoint:
        The response will be the HTTP status code and the previously updated user if successful. </td>
  </tr>
 </table>
+
