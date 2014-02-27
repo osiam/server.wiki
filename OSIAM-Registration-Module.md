@@ -1,6 +1,8 @@
-This module contains the OSIAM registration functionality.
+### (DRAFT for next release!)
 * **If you use the OSIAM Server Version 0.17.1 or before please jump to the** [old configuration](https://github.com/osiam/server/wiki/OSIAM-Registration-Module/config-until-0.17.1)
 * otherwise follow the next chapters:
+
+This module contains the OSIAM registration functionality.
 
 The functionality consists of three parts which will be:
  * user registration
