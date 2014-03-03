@@ -63,9 +63,7 @@ with content based on this [example](https://github.com/osiam/server/blob/4c56a7
 The sender address from where the emails will be send to the user.
 
 **osiam.mail.*.linkprefix**
-*register
-*changeemail
-*lostpassword
+(*register, *changeemail, *lostpassword)
 
 The controller action URL on the client side where the link will point to.
 This must be on client side and should not point directly to the osiam registration module due to security issues.
@@ -77,14 +75,10 @@ Here some examples:
  * http://localhost:1234/client/action?someParameter=value&
 
 **osiam.html.*.url**
-*register
-*changeemail
-*lostpassword
+(*register, *changeemail, *lostpassword)
 
 The controller action URL on the client side where the call arrives, submitted by the HTML from.
 This must be a URL on client side and should not point directly to the osiam registration module due to security issues.
-
-TODO: all config values should explained
 
 **osiam.scim.extension.urn**
 
