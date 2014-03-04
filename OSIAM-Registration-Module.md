@@ -113,7 +113,7 @@ According to the update and refactoring of the registration module the propertie
      <th> New Value </th>
  </tr>
  <tr>
-     <td> new value! -> </td>
+     <td> => </td>
      <td> osiam.mail.from (the only from email value) </td>
  </tr>
  <tr>
@@ -213,23 +213,23 @@ According to the update and refactoring of the registration module the propertie
      <td> osiam.mail.server.host.name </td>
  </tr>
  <tr>
-     <td> new value! ->  </td>
+     <td> => </td>
      <td> osiam.mail.server.username </td>
  </tr>
  <tr>
-     <td> new value! ->  </td>
+     <td> => </td>
      <td> osiam.mail.server.password </td>
  </tr>
  <tr>
-     <td> new value! ->  </td>
+     <td> => </td>
      <td> osiam.mail.server.smtp.starttls.enable </td>
  </tr>
  <tr>
-     <td> new value! ->  </td>
+     <td> => </td>
      <td> osiam.mail.server.smtp.auth </td>
  </tr>
  <tr>
-     <td> new value! ->  </td>
+     <td> => </td>
      <td> osiam.mail.server.transport.protocol </td>
  </tr>
 </table>
