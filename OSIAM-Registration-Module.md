@@ -25,7 +25,7 @@ Download the OSIAM .war file for the registration-module
 
 and the OSIAM sources
 
-$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>-sources.jar
+        $ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>-sources.jar
 
 and unpack the sources
 
