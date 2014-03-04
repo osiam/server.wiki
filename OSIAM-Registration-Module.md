@@ -267,7 +267,7 @@ If you like to change also the other three email templates, you have to create f
  * **changeemailinfo.html** and **changeemailinfo-*.html**
  * **lostpassword.html** and **lostpassword-*.html**
 
-You have to copy all your template files with the folder: '''registration-module/template/mail''' which you have to add to /etc/osiam or your the osiam-registration.properties file. You have to configure your container like mentioned above, we recommend to take the /etc/osiam folder.
+You have to copy all your template files with the folder: ```registration-module/template/mail``` which you have to add to /etc/osiam or your the osiam-registration.properties file. You have to configure your container like mentioned above, we recommend to take the /etc/osiam folder.
 
 ### Template engine
 Thymeleaf provides a wide range of functionality, which is explained in the [documentation](http://www.thymeleaf.org/doc/html/Using-Thymeleaf.html). So we just explain a few things, so you can handle your own templates.
