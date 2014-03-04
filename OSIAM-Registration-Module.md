@@ -283,6 +283,10 @@ Actually we provide access in the template to the SCIM user, so all attributes o
 
 `<a th:href="@{${registerlink}}" th:text="@{${registerlink}}"></a>`
 
+For the other mechanisms and their emails, you have access to the following links:
+* [activatelink](https://github.com/osiam/server/blob/develop/registration-module/src/main/resources/registration-module/template/mail/changeemail-default.html): Change email
+* [lostpasswordlink](https://github.com/osiam/server/blob/master/registration-module/src/main/resources/registration-module/template/mail/lostpassword-default.html): Password lost
+
 # Integration
 For the integration in your app you need to define a client side mechanism for calling the registration module's HTTP API and to receive the user requests. The user agent will not directly speak with the registration module.
 
