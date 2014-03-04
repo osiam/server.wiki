@@ -94,14 +94,14 @@ The name of the extension field for the specific field.
 * *emailconfirmtoken
 * *tempemail: This extension field used for temporally save the new email until this email is confirmed
 
-**Properties for the mail server**
-* osiam.mail.server.smtp.port=25
-* osiam.mail.server.host.name=http://www.example.org
-* osiam.mail.server.username
-* osiam.mail.server.password
-* osiam.mail.server.smtp.starttls.enable=true
-* osiam.mail.server.smtp.auth=true
-* osiam.mail.server.transport.protocol=smtp
+**osiam.mail.server.***
+* *.smtp.port=25
+* *.host.name=http://www.example.org
+* *.username
+* *.password
+* *.smtp.starttls.enable=true
+* *.smtp.auth=true
+* *.transport.protocol=smtp
 
 #### Migration
 
