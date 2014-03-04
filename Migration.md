@@ -1,3 +1,8 @@
+## from 0.17 to 0.18
+Only updates in the registration module!
+* You need to update your osiam-registration.properties like explained here: https://github.com/osiam/server/wiki/OSIAM-Registration-Module#wiki-migration
+* New template engine for the emails! You don't have to change anything, but the email content and subject changed for the four different emails. You could now add your own email template files! Have look at the new registration module manual: https://github.com/osiam/server/wiki/OSIAM-Registration-Module
+ 
 ## from 0.16 to 0.17
 * All rows and their relations in ```scim_extension_field_value``` with empty ```value``` column will be deleted
 * Add indices to all multivalueattributes (```scim_email```, ...) and ```scim_extension_field_value```<br/>
