@@ -94,7 +94,7 @@ The name of the extension field for the specific field.
 * *emailconfirmtoken
 * *tempemail: This extension field used for temporally save the new email until this email is confirmed
 
-**Properties for the mail server**
+**Properties for the mail server, we guess self-explanatory ;) **
 * osiam.mail.server.smtp.port
 * osiam.mail.server.host.name
 * osiam.mail.server.username
@@ -111,6 +111,10 @@ According to the update and refactoring of the registration module the propertie
  <tr>
      <th> Old Value </th>
      <th> New Value </th>
+ </tr>
+ <tr>
+     <td> new value! -> </td>
+     <td> osiam.mail.from (the only from email value) </td>
  </tr>
  <tr>
      <td> osiam.web.registermail.from </td>
