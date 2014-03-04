@@ -21,15 +21,15 @@ We recommend to choose the latest OSIAM release version.
 
 Download the OSIAM .war file for the registration-module
 
-`wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>.war`
+`$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>.war`
 
 and the OSIAM sources
 
-        $ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>-sources.jar
+`$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>-sources.jar`
 
 and unpack the sources
 
-$ unzip osiam-registration-module-<VERSION>-sources.jar
+`$ unzip osiam-registration-module-<VERSION>-sources.jar`
 
 ## Database setup
 
@@ -39,11 +39,11 @@ The extension is configured with it's own namespace and will not conflict user d
 
 Start the database commandline:
 
-$ sudo -u postgres psql
+`$ sudo -u postgres psql`
 
 Now insert it as user osiam by calling
 
-$ psql -f ./sql/registration_extension.sql -U osiam
+`$ psql -f ./sql/registration_extension.sql -U osiam`
 
 while being in the directory where you unpacked the sources.
 
@@ -52,7 +52,7 @@ while being in the directory where you unpacked the sources.
 
 For the registration module OSIAM needs some configuration values. Create the file
 
-/etc/osiam/osiam-registration.properties
+`/etc/osiam/osiam-registration.properties`
 
 with content based on this [example](https://github.com/osiam/server/blob/master/registration-module/example/osiam-registration.properties)
 
@@ -243,7 +243,7 @@ The last 3 values were not changed:
 ## Deployment into the application server
 To deploy the registration module into Tomcat server the downloaded .war files need to be renamed and moved into Tomcat's webapp directory:
 
-$ sudo mv osiam-auth-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-auth-server.war
+`$ sudo mv osiam-auth-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-auth-server.war`
 
 For further information on Tomcat's configuration and how to add the /etc/osiam folder to the classpath, [read this section:](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
 
@@ -274,10 +274,14 @@ Thymeleaf provides a wide range of functionality, which is explained in the [doc
 
 Thymeleaf is a engine that render your java objects which referenced in your templates into readable text and also provide a wide range of logical functionality. You write standard HTML, but with some extensions of the thymeleaf engine. With thymeleaf you add th:* attributes to HTML elements and have access to the java object attributes by the ${object.attribute}-expression. This will just be rendered, if this expression is in an th:*-tag ([short introduction](http://www.thymeleaf.org/standarddialect5minutes.html) to the tags).
 To show you an example, we will have a look at the [userinfos template file](https://github.com/osiam/server/blob/5eab9fc54e2327b58f4a15673a79d66419bea511/registration-module/src/main/resources/registration-module/template/mail/userinfos-en.html) There we have access to the attributes of an object or in this example to the SCIM user object:
+
 `<span id="greeting" th:remove="tag" th:text="${user.name} ? (${user.name.formatted}?: 'Sir or Madam') : 'Sir or Madam'"></span>`
+
 You have access to all attributes of the user which have a getter and also with an infinity depth of object graph (e.g. user.name.formatted). In the above example, the complex name object attribute of the SCIM user will be null checked and also the formatted attribute of the name with [elvis operator](http://www.thymeleaf.org/doc/html/Using-Thymeleaf.html#default-expressions-elvis-operator)
 
-Actually we provide access in the template to the SCIM user, so all attributes of the user could be used to extract in your own template. You also could access the specific [link](https://github.com/osiam/server/wiki/OSIAM-Registration-Module#wiki-explanation) for the email e.g. osiam.mail.register.linkprefix which you can set in the osiam-registration.properties. Just add this thymeleaf magic in your template file `<a th:href="@{${registerlink}}" th:text="@{${registerlink}}"></a>`
+Actually we provide access in the template to the SCIM user, so all attributes of the user could be used to extract in your own template. You also could access the specific [link](https://github.com/osiam/server/wiki/OSIAM-Registration-Module#wiki-explanation) for the email e.g. osiam.mail.register.linkprefix which you can set in the osiam-registration.properties. Just add this thymeleaf magic in your template file:
+
+`<a th:href="@{${registerlink}}" th:text="@{${registerlink}}"></a>`
 
 # Integration
 For the integration in your app you need to define a client side mechanism for calling the registration module's HTTP API and to receive the user requests. The user agent will not directly speak with the registration module.
