@@ -21,7 +21,7 @@ We recommend to choose the latest OSIAM release version.
 
 Download the OSIAM .war file for the registration-module
 
-	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>.war
+`wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>.war`
 
 and the OSIAM sources
 
