@@ -56,7 +56,9 @@ For the registration module OSIAM needs some configuration values. Create the fi
 
 with content based on this [example](https://github.com/osiam/server/blob/4c56a7b8ff88664f31b37d3d5f75d41a982b0c64/registration-module/example/osiam-registration.properties)
 
-### Configuration values explanation
+### Configuration values
+
+#### Explanation
 
 **osiam.mail.from**
 
@@ -100,6 +102,139 @@ The name of the extension field for the specific field.
 * osiam.mail.server.smtp.starttls.enable
 * osiam.mail.server.smtp.auth
 * osiam.mail.server.transport.protocol
+
+#### Migration
+
+According to the update and refactoring of the registration module the properties file to configure this module, a few values changed:
+
+<table>
+ <tr>
+     <th> Old Value </th>
+     <th> New Value </th>
+ </tr>
+ <tr>
+     <td> osiam.web.registermail.from </td>
+     <td> osiam.mail.from </td>
+ </tr>
+ <tr>
+     <td> osiam.web.registermail.subject </td>
+     <td> - (subject set with template) </td>
+ </tr>
+ <tr>
+     <td> osiam.web.registermail.linkprefix </td>
+     <td> osiam.mail.register.linkprefix </td>
+ </tr>
+ <tr>
+     <td> osiam.web.registermail.content.path </td>
+     <td> - (mailcontent and file set with template mechanism) </td>
+ </tr>
+ <tr>
+     <td> osiam.html.register.url </td>
+     <td> osiam.web.register.url </td>
+ </tr>
+ <tr>
+     <td> osiam.web.passwordlostmail.from </td>
+     <td> osiam.mail.from </td>
+ </tr>
+ <tr>
+     <td> osiam.web.passwordlostmail.subject </td>
+     <td> - (subject set with template) </td>
+ </tr>
+ <tr>
+     <td> osiam.web.passwordlostmail.linkprefix </td>
+     <td> osiam.mail.passwordlost.linkprefix </td>
+ </tr>
+ <tr>
+     <td> osiam.web.passwordlostmail.content.path </td>
+     <td> - (mailcontent and file set with template mechanism) </td>
+ </tr>
+ <tr>
+     <td> osiam.web.password.url </td>
+     <td> osiam.html.passwordlost.url </td>
+ </tr>
+ <tr>
+     <td> osiam.web.emailchange.from </td>
+     <td> osiam.mail.from </td>
+ </tr>
+ <tr>
+     <td> osiam.web.emailchange.subject </td>
+     <td> - (subject set with template) </td>
+ </tr>
+ <tr>
+     <td> osiam.web.emailchange.linkprefix </td>
+     <td> osiam.mail.emailchange.linkprefix </td>
+ </tr>
+ <tr>
+     <td> osiam.web.emailchange.content.path </td>
+     <td> - (mailcontent and file set with template mechanism) </td>
+ </tr>
+ <tr>
+     <td> osiam.web.email.url </td>
+     <td> osiam.html.emailchange.url </td>
+ </tr>
+ <tr>
+     <td> osiam.web.emailchange-info.subject </td>
+     <td> - (subject set with template) </td>
+ </tr>
+ <tr>
+     <td> osiam.web.emailchange-info.content.path </td>
+     <td> - (mailcontent and file set with template mechanism) </td>
+ </tr>
+ <tr>
+     <td> osiam.internal.scim.extension.urn </td>
+     <td> osiam.scim.extension.urn </td>
+ </tr>
+ <tr>
+     <td> osiam.activation.token.field </td>
+     <td> osiam.scim.extension.field.activationtoken </td>
+ </tr>
+ <tr>
+     <td> osiam.one.time.password.field </td>
+     <td> osiam.scim.extension.field.onetimepassword </td>
+ </tr>
+ <tr>
+     <td> osiam.confirm.email.token.field </td>
+     <td> osiam.scim.extension.field.emailconfirmtoken </td>
+ </tr>
+ <tr>
+     <td> osiam.temp.email.field </td>
+     <td> osiam.scim.extension.field.tempemail </td>
+ </tr>
+ <tr>
+     <td> osiam.mailServer.smtp.port </td>
+     <td> osiam.mail.server.smtp.port </td>
+ </tr>
+ <tr>
+     <td> osiam.mailServer.host.name </td>
+     <td> osiam.mail.server.host.name </td>
+ </tr>
+ <tr>
+     <td> new value! ->  </td>
+     <td> osiam.mail.server.username </td>
+ </tr>
+ <tr>
+     <td> new value! ->  </td>
+     <td> osiam.mail.server.password </td>
+ </tr>
+ <tr>
+     <td> new value! ->  </td>
+     <td> osiam.mail.server.smtp.starttls.enable </td>
+ </tr>
+ <tr>
+     <td> new value! ->  </td>
+     <td> osiam.mail.server.smtp.auth </td>
+ </tr>
+ <tr>
+     <td> new value! ->  </td>
+     <td> osiam.mail.server.transport.protocol </td>
+ </tr>
+</table>
+
+The last 3 values were not changed:
+* osiam.html.dependencies.bootstrap=http://getbootstrap.com/dist/css/bootstrap.css
+* osiam.html.dependencies.angular=http://code.angularjs.org/1.2.0-rc.3/angular.min.js
+* osiam.html.dependencies.jquery=http://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js
+
 
 ## Deployment into the application server
 To deploy the registration module into Tomcat server the downloaded .war files need to be renamed and moved into Tomcat's webapp directory:
