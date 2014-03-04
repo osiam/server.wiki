@@ -1,6 +1,6 @@
-### (DRAFT for next release!)
-* **If you use the OSIAM Server Version 0.17.1 or before please jump to the** [old configuration](https://github.com/osiam/server/wiki/OSIAM-Registration-Module-until-version-0.17.1)
-* otherwise follow the next chapters:
+**If you use the OSIAM Server Version 0.17.1 or before please jump to the** [old configuration](https://github.com/osiam/server/wiki/OSIAM-Registration-Module-until-version-0.17.1)
+
+otherwise follow the next chapters:
 
 This module contains the OSIAM registration functionality.
 
