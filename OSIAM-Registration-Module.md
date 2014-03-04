@@ -25,11 +25,11 @@ Download the OSIAM .war file for the registration-module
 
 and the OSIAM sources
 
-	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>-sources.jar
+$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-registration-module/<VERSION>/osiam-registration-module-<VERSION>-sources.jar
 
 and unpack the sources
 
-	$ unzip osiam-registration-module-<VERSION>-sources.jar
+$ unzip osiam-registration-module-<VERSION>-sources.jar
 
 ## Database setup
 
@@ -39,11 +39,11 @@ The extension is configured with it's own namespace and will not conflict user d
 
 Start the database commandline:
 
-    	$ sudo -u postgres psql
+$ sudo -u postgres psql
 
 Now insert it as user osiam by calling
 
-	$ psql -f ./sql/registration_extension.sql -U osiam
+$ psql -f ./sql/registration_extension.sql -U osiam
 
 while being in the directory where you unpacked the sources.
 
@@ -52,9 +52,9 @@ while being in the directory where you unpacked the sources.
 
 For the registration module OSIAM needs some configuration values. Create the file
 
-	/etc/osiam/osiam-registration.properties
+/etc/osiam/osiam-registration.properties
 
-with content based on this [example](https://github.com/osiam/server/blob/4c56a7b8ff88664f31b37d3d5f75d41a982b0c64/registration-module/example/osiam-registration.properties)
+with content based on this [example](https://github.com/osiam/server/blob/master/registration-module/example/osiam-registration.properties)
 
 ### Configuration values
 
@@ -243,7 +243,7 @@ The last 3 values were not changed:
 ## Deployment into the application server
 To deploy the registration module into Tomcat server the downloaded .war files need to be renamed and moved into Tomcat's webapp directory:
 
-	$ sudo mv osiam-auth-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-auth-server.war
+$ sudo mv osiam-auth-server-<VERSION>.war /var/lib/tomcat7/webapps/osiam-auth-server.war
 
 For further information on Tomcat's configuration and how to add the /etc/osiam folder to the classpath, [read this section:](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
 
@@ -277,7 +277,7 @@ To show you an example, we will have a look at the [userinfos template file](htt
 `<span id="greeting" th:remove="tag" th:text="${user.name} ? (${user.name.formatted}?: 'Sir or Madam') : 'Sir or Madam'"></span>`
 You have access to all attributes of the user which have a getter and also with an infinity depth of object graph (e.g. user.name.formatted). In the above example, the complex name object attribute of the SCIM user will be null checked and also the formatted attribute of the name with [elvis operator](http://www.thymeleaf.org/doc/html/Using-Thymeleaf.html#default-expressions-elvis-operator)
 
-Actually we provide access in the template to the SCIM user, so all attributes of the user could be used to extract in your own template.
+Actually we provide access in the template to the SCIM user, so all attributes of the user could be used to extract in your own template. You also could access the specific [link](https://github.com/osiam/server/wiki/OSIAM-Registration-Module#wiki-explanation) for the email e.g. osiam.mail.register.linkprefix which you can set in the osiam-registration.properties. Just add this thymeleaf magic in your template file `<a th:href="@{${registerlink}}" th:text="@{${registerlink}}"></a>`
 
 # Integration
 For the integration in your app you need to define a client side mechanism for calling the registration module's HTTP API and to receive the user requests. The user agent will not directly speak with the registration module.
@@ -286,7 +286,7 @@ You need also to enhance the request with the authorization header and a valid a
 
 The base URI for the module is: **http://HOST:PORT/osiam-registration-module**
 
-# The three mechanisms
+# The three self administration mechanisms
 
 # User registration
 The registration will be done via a double opt in mechanism.
@@ -339,12 +339,9 @@ There are three HTTP endpoints:
 # Change password mechanism
 The change password mechanism has also multiple steps.
 
-First of all the user has to indicate on client side that he lost his password. Then the client will send a request to
-the registration module. Osiam will now generate a one time password and will send the user an email
-with a link in the content, including the one time password. This url will also be hosted on client side and will point to the 'osiam.mail.passwordlost.linkprefix' config property.
+First of all the user has to indicate on client side that he lost his password. Then the client will send a request to the registration module. Osiam will now generate a one time password and will send the user an email with a link in the content, including the one time password. This url will also be hosted on client side and will point to the 'osiam.mail.passwordlost.linkprefix' config property.
 The user need to go to the url from the email's content and has to enter his new password.
-Then the request must be submitted to the registration module where the one time password verification will be triggered
-and if this was successful the new password will be saved and the user is able to login with the new password.
+Then the request must be submitted to the registration module where the one time password verification will be triggered and if this was successful the new password will be saved and the user is able to login with the new password.
 
 There are three HTTP endpoint:
 
@@ -393,6 +390,7 @@ Then the client will send a request including the new e-mail to the registration
 Osiam will now generate a confirmation token and will send the user an email with a link in the content,
 including the confirmation token. This url will also be hosted on client side and will point
 to the 'osiam.mail.emailchange.linkprefix' config property.
+
 The user need confirm his e-mail address by going to the url from the email's content.
 Then the request must be submitted to the registration module where the confirmation token verification will be triggered and if this was successful the new e-mail address will be stored. Finally an information e-mail will be send to the user's old e-mail address.
 
@@ -434,4 +432,3 @@ There are three HTTP endpoints:
        The response will be the HTTP status code and the previously updated user if successful. </td>
  </tr>
 </table>
-
