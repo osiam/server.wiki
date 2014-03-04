@@ -1,13 +1,13 @@
 **If you use the OSIAM Server Version 0.17.1 or before please jump to the** [old configuration](https://github.com/osiam/server/wiki/OSIAM-Registration-Module-until-version-0.17.1)
 
-otherwise follow the next chapters:
+**otherwise** follow the next chapters:
 
-This module contains the OSIAM registration functionality.
+This module contains the OSIAM self adminsitration functionality.
 
 The functionality consists of three parts which will be:
  * user registration
- * change password mechanism
- * change email mechanism
+ * change password
+ * change email
 
 # Deployment and configuration
 
@@ -256,18 +256,18 @@ creating email templates. Thymeleaf has a great integration with the actual vers
 For the three mechanisms mentioned below, we created default templates in english and german as HTML files. The default template language is english. You can have a look to the templates in the [resources folder](https://github.com/osiam/server/tree/5eab9fc54e2327b58f4a15673a79d66419bea511/registration-module/src/main/resources/registration-module/template/mail).
 
 The template file retrieving will be explained by the example of the registration email. First we check the classpath for template files resolved by the following order:
- * registration-*.html: Your registration email template with a specified language. You have to set the language code in the locale of the SCIM User Object and choose a standard language code (e.g. 'en') which is listed here: [Supported Locales](http://www.oracle.com/technetwork/java/javase/javase7locales-334809.html) e.g. registration-en.html
- * registration.html: Your registration email template which will be taken, if the locale of the user is not set or the file with the language code not found. Could be your default language template, so you have to care only about one language file.
- * registration-default-de.html: The default template provided by OSIAM in german, which shouldn't override by your own file, because we don't know which template file will be used, when the classpath will be merged. Please use the file names above!
- * registration-default.html: The default template provided by OSIAM in english, this file should also not override due to classpath merge issues.
+ * **registration-*.html**: Your registration email template with a specified language. You have to set the language code in the locale of the SCIM User Object and choose a standard language code (e.g. 'en') which is listed here: [Supported Locales](http://www.oracle.com/technetwork/java/javase/javase7locales-334809.html) e.g. registration-en.html
+ * **registration.html**: Your registration email template which will be taken, if the locale of the user is not set or the file with the language code not found. Could be your default language template, so you have to care only about one language file.
+ * **registration-default-de.html**: The default template provided by OSIAM in german, which shouldn't override by your own file, because we don't know which template file will be used, when the classpath will be merged. Please use the file names above!
+ * **registration-default.html**: The default template provided by OSIAM in english, this file should also not override due to classpath merge issues.
 
 If you like to change also the other three email templates, you have to create files with the same concept mentioned above, but with the specific file name:
 
- * changeemail.html and changeemail-*.html
- * changeemailinfo.html and changeemailinfo-*.html
- * lostpassword.html and lostpassword-*.html
+ * **changeemail.html** and **changeemail-*.html**
+ * **changeemailinfo.html** and **changeemailinfo-*.html**
+ * **lostpassword.html** and **lostpassword-*.html**
 
-You have to copy all your template files with the folder: '''registration-module/template/mail''' which you can add like the osiam-registration.properties file. You have to configure your container like mentioned above, we recommend to take the /etc/osiam folder.
+You have to copy all your template files with the folder: '''registration-module/template/mail''' which you have to add to /etc/osiam or your the osiam-registration.properties file. You have to configure your container like mentioned above, we recommend to take the /etc/osiam folder.
 
 ### Template engine
 Thymeleaf provides a wide range of functionality, which is explained in the [documentation](http://www.thymeleaf.org/doc/html/Using-Thymeleaf.html). So we just explain a few things, so you can handle your own templates.
