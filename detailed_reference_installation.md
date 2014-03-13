@@ -8,15 +8,15 @@ For convenience reasons we will provide OSIAM in the near future also packaged a
 
 
 Chapters:
-- [Requirements](https://github.com/osiam/server/wiki/detailed_reference_installation#requirements)
-- [The operating system](https://github.com/osiam/server/wiki/detailed_reference_installation#the-operating-system)
-- [Database setup](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup)
-- [Default setup](https://github.com/osiam/server/wiki/detailed_reference_installation#default-setup)
-- [Customized setup](https://github.com/osiam/server/wiki/detailed_reference_installation#customized-setup)
+- [Requirements](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-requirements)
+- [The operating system](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-the-operating-system)
+- [Database setup](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-database-setup)
+- [Default setup](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-default-setup)
+- [Customized setup](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-customized-setup)
 - [Configuring Scim Extension](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension)
-- [Configuring OSIAM](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-osiam)
-- [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server)
-- [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#next-steps)
+- [Configuring OSIAM](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-configuring-osiam)
+- [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-deployment-into-the-application-server)
+- [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-next-steps)
 
 
 ## Requirements
