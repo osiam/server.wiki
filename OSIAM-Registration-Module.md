@@ -1,8 +1,11 @@
 **If you use the OSIAM Server Version 0.17.1 or before please jump to the** [old configuration](https://github.com/osiam/server/wiki/OSIAM-Registration-Module-until-version-0.17.1)
 
+**This configuration works with the server version 0.18. 
+With version 0.19 of the server, the registration module has been extracted as [addon-self-administration](https://github.com/osiam/addon-self-administration/wiki)
+
 **otherwise** follow the next chapters:
 
-This module contains the OSIAM self adminsitration functionality.
+This module contains the OSIAM self administration functionality.
 
 The functionality consists of three parts which will be:
  * user registration
