@@ -17,7 +17,6 @@ This is the central place for the OSIAM documentation. We have serveral types of
 
 ## Misc
 * [Frequently Asked Questions/F.A.Q](https://www.osiam.org/pages/viewpage.action?pageId=1016171)
-* [Osiam Registration Module](https://github.com/osiam/server/wiki/OSIAM-Registration-Module)
 * [How to develop new OSIAM connectors](https://github.com/osiam/server/wiki/osiam_connectors#externally-built-osiam-connectors)
 * [Secure Development Lifecycle for OSIAM](https://github.com/osiam/server/wiki/secure_dev_lifecycle)
 * [Stresstesting OSIAM](https://github.com/osiam/connector4python/wiki/performance_framework)
