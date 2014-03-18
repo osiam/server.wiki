@@ -1,4 +1,4 @@
-## 0.19 -2014-03-17
+## from 0.18 to 0.19
 * The registration module has been moved to his own [github repository](https://github.com/osiam/addon-self-administration)
 
 ## from 0.17 to 0.18
