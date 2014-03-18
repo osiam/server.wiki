@@ -1,3 +1,6 @@
+## 0.19 -2014-03-17
+* The registration module has been moved to his own [github repository](https://github.com/osiam/addon-self-administration)
+
 ## from 0.17 to 0.18
 Only updates in the registration module!
 * You need to update your osiam-registration.properties like explained here: https://github.com/osiam/server/wiki/OSIAM-Registration-Module#wiki-migration
