@@ -2,6 +2,8 @@
 
 This is the central place for the OSIAM documentation. We have serveral types of documentation:
 
+The actual version can be found at [maven central](http://maven-repo.evolvis.org/releases/org/osiam/osiam-server-parent/).
+
 ## Getting Started
 * [OSIAM Overview](https://github.com/osiam/server/wiki/OSIAM-Overview)
 * [Installation & Configuration](https://github.com/osiam/server/wiki/detailed_reference_installation)
