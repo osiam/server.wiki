@@ -1,3 +1,34 @@
+## from 0.19 to 0.20
+* The auth-server has a new interface with bootstrap.
+* [How-to integrate the 3-legged flow into your application](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant)
+* Please consider the new interfaces:
+<table>
+ <tr>
+     <th> Description </th>
+     <th> HTTP-Method </th>
+     <th> Old URI </th>
+     <th> New URI </th>
+ </tr>
+ <tr>
+     <td> Login Page </td>
+     <td> GET </td>
+     <td> /login or /login.jsp </td>
+     <td> /login or /login.html </td>
+ </tr>
+ <tr>
+     <td> Login check </td>
+     <td> POST </td>
+     <td> /login.do </td>
+     <td> /login/check </td>
+ </tr>
+ <tr>
+     <td> Login error </td>
+     <td> GET </td>
+     <td> /login.jsp?authentication_error=true </td>
+     <td> /login/error </td>
+ </tr>
+</table>
+
 ## from 0.18 to 0.19
 * The registration module has been moved to his own [github repository](https://github.com/osiam/addon-self-administration)
 
