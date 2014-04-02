@@ -287,11 +287,7 @@ The attributes are explained [here](https://github.com/osiam/server/wiki/api_doc
 
 If the user who redirect to the **/oauth/authorize** is not logged in, he will be redirect to the login page of the OSIAM auth-server. If you configured the server like recommended [here](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server), the not logged in user will be land on this login page: /osiam-auth-server/login which is made with the template engine [thymeleaf](http://www.thymeleaf.org/) and the [bootstrap css framework](http://getbootstrap.com/).
 
-If you like to customize the files just edit them or create your own.
-
-Just have a look at the folder /auth-server/templates/web [here](https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration/auth-server/templates/web).
-
-There are three HTML files, which will be rendered for the specific case.
+If you like to customize the files just edit them or create your own. Just have a look at the folder /auth-server/templates/web [here](https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration/auth-server/templates/web). There are three HTML files, which will be rendered for the specific case.
 
 The **login.html** shows the two import fields to log in as a user: username and password
 
@@ -307,6 +303,6 @@ In this case the message key 'confirmation.request.description' is called like a
 
 If you like to add more information, you have access to the whole client object!
 
-The last template file `oauth_error.html` you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
+The last template file **oauth_error.html** you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
 
 So if the user comes from your application and logged in correct, he will redirect to the /osiam-auth-server/oauth/confirm_access page if the implicit approval is set to false where he could confirm the access to his datas or if implicit approval set to true he will directly redirect back to your application.
