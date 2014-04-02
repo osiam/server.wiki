@@ -264,3 +264,20 @@ SCIM and OAuth 2.0 are standards that require SSL to be enabled. An exhaustive e
 ### Next steps
 
 Now you are ready to work with OSIAM, either using a [connector](https://github.com/osiam/server/wiki#connector-based-integration) or directly the [API](https://github.com/osiam/server/wiki/api_documentation) itself.
+
+### Configure Login with Authorization Code Grant
+
+The easiest way to setup your application for the 3-legged authorization flow with the OSIAM server is the use of the OSIAM connector.
+Just build a connector:
+
+`OsiamConnector oConnector = new OsiamConnector.Builder()`
+                        `.setEndpoint("http://OSIAMHOSTNAME:PORT")`
+	    		`.setClientId(CLIENT_ID)`
+	    		`.setClientSecret(CLIENT_SECRET)`
+	    		`.setClientRedirectUri(REDIRECT_URI)`
+	    		`.setGrantType(GrantType.AUTHORIZATION_CODE)`
+	    		`.setScope(Scope.ALL)`
+	    		`.setScope(Scope.GET, Scope.PATCH, Scope.PUT)`
+	    		`.setScope("GET PUT PATCH")`
+	    		`.build();`
+
