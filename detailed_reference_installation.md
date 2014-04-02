@@ -17,6 +17,7 @@ Chapters:
 - [Configuring OSIAM](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-configuring-osiam)
 - [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-deployment-into-the-application-server)
 - [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-next-steps)
+- [Configuring Login with authorization code grant](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant)
 
 
 ## Requirements
@@ -270,7 +271,7 @@ SCIM and OAuth 2.0 are standards that require SSL to be enabled. An exhaustive e
 
 Now you are ready to work with OSIAM, either using a [connector](https://github.com/osiam/server/wiki#connector-based-integration) or directly the [API](https://github.com/osiam/server/wiki/api_documentation) itself.
 
-## Configure Login with Authorization Code Grant
+## Configuring Login with Authorization Code Grant
 
 Before you configure the auth server like in the next steps explained, be sure you read all the steps above. Especially your client information are required.
  
