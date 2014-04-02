@@ -267,17 +267,25 @@ Now you are ready to work with OSIAM, either using a [connector](https://github.
 
 ### Configure Login with Authorization Code Grant
 
-The easiest way to setup your application for the 3-legged authorization flow with the OSIAM server is the use of the OSIAM connector.
-Just build a connector:
 
-`OsiamConnector oConnector = new OsiamConnector.Builder()`
-                        `.setEndpoint("http://OSIAMHOSTNAME:PORT")`
-	    		`.setClientId(CLIENT_ID)`
-	    		`.setClientSecret(CLIENT_SECRET)`
-	    		`.setClientRedirectUri(REDIRECT_URI)`
-	    		`.setGrantType(GrantType.AUTHORIZATION_CODE)`
-	    		`.setScope(Scope.ALL)`
-	    		`.setScope(Scope.GET, Scope.PATCH, Scope.PUT)`
-	    		`.setScope("GET PUT PATCH")`
-	    		`.build();`
 
+The flow of this grant is explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
+
+You need to redirect your users to the endpoint which you already setup, to get the access token for the user:
+https://<OSIAMHOST>:<PORT>/osiam-auth-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENT_REDIRECT_URI>&scope=<SCOPES>
+
+This could do by 'hand' or you use just integrate the connector4java in your project and build a connector:
+
+OsiamConnector oConnector = new OsiamConnector.Builder()
+                        .setEndpoint("http://OSIAMHOSTNAME:PORT")
+	    		.setClientId(CLIENT_ID)
+	    		.setClientSecret(CLIENT_SECRET)
+	    		.setClientRedirectUri(REDIRECT_URI)
+	    		.setGrantType(GrantType.AUTHORIZATION_CODE)
+	    		.setScope(Scope.ALL)
+	    		.setScope(Scope.GET, Scope.PATCH, Scope.PUT)
+	    		.setScope("GET PUT PATCH")
+	    		.build();
+The attributes are explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-request)
+
+If the user who redirect to the /oauth/authorize is not logged in, he will be redirect to the login page of the OSIAM auth-server. If you configured the server like recommended here, the not logged in user will be land on this login page: /osiam-auth-server/login which is made with the template engine [thymeleaf](http://www.thymeleaf.org/).
