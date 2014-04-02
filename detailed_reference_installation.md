@@ -179,6 +179,11 @@ with content based on this example:
 	osiam.server.host=localhost
 	osiam.server.http.scheme=http
 
+To provide the html template, css and message property files, you have to copy the 'auth-server' folder, which are in the defaultConfiguration folder in the auth-server project:
+https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration
+
+To customize these files and add the 'Authorization Code Grant' to your application, please have a look at [this](https://github.com/osiam/server/wiki/detailed_reference_installation#configure-login-with-authorization-code-grant) section.
+
 ## Deployment into the application server
 
 To deploy OSIAM in the previously installed Tomcat the downloaded .war files need to be renamed and moved into Tomcat's webapp directory:
@@ -267,25 +272,34 @@ Now you are ready to work with OSIAM, either using a [connector](https://github.
 
 ### Configure Login with Authorization Code Grant
 
+Copy the auth-server folder in the /etc/osiam (or the folder you choose as a shared classpath in tomcat). Now you could start the auth-server and have access to the login page:
+https://<OSIAMHOST>/osiam-auth-server/login
 
+This page will be shown if you redirect your users to the following link and they are not logged in:
+https://<OSIAMHOST>/osiam-auth-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENT_REDIRECT_URI>&scope=<SCOPES>
 
-The flow of this grant is explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
+The attributes are explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-request)and also the detailed flow of this grant is [explained](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
 
-You need to redirect your users to the endpoint which you already setup, to get the access token for the user:
-https://<OSIAMHOST>:<PORT>/osiam-auth-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENT_REDIRECT_URI>&scope=<SCOPES>
+If the user who redirect to the /oauth/authorize is not logged in, he will be redirect to the login page of the OSIAM auth-server. If you configured the server like recommended here, the not logged in user will be land on this login page: /osiam-auth-server/login which is made with the template engine [thymeleaf](http://www.thymeleaf.org/) and the [bootstrap css framework](http://getbootstrap.com/).
 
-This could do by 'hand' or you use just integrate the connector4java in your project and build a connector:
+If you like to customize the files just edit them or create your own.
 
-OsiamConnector oConnector = new OsiamConnector.Builder()
-                        .setEndpoint("http://OSIAMHOSTNAME:PORT")
-	    		.setClientId(CLIENT_ID)
-	    		.setClientSecret(CLIENT_SECRET)
-	    		.setClientRedirectUri(REDIRECT_URI)
-	    		.setGrantType(GrantType.AUTHORIZATION_CODE)
-	    		.setScope(Scope.ALL)
-	    		.setScope(Scope.GET, Scope.PATCH, Scope.PUT)
-	    		.setScope("GET PUT PATCH")
-	    		.build();
-The attributes are explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-request)
+Just have a look at the folder /auth-server/templates/web.
 
-If the user who redirect to the /oauth/authorize is not logged in, he will be redirect to the login page of the OSIAM auth-server. If you configured the server like recommended here, the not logged in user will be land on this login page: /osiam-auth-server/login which is made with the template engine [thymeleaf](http://www.thymeleaf.org/).
+There are three HTML files, which will be rendered for the specific case.
+
+The **login.html** shows the two import fields to log in as a user: username and password
+
+If the login failed, an error will be shown over the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the /auth-server/locale/login.properties. This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. If you create your own login.html file, just be sure that you set the correct action in the form (/osiam-auth-server/login/check with a POST) and send the two parameters 'j_username' and 'j_password'.
+
+The **access_confirmation.html** will be rendered if the user should give the your application the access to his data (mostly his access token). This page only show two buttons. One for authorize and the other to deny the access to his data by your application. If you create your own page, please be sure to send the decision of the user to the endpoint /osiam-auth-server/oauth/authorize as POST with the parameter 'user_oauth_approval' which can be true or false. If there is any internal error and the user comes to this page, it will be shown an error which has access to the current client object: 
+
+`<p th:text="#{confirmation.request.description(${client.clientId})}">`
+
+In this case the message key 'confirmation.request.description' is called like a method with the parameter '${client.clientId}'. This is just a replacement of the first parameter '{0}' with id of the client in the message key:
+
+`confirmation.request.description=You hereby authorize {0} to access your protected resources.`
+
+If you like to add more information, you have access to the whole client object!
+
+The last template file `oauth_error.html` you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
