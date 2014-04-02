@@ -272,7 +272,9 @@ Now you are ready to work with OSIAM, either using a [connector](https://github.
 
 ## Configure Login with Authorization Code Grant
 
-Copy the auth-server folder in the /etc/osiam (or the folder you choose as a shared classpath in tomcat). Now you could start the auth-server and have access to the login page:
+Before you configure the auth server like in the next steps explained, be sure you read all the steps above. Especially your client information are required.
+ 
+Copy the auth-server folder in the /etc/osiam (or the folder you choose as a shared classpath in tomcat), like [here](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-osiam) explained. Now you could start the auth-server and have access to the login page:
 
 `https://<OSIAMHOST>/osiam-auth-server/login`
 
@@ -280,7 +282,7 @@ This page will be shown if you redirect your users to the following link and the
 
 `https://<OSIAMHOST>/osiam-auth-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENT_REDIRECT_URI>&scope=<SCOPES>`
 
-The attributes are explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-request)and also the detailed flow of this grant is [explained](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
+The attributes are explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-request) and the detailed flow of this grant [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
 
 If the user who redirect to the **/oauth/authorize** is not logged in, he will be redirect to the login page of the OSIAM auth-server. If you configured the server like recommended [here](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server), the not logged in user will be land on this login page: /osiam-auth-server/login which is made with the template engine [thymeleaf](http://www.thymeleaf.org/) and the [bootstrap css framework](http://getbootstrap.com/).
 
