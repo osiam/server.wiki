@@ -281,7 +281,8 @@ Copy the auth-server folder in the /etc/osiam (or the folder you choose as a sha
 
 This page will be shown if you redirect your users to the following link and they are not logged in:
 
-`https://<OSIAMHOST>/osiam-auth-server/oauth/authorize?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENT_REDIRECT_URI>&scope=<SCOPES>`
+`https://<OSIAMHOST>/osiam-auth-server/oauth/authorize
+?client_id=<CLIENT_ID>&response_type=code&redirect_uri=<CLIENT_REDIRECT_URI>&scope=<SCOPES>`
 
 The attributes are explained [here](https://github.com/osiam/server/wiki/api_documentation#authorization-request) and the detailed flow of this grant [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
 
