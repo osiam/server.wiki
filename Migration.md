@@ -10,7 +10,7 @@
      <th> New URI </th>
  </tr>
  <tr>
-     <td> Login Page </td>
+     <td> Login page </td>
      <td> GET </td>
      <td> /login or /login.jsp </td>
      <td> /login or /login.html </td>
