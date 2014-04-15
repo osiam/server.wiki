@@ -298,7 +298,15 @@ If you like to customize the files just edit them or create your own. Just have 
 
 The **login.html** shows the two import fields to log in as a user: username and password
 
-If the login failed, an error will be shown over the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the /auth-server/locale/login.properties. This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. If you create your own login.html file, just be sure that you set the correct action in the form (/osiam-auth-server/login/check with a POST) and send the two parameters 'j_username' and 'j_password'.
+If the login failed, an error will be shown above the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the /auth-server/locale/login.properties. This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. 
+
+I you like to enable the LDAP login you have to set the correct [configuration](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-ldap-login). 
+
+If you create your own login.html file, just be sure that you set the correct action in the form (/osiam-auth-server/login/check with a POST) and send the two parameters 'username' and 'password'. A third parameter 'provider' with the value 'ldap' can be send if you like to use the LDAP login. This could be like in the default login.html template done with a dropdown list or you can set a hidden field: 
+
+<input type="hidden" name="provider value="ldap"/>
+
+If you don't set this field the default selection will be "internal" for the internal authentication. 
 
 The **access_confirmation.html** will be rendered if the user should give the your application the access to his data (mostly his access token). This page only show two buttons. One for authorize and the other to deny the access to his data by your application. If you create your own page, please be sure to send the decision of the user to the endpoint /osiam-auth-server/oauth/authorize as POST with the parameter 'user_oauth_approval' which can be true or false. If there is any internal error and the user comes to this page, it will be shown an error which has access to the current client object: 
 
@@ -330,7 +338,7 @@ The property fields are:
 
 Default = false
 
-Set to true if you want to enable LDAP login besides the normal OSIAM login
+Set to true if you want to enable LDAP login besides the normal OSIAM login. If LDAP is enabled a drop down list is shown in the login page to choose between the internal login and the LDAP login.
 
 ### org.osiam.auth.ldap.server.url
 
