@@ -171,15 +171,21 @@ OSIAM needs to be instructed on how to connect to the database and some addition
 
 with content based on this example:
 
-	db.driver=org.postgresql.Driver
-	db.url=jdbc:postgresql://localhost:5432/osiam
-	db.dialect=org.hibernate.dialect.PostgresPlusDialect
-	db.username=osiam
-	db.password=<YOUR_PASSWORD>
-	osiam.profiling=false
-	osiam.server.port=8080
-	osiam.server.host=localhost
-	osiam.server.http.scheme=http
+```
+db.driver=org.postgresql.Driver
+db.url=jdbc:postgresql://localhost:5432/osiam
+db.dialect=org.hibernate.dialect.PostgresPlusDialect
+db.username=osiam
+db.password=<YOUR_PASSWORD>
+
+osiam.profiling=false
+osiam.server.port=8080
+osiam.server.host=localhost
+osiam.server.http.scheme=http
+# auth-server client credentials
+org.osiam.auth.client.id=auth-server
+org.osiam.auth.client.secret=auth-secret
+```
 
 To provide the html template, css and message property files, you have to copy the 'auth-server' folder, which are in the defaultConfiguration folder in the auth-server project:
 https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration
@@ -318,18 +324,19 @@ You have to configure the auth server like illustrated in the [chapter](https://
 
 First you have to set the LDAP configuration in the [osiam.properties](https://github.com/osiam/server/blob/develop/auth-server/defaultConfiguration/osiam.properties) like
 
-
 ### org.osiam.auth.ldap.enabled
 
 Default = false
 
-Set to true if you want to enable LDAP configuration besides the normal OSIAM login
+Set to true if you want to enable LDAP login besides the normal OSIAM login
 
 ### org.osiam.auth.ldap.server.url
 
 The url of you LDAP server:
 
+```
 <protocol>://<host>:<port>/<root>
+```
 
 Example: ldap://localhost:33389/dc=example,dc=org
 
@@ -353,13 +360,3 @@ The given Attributes will be copied from the LDAP user into the OSIAM resource s
 The username (uid) will always be copied.
 
 Example: mail,sn,uid,displayName,givenName
-
-Next you have to configure the OSIAM auth server in the [osiam.properties](https://github.com/osiam/server/blob/develop/auth-server/defaultConfiguration/osiam.properties) as a client to have access to the resource server.
-
-### org.osiam.auth.client.id
-
-The client id of the auth server
-
-### org.osiam.auth.client.secret
-
-The client secret of the auth server
