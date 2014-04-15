@@ -101,7 +101,7 @@ Now initialize the database by calling
 
 	$ psql -f ./sql/init_ddl.sql -U osiam
 
-Next you need to insert some basic data to the databse by calling
+Next you need to insert some basic data to the database by calling, but please change the auth server client secret!
 
 	$ psql -f ./sql/init_data.sql -U osiam
 
