@@ -185,6 +185,7 @@ osiam.server.http.scheme=http
 
 # auth-server client credentials
 org.osiam.auth.client.id=auth-server
+# change the secret like defined in the init_data.sql!
 org.osiam.auth.client.secret=auth-secret
 ```
 
