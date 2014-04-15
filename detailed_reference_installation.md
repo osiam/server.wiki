@@ -18,6 +18,7 @@ Chapters:
 - [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-deployment-into-the-application-server)
 - [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-next-steps)
 - [Configuring Login with authorization code grant](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant)
+- [Configuring LDAP Login](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant)
 
 
 ## Requirements
@@ -306,3 +307,10 @@ If you like to add more information, you have access to the whole client object!
 The last template file **oauth_error.html** you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
 
 So if the user comes from your application and logged in correct, he will redirect to the /osiam-auth-server/oauth/confirm_access page if the implicit approval is set to false where he could confirm the access to his datas or if implicit approval set to true he will directly redirect back to your application.
+
+## Configuring LDAP Login
+
+**PRECONDITION**
+You have to configure the auth server like illustrated in the chapter before!
+
+First of all you need the information about
