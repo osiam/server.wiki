@@ -304,7 +304,7 @@ I you like to enable the LDAP login you have to set the correct [configuration](
 
 If you create your own login.html file, just be sure that you set the correct action in the form (/osiam-auth-server/login/check with a POST) and send the two parameters 'username' and 'password'. A third parameter 'provider' with the value 'ldap' can be send if you like to use the LDAP login. This could be like in the default login.html template done with a dropdown list or you can set a hidden field: 
 
-<input type="hidden" name="provider value="ldap"/>
+`<input type="hidden" name="provider value="ldap"/>`
 
 If you don't set this field the default selection will be "internal" for the internal authentication. 
 
