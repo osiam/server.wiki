@@ -182,6 +182,7 @@ osiam.profiling=false
 osiam.server.port=8080
 osiam.server.host=localhost
 osiam.server.http.scheme=http
+
 # auth-server client credentials
 org.osiam.auth.client.id=auth-server
 org.osiam.auth.client.secret=auth-secret
