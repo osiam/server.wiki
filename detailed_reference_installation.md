@@ -322,7 +322,7 @@ For detailed information about LDAP please look [here](http://www.zytrax.com/boo
 
 You have to configure the auth server like illustrated in the [chapter](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant) before!
 
-First you have to set the LDAP configuration in the [osiam.properties](https://github.com/osiam/server/blob/develop/auth-server/defaultConfiguration/osiam.properties) as described [here](https://github.com/osiam/server/wiki/_preview#configuring-osiam).
+First you have to set the LDAP configuration in the [osiam.properties](https://github.com/osiam/server/blob/develop/auth-server/defaultConfiguration/osiam.properties) as described [here](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-osiam).
 
 The property fields are:
 
