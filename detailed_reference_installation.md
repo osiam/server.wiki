@@ -316,7 +316,7 @@ For detailed information about LDAP please look [here](http://www.zytrax.com/boo
 
 You have to configure the auth server like illustrated in the [chapter](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant) before!
 
-First you have to set the LDAP configuration in the osiam.properties like
+First you have to set the LDAP configuration in the [osiam.properties](https://github.com/osiam/server/blob/develop/auth-server/defaultConfiguration/osiam.properties) like
 
 
 ### org.osiam.auth.ldap.enabled
@@ -354,3 +354,12 @@ The username (uid) will always be copied.
 
 Example: mail,sn,uid,displayName,givenName
 
+Next you have to configure the OSIAM auth server in the [osiam.properties](https://github.com/osiam/server/blob/develop/auth-server/defaultConfiguration/osiam.properties) as a client to have access to the resource server.
+
+### org.osiam.auth.client.id
+
+The client id of the auth server
+
+### org.osiam.auth.client.secret
+
+The client secret of the auth server
