@@ -18,7 +18,7 @@ Chapters:
 - [Deployment into the application server](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-deployment-into-the-application-server)
 - [Next Steps](https://github.com/osiam/server/wiki/detailed_reference_installation#wiki-next-steps)
 - [Configuring Login with authorization code grant](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant)
-- [Configuring LDAP Login](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant)
+- [Configuring LDAP Login](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-ldap-login)
 
 
 ## Requirements
@@ -310,7 +310,47 @@ So if the user comes from your application and logged in correct, he will redire
 
 ## Configuring LDAP Login
 
-**PRECONDITION**
-You have to configure the auth server like illustrated in the chapter before!
+For detailed information about LDAP please look [here](http://www.zytrax.com/books/ldap/).
 
-First of all you need the information about
+**PRECONDITION**
+
+You have to configure the auth server like illustrated in the [chapter](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-login-with-authorization-code-grant) before!
+
+First you have to set the LDAP configuration in the osiam.properties like
+
+
+### org.osiam.auth.ldap.enabled
+
+Default = false
+
+Set to true if you want to enable LDAP configuration besides the normal OSIAM login
+
+### org.osiam.auth.ldap.server.url
+
+The url of you LDAP server:
+
+<protocol>://<host>:<port>/<root>
+
+Example: ldap://localhost:33389/dc=example,dc=org
+
+### org.osiam.auth.ldap.dn.patterns
+
+search pattern to find the user who wants to login
+
+Example: uid={0},ou=people
+
+### org.osiam.auth.ldap.sync.user.data
+
+Default = true
+
+If set to true the data from LDAP will be copied into the OSIAM resource server at every login. Additional data saved at the user won't be overridden.
+
+If set to false the user data will only be copied with the first login.
+
+### org.osiam.auth.ldap.dn.attributes
+
+The given Attributes will be copied from the LDAP user into the OSIAM resource server.
+The username (uid) will always be copied.
+
+Example: mail,sn,uid,displayName,givenName
+
