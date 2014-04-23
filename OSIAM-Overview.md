@@ -162,7 +162,7 @@ In each repository you should be able to find a README.md that gives you an idea
 
 ## Technical overview
 
-Below you can find the technical prerequisites and limitations. Whenever these are causing a problem for you either for testing and development or in production, please let us known by creating a [ticket](https://github.com/osiam/server/issues).
+Below you can find the technical prerequisites and limitations. Whenever these are causing a problem for you either for testing and development or in production, please let us known by creating a [ticket](https://jira.osiam.org/secure/RapidBoard.jspa?rapidView=8&view=planning).
 
 ### Java
 OSIAM is based on Java technology utilizing parts of the Spring framework. It is in general independed of the platform it runs on as long as the proper Java environment is in place. OSIAM requires one of the following JDKs / JREs:
