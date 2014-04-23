@@ -31,7 +31,7 @@ This document takes the following prerequisites as basis:
 <tr><td>Application Server</td><td>Tomcat 7.0.28</td><td>apt-get install tomcat7</td></tr>
 <tr><td>Database</td><td>PostgreSQL 9.1.9</td><td>apt-get install postgresql-9.1</td></tr>
 </table>
-All of the items are freshly installed. If you use a minimum Debian installation you may want to install additional packages thatare required for the described process:
+All of the items are freshly installed. If you use a minimum Debian installation you may want to install additional packages that are required for the described process:
 
 	# apt-get install unzip sudo curl
 
@@ -39,7 +39,9 @@ If you have an existing and older installation, you are using different version 
 
 ## The operating system
 
-For this document we are working with the user "osiam". In principle you can work with your own non priviledged user to follow the steps in this document.
+For the installation of OSIAM you can work with one database for the auth- and the resource-server of each service can have his own database. This wiki describes how to install OSIAM on one System.  
+
+For this document we are working with the user "osiam". In principle you can work with your own non privileged user to follow the steps in this document.
 
 Verify the application server and database server are up and running after the installation of the requirements above. When looking at the process list:
 
