@@ -411,7 +411,7 @@ e.g.:
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST LOCALHOST:8080/osiam-resource-server/Users -d '{"schemas":["urn:scim:schemas:core:1.0"],"externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
 
-See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.1) for further details.
 
 ### Replace an existing User
 To replace an existing user you need to send the user input as json via put to the url
