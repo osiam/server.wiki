@@ -72,16 +72,16 @@ An authorization grant is a credential representing the authorization to access 
 More details can be found in the [OAuth 2.0 specifictaion](http://tools.ietf.org/html/rfc6749#section-1.3).
 
 OSIAM supports three OAuth 2.0 grant types:
-* authorization code
-* resource owner password credentials
-* client credentials
+* [authorization code](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant)
+* [resource owner password credentials](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)
+* [client credentials](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)
 
 ### Authorization Code Grant
 This is the most secure grant and is recommended for every production use case. 
 
 With this grant the user needs to authenticate himself, the user has to authorize the client to access the protected resources and last but not least the registered client needs to authenticate himself.
 
-OSIAM implements some additional features for the client authorization that are [configurable per client](#Client management):
+OSIAM implements some additional features for the client authorization that are [configurable per client](https://github.com/osiam/server/wiki/api_documentation#client-management):
 * Authorization behaviour: OSIAM can skip the step of the user authorization by performing an internal implicit authorization or the a authorization once given by the user can be store as valid for a configurable period of time, instead of asking the user for authorization on every login.
 
 #### How to get the access token?
@@ -101,7 +101,7 @@ The additional parameters in the example shortly explained:
 * OSIAMHOST - is the hostname or IP address of the machine OSIAM is running on. 
 * CLIENT_ID - is the identifier of the client the client was registered with on OSIAM's client management interface.
 * CLIENT_REDIRECT_URI - the redirect URI of the client. This URI must begin with the value of the redirect URI stored in OSIAM's database for that client, or it can be identical to it. So you can provide additional parameters for the redirect URI in the authorization request.
-* SCOPES - the [scopes](#Scopes) the client wants to be authorized for when using the access token.
+* SCOPES - the [scopes](https://github.com/osiam/server/wiki/api_documentation#scopes) the client wants to be authorized for when using the access token.
 
 ##### Interactive Authorization
 Now the user sees a page to authenticate himself (e.g. using a username and a password). After successful authentication and when the client is configured in the OSIAM database that way, the user will also be asked to authorize the client.
