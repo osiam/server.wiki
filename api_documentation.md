@@ -393,7 +393,7 @@ e.g.:
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET OSIAMHOST:8080/osiam-resource-server/Users/$ID
 ```
-See [SCIMv2 specification](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.2.1) for further details.
+See [SCIMv2 specification](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.2.1) for further details.
 
 ### Create a new User
 
