@@ -335,7 +335,7 @@ If you create your own login.html file, just be sure that you set the correct ac
 
 If you don't set this field the default selection will be "internal" for the internal authentication. 
 
-The **access_confirmation.html** will be rendered if the user should give the your application the access to his data (mostly his access token). This page only show two buttons. One for authorize and the other to deny the access to his data by your application. If you create your own page, please be sure to send the decision of the user to the endpoint /osiam-auth-server/oauth/authorize as POST with the parameter 'user_oauth_approval' which can be true or false. If there is any internal error and the user comes to this page, it will be shown an error which has access to the current client object: 
+The [access_confirmation.html](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/templates/web/access_confirmation.html) will be rendered if the user should give your application the access to his data (mostly his access token). This page only show two buttons. One for authorize and the other to deny the access to his data by your application. If you create your own page, please be sure to send the decision of the user to the endpoint /osiam-auth-server/oauth/authorize as POST with the parameter 'user_oauth_approval' which can be true or false. If there is any internal error and the user comes to this page, it will be shown an error which has access to the current client object: 
 
 `<p th:text="#{confirmation.request.description(${client.clientId})}">`
 
@@ -345,7 +345,7 @@ In this case the message key 'confirmation.request.description' is called like a
 
 If you like to add more information, you have access to the whole client object!
 
-The last template file **oauth_error.html** you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
+The last template file [oauth_error.html](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/templates/web/oauth_error.html) you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
 
 So if the user comes from your application and logged in correct, he will redirect to the /osiam-auth-server/oauth/confirm_access page if the implicit approval is set to false where he could confirm the access to his datas or if implicit approval set to true he will directly redirect back to your application.
 
