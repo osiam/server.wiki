@@ -21,8 +21,6 @@ Chapters:
   - [Operating System](https://github.com/osiam/server/wiki/OSIAM-Overview#operating-system)
   - [Databases](https://github.com/osiam/server/wiki/OSIAM-Overview#databases)
 
-[TOP](https://github.com/osiam/server/wiki/OSIAM-Overview)
-
 ## Functional overview
 OSIAM stands for Open Source Identity & Access Management. It is a secure and lightweight identity store that handles also processes like authentication and authorization. OSIAM is based on open standards. These standards in combination provide a secure way letting trusted or untrusted clients access.
 OSIAM is developed with the following use cases in mind:
@@ -88,6 +86,9 @@ This authorization flow uses a basic authentication method to authenticate and a
 ### Facebook Connect
 Facebook Connect is based on OAuth 2.0 but it has some specialities. OSIAM can act as a Service Provider for the Facebook Connect login and logout process. That means you can easily run a Facebook Connect Service Consumer against OSIAM.
 We have verified the compatiblity of our Facebook Connect endpoint using [LifeRays Facebook Connect Service Consumer](http://www.liferay.com/en/documentation/liferay-portal/6.1/user-guide/-/ai/facebook-connect-sso) implementation.
+
+### LDAP Login
+While using the [Authorization Code Grant](https://github.com/osiam/server/wiki/OSIAM-Overview#authorization-code-grant) the User can login against an LDAP server. Fore more detail information how to configure OSIAM to use the LDAP login please see [here](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-ldap-login).
 
 ### OSIAM specific interfaces
 While developing OSIAM we have the need to define interfaces that are not currently covered by an open standard. Like the Client interface we have developed for OSIAM before the discussion on a client interface was started in the SCIMv2 context. We try to keep the number of OSIAM specific interfaces low and will move to a standard based interface as soon as there is one in place. 
