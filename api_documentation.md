@@ -189,7 +189,7 @@ The parameters are:
 * xmlDataFormat is not supported
 
 ## OSIAM's Known Limitations
-* the [etag](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.11) is not supported yet, but it is already in OSIAMs backlog
+* the [etag](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.11) is not supported yet, but it is already in OSIAMs backlog
 
 ## Unsupported Interfaces
 * SCIM bulk actions: Is not yet implemented, but it is on the roadmap
@@ -427,7 +427,7 @@ e.g.:
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT OSIAMHOST:8080/osiam-resource-server/Users/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
 
-See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.1) for further details.
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.3.1) for further details.
 
 ### Update an User
 To update an existing user you need to send the fields you which to update oder delete as json via patch to the url
@@ -442,7 +442,7 @@ e.g.:
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PATCH OSIAMHOST:8080/osiam-resource-server/Users/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "externalId":"marissa","userName":"Arthur Dent","password":""}'
 ```
-See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.2) for further details.
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.3.2) for further details.
 
 ### Delete an User
 To delete an existing user you need to call the url via delete
@@ -479,7 +479,7 @@ e.g.:
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X GET OSIAMHOST:8080/osiam-resource-server/Groups/$ID
 ```
 
-See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.2.1) for further details.
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.2.1) for further details.
 
 ### Create a new Group
 To create a new group you need to send the group input as json via post to the url
@@ -496,7 +496,7 @@ e.g.:
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X POST OSIAMHOST:8080/osiam-resource-server/Groups -d '{"schemas":["urn:scim:schemas:core:1.0"],"displayName":"marissasGroup"}'
 ```
 
-See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.1) for further details.
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.1) for further details.
 
 ### Replace an existing Group
 To replace a group you need to send the group input as json via put to the url
@@ -512,7 +512,7 @@ e.g.:
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PUT OSIAMHOST:8080/osiam-resource-server/Groups/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"Group1"}'
 ```
-See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.1) for further details.
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.3.1) for further details.
 
 ### Update an Group
 To update a group you need to send the fields you which to update oder delete as json via patch to the url
@@ -528,7 +528,7 @@ e.g.:
 ```sh
 curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" -X PATCH OSIAMHOST:8080/osiam-resource-server/Groups/$ID -d '{"schemas":["urn:scim:schemas:core:1.0"], "displayName":"marissasGroup"}'
 ```
-See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-01#section-3.3.2) for further details.
+See [scim 2 rest spec](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.3.2) for further details.
 
 ### Delete an Group
 To delete a group you need to call the url via delete
