@@ -336,13 +336,13 @@ First you have to set the LDAP configuration in the [osiam.properties](https://g
 
 The property fields are:
 
-### org.osiam.auth.ldap.enabled
+##### org.osiam.auth.ldap.enabled
 
 Default = false
 
 Set to true if you want to enable LDAP login besides the normal OSIAM login. If LDAP is enabled a drop down list is shown in the login page to choose between the internal login and the LDAP login.
 
-### org.osiam.auth.ldap.server.url
+##### org.osiam.auth.ldap.server.url
 
 The url of you LDAP server:
 
@@ -352,13 +352,13 @@ The url of you LDAP server:
 
 Example: ldap://localhost:33389/dc=example,dc=org
 
-### org.osiam.auth.ldap.dn.patterns
+##### org.osiam.auth.ldap.dn.patterns
 
 search pattern to find the user who wants to login
 
 Example: uid={0},ou=people
 
-### org.osiam.auth.ldap.sync.user.data
+##### org.osiam.auth.ldap.sync.user.data
 
 Default = true
 
@@ -366,9 +366,52 @@ If set to true the data from LDAP will be copied into the OSIAM resource server 
 
 If set to false the user data will only be copied with the first login.
 
-### org.osiam.auth.ldap.dn.attributes
+##### org.osiam.auth.ldap.mapping
 
-The given Attributes will be copied from the LDAP user into the OSIAM resource server.
-The username (uid) will always be copied.
+The given Attributes will be copied from the LDAP user into the OSIAM resource server. The attributes are allways an pair of ```<scim attribute>:<ldap attribtue>```. At the start of the auth server this configuration will be checked and an exception will be thrown if not all 'scim attributes' can be reconized.
 
-Example: mail,sn,uid,displayName,givenName
+Example: 
+```
+userName:uid\
+,email:mail\
+,name.familyName:sn\
+,displayName:displayName
+```
+
+The userName always will be copied with the ldap attribute 'uid'. If in the ldap user the userName has an other attribtue value it can also be set.
+
+The allowed scim fields are
+
+```
+userName
+displayName
+email
+entitlement
+externalId
+im
+locale
+nickName
+phoneNumber
+photo
+preferredLanguage
+profileUrl
+role
+timezone
+title
+userType
+x509Certificate
+address.country
+address.formatted
+address.locality
+address.postalCode
+address.region
+address.streetAddress
+name.familyName
+name.formatted
+name.givenName
+name.honorificPrefix
+name.honorificSuffix
+name.middleName
+```
+
+At a relogin from a ldap user the set attribute will update the scim user attributes. Attributes that are not configured will not be updated and stay the same.
