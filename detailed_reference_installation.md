@@ -321,11 +321,11 @@ The attributes are explained [here](https://github.com/osiam/server/wiki/api_doc
 
 If the user who redirect to the **/oauth/authorize** is not logged in, he will be redirect to the login page of the OSIAM auth-server. If you configured the server like recommended [here](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server), the not logged in user will be land on this login page: /osiam-auth-server/login which is made with the template engine [thymeleaf](http://www.thymeleaf.org/) and the [bootstrap css framework](http://getbootstrap.com/).
 
-If you like to customize the files just edit them or create your own. Just have a look at the folder /auth-server/templates/web [here](https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration/auth-server/templates/web). There are three HTML files, which will be rendered for the specific case.
+If you like to customize the files just edit them or create your own. Just have a look at the folder [/auth-server/templates/web](https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration/auth-server/templates/web). There are three HTML files, which will be rendered for the specific case.
 
-The **login.html** shows the two import fields to log in as a user: username and password
+The **login.html** shows the two import fields to log in as a user: username and password. Also an login provider pick list will be shown when the LDAP login is activated (described below).
 
-If the login failed, an error will be shown above the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the /auth-server/locale/login.properties. This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. 
+If the login failed, an error will be shown above the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the [/auth-server/locale/login.properties](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/locale/login.properties). This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. 
 
 I you like to enable the LDAP login you have to set the correct [configuration](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-ldap-login). 
 
