@@ -57,7 +57,7 @@ You should be able to find some processes running under the postgres user and at
 	postgres 19931  0.0  0.0  17388  1344 ?        Ss   10:54   0:00 postgres: stats collector process
 
 We recommend to choose the latest OSIAM release version.
-* Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/
+* Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/osiam-server-parent/
 * GitHub Release Tags: https://github.com/osiam/server/releases
 
 Download the OSIAM .war files for auth-server and resource-server
@@ -97,11 +97,13 @@ Go to the directory where you unpacked the sources. **Note:** The following stat
 
 If you already have an old setup delete all tables by calling 
 
-	$ psql -f ./sql/drop_all.sql -U osiam
+	$ psql -f ./resource-server/src/main/sql/drop_all.sql -U osiam
+	$ psql -f ./auth-server/src/main/sql/drop_all.sql -U osiam
 
 Now initialize the database by calling 
 
-	$ psql -f ./sql/init_ddl.sql -U osiam
+	$ psql -f ./resource-server/src/main/sql/init_ddl.sql -U osiam
+	$ psql -f ./auth-server/src/main/sql/init_ddl.sql -U osiam
 
 Next you need to insert some basic data to the database by calling, **but please change the auth server client secret!**
 
