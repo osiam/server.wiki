@@ -651,8 +651,6 @@ e.g.:
 curl -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: Bearer $YOUR_ACCESS_TOKEN" OSIAMHOST:8080/osiam-resource-server/me
 ```
 
-In order to be functional the name and a primary email address of the user must exists.
-
 The response is like the result of facebooks /me:
 
 ```json
