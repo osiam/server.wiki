@@ -168,11 +168,23 @@ for example:
 
 For adding the fields, you have to reference the previously added extension. You need to execute an insert something like this for postgres:
 
-`INSERT INTO scim_extension_field VALUES(<UNIQUE_EXT_FIELD_ID>, <REQUIRED - currently only false>, <SELFDEFINED_FIELD_NAME>, <TYPE - currently only STRING>, <UNIQUE_EXTENSION_ID>)`
+`INSERT INTO scim_extension_field VALUES(<UNIQUE_EXT_FIELD_ID>, <REQUIRED - currently only false>, <SELFDEFINED_FIELD_NAME>, <TYPE>, <UNIQUE_EXTENSION_ID>)`
 
 for example:
 
 `INSERT INTO scim_extension_field VALUES(213, false, 'gender', 'STRING', 39)`
+
+The actual supported types are 
+
+```
+STRING
+BOOLEAN
+BINARY
+DATE_TIME 
+DECIMAL (BidDecimal)
+INTEGER (BigInteger)
+REFERENCE (URI)
+```
 
 **NOTE:** You may leave the UNIQUE_EXT_FIELD_ID off and let your database generate a unique id.
 
