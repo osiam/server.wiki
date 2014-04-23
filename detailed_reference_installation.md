@@ -105,13 +105,17 @@ Now initialize the database by calling
 	$ psql -f ./resource-server/src/main/sql/init_ddl.sql -U osiam
 	$ psql -f ./auth-server/src/main/sql/init_ddl.sql -U osiam
 
-Next you need to insert some basic data to the database by calling, **but please change the auth server client secret!**
+Next you need to insert some basic data to the database by calling, 
 
-	$ psql -f ./sql/init_data.sql -U osiam
+**but please change the auth server client secret!**
+
+	$ psql -f ./resource-server/src/main/sql/init_data.sql -U osiam
+	$ psql -f ./auth-server/src/main/sql/init_data.sql -U osiam
 
 If you want to setup a test environment where you have some basic data to play with, you can create some scopes, grants, a test client and a simple user by calling
 
-	$ psql -f ./sql/example_data.sql -U osiam
+	$ psql -f ./resource-server/src/main/sql/example_data.sql -U osiam
+	$ psql -f ./auth-server/src/main/sql/example_data.sql -U osiam
 
 If your Linux user is not 'osiam' you may get an an error message like
 
@@ -130,11 +134,16 @@ and replace the "peer" with "md5". Afterwards restart the database and rerun the
 	$ /etc/init.d/postgresql restart
 
 ## Default setup
-The example_data.sql script sets some defaults in the database for the new OSIAM instance.
+The resource-server/src/main/sql/example_data.sql script sets one default User in the database for the new OSIAM instance.
 
 <table>
 <tr><td>Username</td><td>marissa</td></tr>
 <tr><td>Password</td><td>koala</td></tr>
+</table>
+
+The auth-server/src/main/sql/example_data.sql script sets an default client in the database for the new OSIAM instance.
+
+<table>
 <tr><td>Client ID</td><td>example client</td></tr>
 <tr><td>Client secret</td><td>secret</td></tr>
 <tr><td>Client redirect URI</td><td>http://localhost:5000/oauth2</td></tr>
