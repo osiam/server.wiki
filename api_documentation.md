@@ -567,8 +567,8 @@ devices).
 A client in Osiam consists of the following configurable values:
 
 * accessTokenValiditySeconds = is the validity in seconds of an access token
-* refreshTokenValiditySeconds = is tha validity in seconds of an refresh token
-* redirectUri = is the uri for user agnet redirection as described in [OAuth2 RFC](http://tools.ietf.org/html/rfc6749#section-3.1.2)
+* refreshTokenValiditySeconds = is the validity in seconds of an refresh token
+* redirectUri = is the uri for user agent redirection as described in [OAuth2 RFC](http://tools.ietf.org/html/rfc6749#section-3.1.2)
 * clientSecret = the clients secret is part of the client credentials and will be generated
 * scope = the access token scopes which are allowed for the client
 * grants = the allowed grants for the client. Default is authorization_grant and refresh_token
@@ -580,7 +580,7 @@ A client in Osiam consists of the following configurable values:
 To get a single client you need to send a GET request to the url 
 
 ```http
-http://OSIAMHOST:8080/osiam-resource-server/Client/$ID
+http://OSIAMHOST:8080/osiam-auth-server/Client/$ID
 ```
 the response will be a osiam client in json format.
 
@@ -594,7 +594,7 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 To create a new client you need to send the client input as json via post to the url
 
 ```http
-http://OSIAMHOST:8080/osiam-resource-server/Client
+http://OSIAMHOST:8080/osiam-auth-server/Client
 ```
 
 the response will be the created client in json format.
