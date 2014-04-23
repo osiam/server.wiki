@@ -34,7 +34,7 @@ OSIAM is developed with the following use cases in mind:
 
 ### Architecture model
 
-The OSIAM server is splitted into the authentication server and the resource server.
+The OSIAM server is splitted into the authentication server and the resource server. These two server can run at the same server machine and the same database or on different server machines and also with different databases.
 
 #### Authentication Server
 
@@ -51,8 +51,7 @@ The purpose of the Resource server is to handle all SCIM endpoints, the OAuth2 c
 There are 2 gateways between the auth-server and the resource-server.
 
 **auth-server >> resource-server**
-- GET: used to get the needed information about the client and the user who wants to log in
-- PUT: used to store the expiry date of the client approval into the database since only the ressource server has access to the it.
+- GET: used to get the needed information about the user who wants to log in
 
 **resource-server >> auth-server**
 - GET: validates a given access token
