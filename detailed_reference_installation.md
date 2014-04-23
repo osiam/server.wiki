@@ -323,7 +323,7 @@ If the user who redirect to the **/oauth/authorize** is not logged in, he will b
 
 If you like to customize the files just edit them or create your own. Just have a look at the folder [/auth-server/templates/web](https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration/auth-server/templates/web). There are three HTML files, which will be rendered for the specific case.
 
-The **login.html** shows the two import fields to log in as a user: username and password. Also an login provider pick list will be shown when the LDAP login is activated (described below).
+The [login.html](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/templates/web/login.html) shows the two import fields to log in as a user: username and password. Also an login provider pick list will be shown when the LDAP login is activated (described below).
 
 If the login failed, an error will be shown above the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the [/auth-server/locale/login.properties](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/locale/login.properties). This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. 
 
