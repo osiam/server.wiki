@@ -160,15 +160,17 @@ To add some selfdefined fields your previously have to define an extension with 
 
 `INSERT INTO scim_extension VALUES (<UNIQUE_EXTENSION_ID>, <UNIQUE_URN>)`
 
+**NOTE:** You may leave the UNIQUE_EXTENSION_ID off and let your database generate a unique id.
+
 for example:
 
 `INSERT INTO scim_extension VALUES (39, 'urn:org.osiam.extensions:Test:1.0')`
 
-**NOTE:** You may leave the UNIQUE_EXTENSION_ID off and let your database generate a unique id.
-
 For adding the fields, you have to reference the previously added extension. You need to execute an insert something like this for postgres:
 
 `INSERT INTO scim_extension_field VALUES(<UNIQUE_EXT_FIELD_ID>, <REQUIRED - currently only false>, <SELFDEFINED_FIELD_NAME>, <TYPE>, <UNIQUE_EXTENSION_ID>)`
+
+**NOTE:** You may leave the UNIQUE_EXT_FIELD_ID off and let your database generate a unique id.
 
 for example:
 
@@ -185,8 +187,6 @@ DECIMAL (BidDecimal)
 INTEGER (BigInteger)
 REFERENCE (URI)
 ```
-
-**NOTE:** You may leave the UNIQUE_EXT_FIELD_ID off and let your database generate a unique id.
 
 ## Configuring OSIAM
 
