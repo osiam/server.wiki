@@ -21,6 +21,7 @@ Chapters:
   - [Operating System](https://github.com/osiam/server/wiki/OSIAM-Overview#operating-system)
   - [Databases](https://github.com/osiam/server/wiki/OSIAM-Overview#databases)
 
+[TOP](https://github.com/osiam/server/wiki/OSIAM-Overview)
 
 ## Functional overview
 OSIAM stands for Open Source Identity & Access Management. It is a secure and lightweight identity store that handles also processes like authentication and authorization. OSIAM is based on open standards. These standards in combination provide a secure way letting trusted or untrusted clients access.
@@ -64,6 +65,8 @@ There are 2 gateways between the auth-server and the resource-server.
 SCIM ([System for Cross-domain Identity Management](http://www.simplecloud.info)) is a standard with it's second incarnation being in draft phase at the IETF.
 SCIMv2 defines a [REST](http://en.wikipedia.org/wiki/Representational_state_transfer) based interface for managing users and groups with a focus on web based scenarios, though it is also a good choice for internal use cases to ensure interoperability and simplicity of the solution.
 SCIM supports similar use cases LDAP does, it just does not care about the storage (e.g. directory, RDBMS, NoSQL-DB) and is made for todays decentral internet technology. The specification therefore also covers issues of user account provisioning and interoperability topics with existing internet standards.
+
+[TOP](https://github.com/osiam/server/wiki/OSIAM-Overview)
 
 ### OAuth 2.0
 [OAuth 2.0](http://oauth.net/2/) is utilized to secure the OSIAM API. OAuth is a widley accepted standard supported by all large service providers in the internet like Amazon, Google, LinkedIn and Salesforce [to name a few](http://en.wikipedia.org/wiki/OAuth#List_of_OAuth_service_providers).
@@ -117,6 +120,8 @@ To get a basic overview of OSIAMs API the following section shows lists of the H
 <tr><td> /me                     </td><td> Facebook  </td><td> EMAIL                      </td><td>                     </td></tr>
 </table>
 
+[TOP](https://github.com/osiam/server/wiki/OSIAM-Overview)
+
 ## Community resources overview
 Beside this page and the other pages in the GitHub Wikis you can retrieve additional information from various places:
 
@@ -151,6 +156,8 @@ The document you are reading is most likely part of the Wiki of OSIAM's main rep
 * https://github.com/osiam
 
 In each repository you should be able to find a README.md that gives you an idea what the contents of the repository are for.
+
+[TOP](https://github.com/osiam/server/wiki/OSIAM-Overview)
 
 ## Technical overview
 
