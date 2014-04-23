@@ -58,6 +58,7 @@ There are 2 gateways between the auth-server and the resource-server.
 
 ![Picture ArchitectureModel](https://dev.tarent.de/plugins/mediawiki/wiki/osiamorgleg/images/7/79/ArchitectureModel.jpg)
 
+[TOP](https://github.com/osiam/server/wiki/OSIAM-Overview)
 
 ### SCIMv2
 SCIM ([System for Cross-domain Identity Management](http://www.simplecloud.info)) is a standard with it's second incarnation being in draft phase at the IETF.
