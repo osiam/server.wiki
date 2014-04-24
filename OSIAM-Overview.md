@@ -175,4 +175,4 @@ OSIAM has been up and running under various operating system (Fedora, CentOS, Wi
 
 ### Databases
 OSIAM uses database abstraction technologies (Hibernate) that enables us to support a wide variety of databases. For production you should only use certified platforms:
-* PostgreSQL 9.2
+* min: PostgreSQL 9.3
