@@ -21,7 +21,7 @@ Chapters:
      - [Paging](https://github.com/osiam/server/wiki/api_documentation#wiki-paging)
  - [User management](https://github.com/osiam/server/wiki/api_documentation#wiki-user-management)
      - [Get a single User] (https://github.com/osiam/server/wiki/api_documentation#wiki-get-a-single-user)
-     - [Get a single User by his access token ("OSIAM Me")](https://github.com/osiam/server/wiki/api_documentation#wiki-get-a-single-user-by-his-access-token-osiam-me)
+     - [Get the User of the actual accessToken](https://github.com/osiam/server/wiki/api_documentation#get-the-user-of-the-actual-accesstoken)
      - [Create a new User] (https://github.com/osiam/server/wiki/api_documentation#wiki-create-a-new-user)
      - [Replace an existing User] (https://github.com/osiam/server/wiki/api_documentation#wiki-replace-an-existing-user)
      - [Update an User](https://github.com/osiam/server/wiki/api_documentation#wiki-update-an-user)
