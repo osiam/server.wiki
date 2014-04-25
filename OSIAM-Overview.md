@@ -142,7 +142,7 @@ If you need a general idea about the roadmap [osiam.org](https://www.osiam.org/d
 
 ### Public CI
 We have an internal continuos integration server but also the OSIAM main module is built by an external CI in parallel, visit:
-* https://www.travis-ci.org/osiam/server
+* https://travis-ci.org/osiam/server
 
 ### Software Quality Analytics
 Our Sonar is checking static parameters of our software quality and we have quite challanging targets for that in our Definition of Done, e.g. 0 violations policy, >90% test coverage. Have a look yourself if we meet our targets by visiting:
