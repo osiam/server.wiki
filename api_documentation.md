@@ -395,6 +395,10 @@ curl -i -H "Accept: application/json" -H "Content-type: application/json" -H "Au
 ```
 See [SCIMv2 specification](http://tools.ietf.org/html/draft-ietf-scim-api-02#section-3.2.1) for further details.
 
+### Get the User of the actual accessToken
+
+To know the user of the actual accessToken OSIAM implemented an /me interface. For more detail information please look [here](https://github.com/osiam/server/wiki/api_documentation#facebooks-me).
+
 ### Create a new User
 
 To create a new user you need to send the user input as JSON via POST to the URL
