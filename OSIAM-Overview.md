@@ -150,7 +150,7 @@ Our Sonar is checking static parameters of our software quality and we have quit
 
 ### Issue Tracker 
 If you find a bug or you are missing a feature in OSIAM you can help us to improving OSIAM by creating a ticket in our issue tracker. Also if you want to run OSIAM on a currently not certified platform or  database, these are important requirements for us, so please add a ticket at the tracker:
-* https://github.com/osiam/server/issues
+* https://jira.osiam.org/secure/RapidBoard.jspa?rapidView=8&view=planning
 
 ### Repositories
 The document you are reading is most likely part of the Wiki of OSIAM's main repository. See what other repositories are there by pointing your browser at:
