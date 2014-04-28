@@ -192,26 +192,59 @@ REFERENCE (URI)
 
 OSIAM needs to be instructed on how to connect to the database and some additional information. Create the file 
 
-	/etc/osiam/osiam.properties
+	/etc/osiam/[resource-server.properties](https://github.com/osiam/server/blob/master/resource-server/src/main/deploy/resource-server.properties)
 
 with content based on this example:
 
 ```
-db.driver=org.postgresql.Driver
-db.url=jdbc:postgresql://localhost:5432/osiam
-db.dialect=org.hibernate.dialect.PostgresPlusDialect
-db.username=osiam
-db.password=<YOUR_PASSWORD>
+# Database properties
+org.osiam.resource-server.db.driver=org.postgresql.Driver
+org.osiam.resource-server.db.dialect=org.hibernate.dialect.PostgresPlusDialect
+org.osiam.resource-server.db.url=jdbc:postgresql://localhost:5432/ong
+org.osiam.resource-server.db.username=ong
+org.osiam.resource-server.db.password=<YOUR_PASSWORD>
 
-osiam.profiling=false
-osiam.server.port=8080
-osiam.server.host=localhost
-osiam.server.http.scheme=http
+# OSIAM resource server configuration
+org.osiam.resource-server.profiling=true
 
-# auth-server client credentials
-org.osiam.auth.client.id=auth-server
-# change the secret like defined in the init_data.sql!
-org.osiam.auth.client.secret=auth-secret
+# Home URL (needed for self reference)
+org.osiam.resource-server.home=http://localhost:8080/osiam-resource-server
+
+# OSIAM auth server configuration
+org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
+```
+
+and the file
+
+	/etc/osiam/[auth-server.properties](https://github.com/osiam/server/blob/master/auth-server/src/main/deploy/auth-server.properties)
+
+with content based on this example:
+
+```
+# Database properties
+org.osiam.auth-server.db.driver=org.postgresql.Driver
+org.osiam.auth-server.db.dialect=org.hibernate.dialect.PostgresPlusDialect
+org.osiam.auth-server.db.url=jdbc:postgresql://localhost:5432/ong
+org.osiam.auth-server.db.username=ong
+org.osiam.auth-server.db.password=<YOUR_PASSWORD>
+
+# OSIAM authentication-server configuration
+# Home URL (needed for self reference)
+org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
+
+# OSIAM resource server configuration
+org.osiam.resource-server.home=http://localhost:8080/osiam-resource-server
+
+# LDAP config for auth server
+org.osiam.auth-server.ldap.enabled=true
+org.osiam.auth-server.ldap.server.url=ldap://localhost:33389/dc=springframework,dc=org
+org.osiam.auth-server.ldap.dn.patterns=uid={0},ou=people
+org.osiam.auth-server.ldap.sync-user-data=true
+org.osiam.auth-server.ldap.mapping=userName:uid\
+,email:mail\
+,name.familyName:sn\
+,name.givenName:givenName\
+,displayName:displayName\
 ```
 
 To provide the html template, css and message property files, you have to copy the 'auth-server' folder, which are in the defaultConfiguration folder in the auth-server project:
