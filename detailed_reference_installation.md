@@ -192,7 +192,7 @@ REFERENCE (URI)
 
 OSIAM needs to be instructed on how to connect to the database and some additional information. Create the file 
 
-	/etc/osiam/[resource-server.properties](https://github.com/osiam/server/blob/master/resource-server/src/main/deploy/resource-server.properties)
+	/etc/osiam/resource-server.properties
 
 with content based on this example:
 
@@ -216,7 +216,7 @@ org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
 
 and the file
 
-	/etc/osiam/[auth-server.properties](https://github.com/osiam/server/blob/master/auth-server/src/main/deploy/auth-server.properties)
+	/etc/osiam/auth-server.properties
 
 with content based on this example:
 
