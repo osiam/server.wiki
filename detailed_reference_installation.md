@@ -219,7 +219,7 @@ org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
 You can find the properties file here:
 https://github.com/osiam/server/blob/master/resource-server/src/main/deploy
 
-and the file
+and you have to create the file
 
 	/etc/osiam/auth-server.properties
 
