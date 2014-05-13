@@ -209,10 +209,15 @@ org.osiam.resource-server.profiling=true
 
 # Home URL (needed for self reference)
 org.osiam.resource-server.home=http://localhost:8080/osiam-resource-server
+# ATTENTION: you have to set the secret for the resource server client!
+org.osiam.resource-server.client.secret=secret
 
 # OSIAM auth server configuration
 org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
 ```
+
+You can find the properties file here:
+https://github.com/osiam/server/blob/master/resource-server/src/main/deploy
 
 and the file
 
@@ -234,6 +239,9 @@ org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
 
 # OSIAM resource server configuration
 org.osiam.resource-server.home=http://localhost:8080/osiam-resource-server
+# ATTENTION: you have to set the secret for the resource server client!
+# It has to be the same as in the properties file of the resource server!
+org.osiam.resource-server.client.secret=secret
 
 # LDAP config for auth server
 org.osiam.auth-server.ldap.enabled=true
@@ -247,8 +255,8 @@ org.osiam.auth-server.ldap.mapping=userName:uid\
 ,displayName:displayName\
 ```
 
-To provide the html template, css and message property files, you have to copy the 'auth-server' folder, which are in the defaultConfiguration folder in the auth-server project:
-https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration
+To provide the html template, css and message property files, you have to copy the 'auth-server' folder, which is in the src/main/deploy folder in the auth-server project:
+https://github.com/osiam/server/blob/master/auth-server/src/main/deploy
 
 To customize these files and add the 'Authorization Code Grant' to your application, please have a look at [this](https://github.com/osiam/server/wiki/detailed_reference_installation#configure-login-with-authorization-code-grant) section.
 
