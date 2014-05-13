@@ -209,8 +209,8 @@ org.osiam.resource-server.profiling=true
 
 # Home URL (needed for self reference)
 org.osiam.resource-server.home=http://localhost:8080/osiam-resource-server
-# ATTENTION: you have to set the secret for the resource server client!
-org.osiam.resource-server.client.secret=secret
+# ATTENTION: you have to set a random secret for the resource server client!
+#org.osiam.resource-server.client.secret=
 
 # OSIAM auth server configuration
 org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
@@ -239,7 +239,7 @@ org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
 
 # OSIAM resource server configuration
 org.osiam.resource-server.home=http://localhost:8080/osiam-resource-server
-# ATTENTION: you have to set the secret for the resource server client!
+# ATTENTION: you have to set a random secret for the resource server client!
 # It has to be the same as in the properties file of the resource server!
 org.osiam.resource-server.client.secret=secret
 
