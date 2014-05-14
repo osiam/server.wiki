@@ -85,7 +85,7 @@ and the OSIAM sources
 
 and unpack the sources
 
-	$ unzip osiam-auth-server-<VERSION>-sources.jar
+        $ unzip osiam-auth-server-<VERSION>-sources.jar
 
         $ unzip osiam-resource-server-<VERSION>-sources.jar
 
