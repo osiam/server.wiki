@@ -56,11 +56,23 @@ You should be able to find some processes running under the postgres user and at
 	postgres 19930  0.0  0.0  47620  2372 ?        Ss   10:54   0:00 postgres: autovacuum launcher process
 	postgres 19931  0.0  0.0  17388  1344 ?        Ss   10:54   0:00 postgres: stats collector process
 
-We recommend to choose the latest OSIAM release version.
-* Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/osiam-server-parent/
+We recommend to choose the latest OSIAM release version. You can easily download the distribution as .zip or .tar.gz file here:
+* Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/osiam-distribution
+
+This include the resource server, auth server and addon-self-administration, every project in his own folder with all configuration and sql files.
+
+If you just want the use the server components, then download the server distribution without the addon-self-administration here:
+* Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/osiam-server-distribution
+
+Both distributions have in common, that the included projects are packed as .war files, have a configuration and sql folder. Before you start, you have to copy the files and folders inside the configuration folder to the shared classloader of your application server, like here described:
+https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server
+
+You have to import the sql files, you found inside the sql folder, into your running database, like here described:
+https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup
+
 * GitHub Release Tags: https://github.com/osiam/server/releases
 
-Download the OSIAM .war files for auth-server and resource-server
+You could also download the OSIAM .war files for auth-server and resource-server
 
 	$ wget http://maven-repo.evolvis.org/releases/org/osiam/osiam-auth-server/<VERSION>/osiam-auth-server-<VERSION>.war
 
@@ -74,7 +86,9 @@ and the OSIAM sources
 
 and unpack the sources
 
-	$ unzip osiam-resource-server-<VERSION>-sources.jar
+	$ unzip osiam-auth-server-<VERSION>-sources.jar
+
+        $ unzip osiam-resource-server-<VERSION>-sources.jar
 
 ## Database setup
 
