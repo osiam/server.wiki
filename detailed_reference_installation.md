@@ -67,8 +67,7 @@ If you just want the use the server components, then download the server distrib
 Both distributions have in common, that the included projects are packed as .war files, have a configuration and sql folder. Before you start, you have to copy the files and folders inside the configuration folder to the shared classloader of your application server, like described [here](
 https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server).
 
-You have to import the sql files, you found inside the sql folder, into your running database, like here described:
-https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup
+You have to import the sql files, you found inside the sql folder, into your running database, like described [here](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup).
 
 * GitHub Release Tags: https://github.com/osiam/server/releases
 
