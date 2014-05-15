@@ -64,10 +64,10 @@ This include the resource server, auth server and addon-self-administration, eve
 If you just want the use the server components, then download the server distribution without the addon-self-administration here:
 * Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/osiam-server-distribution
 
-Both distributions have in common, that the included projects are packed as .war files, have a configuration and sql folder. Before you start, you have to copy the files and folders inside the configuration folder to the shared classloader of your application server, like described [here](
+Both distributions have in common, that the included projects are packed as .war files, have a configuration and sql folder. Before you start, you have to copy the files and folders inside the configuration folder to the shared loader of your application server, like described [here](
 https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server).
 
-You have to import the sql files, you found inside the sql folder, into your running database, like described [here](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup).
+You have to import the sql files inside the /sql folder, into your running database, like described [here](https://github.com/osiam/server/wiki/detailed_reference_installation#database-setup). Please check also the migration files, if you already installed OSIAM before.
 
 * GitHub Release Tags: https://github.com/osiam/server/releases
 
