@@ -17,6 +17,8 @@ The actual version can be found at [maven-repo.evolvis](http://maven-repo.evolvi
 
 ## [Migration](https://github.com/osiam/server/wiki/migration)
 
+## [Long Time Service Versions](https://github.com/osiam/server/wiki/LTS)
+
 ## Misc
 * [Frequently Asked Questions/F.A.Q](https://www.osiam.org/pages/viewpage.action?pageId=1016171)
 * [How to develop new OSIAM connectors](https://github.com/osiam/server/wiki/osiam_connectors#externally-built-osiam-connectors)
