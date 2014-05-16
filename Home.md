@@ -1,4 +1,4 @@
-# Welcome to the OSIAM Wiki on GitHub for the LTS version 1.0!
+# Welcome to the OSIAM Wiki on GitHub!
 
 This is the central place for the OSIAM documentation. We have serveral types of documentation:
 
