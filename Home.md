@@ -15,6 +15,10 @@ The actual version can be found at [maven-repo.evolvis](http://maven-repo.evolvi
 * [Facebook Login for OSIAM](https://github.com/osiam/server/wiki/facebook_connect-1.0)
 * [More about OSIAM Connectors](https://github.com/osiam/server/wiki/osiam_connectors-1.0)
 
+## [Migration](https://github.com/osiam/server/wiki/Migration)
+
+## [Long Time Service Versions](https://github.com/osiam/server/wiki/LTS)
+
 ## Misc
 * [Frequently Asked Questions/F.A.Q](https://www.osiam.org/pages/viewpage.action?pageId=1016171)
 * [How to develop new OSIAM connectors](https://github.com/osiam/server/wiki/osiam_connectors#externally-built-osiam-connectors)
