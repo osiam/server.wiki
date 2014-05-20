@@ -57,7 +57,7 @@ You should be able to find some processes running under the postgres user and at
 	postgres 19931  0.0  0.0  17388  1344 ?        Ss   10:54   0:00 postgres: stats collector process
 
 We recommend to choose the latest OSIAM release version. You can easily download the distribution as .zip or .tar.gz file here:
-* Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/distribution
+* Release Repository: http://maven-repo.evolvis.org/releases/org/osiam/osiam-distribution
 
 This include the resource server, auth server and addon-self-administration, every project in his own folder with all configuration and sql files.
 
