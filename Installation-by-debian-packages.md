@@ -1,9 +1,9 @@
-
 TODO: update with repository location as soon, as we have published the debian packages.
 
 For a simple installation we provide *.deb packages.
 
-# Basic Architecture
+## Basic Installation Architecture
+### Packages
 We have devided OSIAM in the following packages:
 * **osiam-common:** OSIAM common package. This package contains the tomcat instance
                     configuring for all osiam services.
@@ -16,9 +16,26 @@ We have devided OSIAM in the following packages:
 * **osiam:** Metapackage depending on all OSIAM sub-packages. Does nothing except
                     installing all other osiam packages.
 
-You can choose to install all package on the same machine, or distribute them over different machines, depending on your security architecture. In the most cases, the auth-server and the addon-self-administration will be on a public available server, while the resource-server is installed on a machine, not directly connected with the internet.
+### Distribution over different machines 
+You can choose to install all package on the same machine, or distribute them over different machines, depending on your security architecture. In the most cases, the auth-server and the addon-self-administration will be on a public available server (behind an apache), while the resource-server is installed on a machine, not directly connected with the internet.
 
-# Installation:
+### The osiam service
+OSIAM will be started in it's own process on `port 6001`. You can manage osiam with
+
+    service osiam start|stop|restart
+
+After startup, you can test the services e.g. with curl:
+
+    curl http://localhost:6001/osiam-resource-server/ServiceProviderConfigs
+
+You can find the logfiles at:
+
+    /var/log/osiam/
+
+### Tomcat configuration
+OSIAM uses the distributions tomcat7 packages, but with an own configuration. You can modify the osiam tomcat configuration by editing the `/etc/osiam/tomcat-conf/`
+
+## Installation:
 
 ### With OSIAM apt repository
 
@@ -31,7 +48,7 @@ You can choose to install all package on the same machine, or distribute them ov
 
 ### Database configuration
 While installation you can choose to get the database setup managed by the installation. In this case you just have to provide a database password. The installation then creates a postgresql database called `osiam`, on the same machine and imports the basic database schema.
-If you prefer to do the database configuration by hand, simply choose this option and edit the /etc/*.properties files after installation. 
+If you prefer to do the database configuration by hand, simply choose this option and edit the /etc/*.properties files after installation.
 
 ### Import basic data
 If you want to have basic data for testing, execute the following sqls:
