@@ -1,8 +1,6 @@
 TODO: update with repository location as soon, as we have published the debian packages.
 
-For a simple installation we provide *.deb packages. They should work on all recent debian based distributions and are mostly tested with ubuntu 12.04 and debian weezy.  
-
-## Installation:
+For a simple installation we provide *.deb packages. They should work on all recent debian based distributions and are mostly tested with ubuntu 12.04 and debian weezy.
 
 ### With OSIAM apt repository
 
@@ -54,4 +52,4 @@ You can find the logfiles at:
     /var/log/osiam/
 
 ### Tomcat configuration
-OSIAM uses the distributions tomcat7 packages, but with an own configuration. You can modify the osiam tomcat configuration by editing the `/etc/osiam/tomcat-conf/`
+OSIAM uses the distributions tomcat7 packages, but with an own configuration. You can modify the osiam tomcat configuration by editing the files in `/etc/osiam/tomcat-conf/`.
