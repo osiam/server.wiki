@@ -13,7 +13,7 @@ For a simple installation we provide *.deb packages. They should work on all rec
 
 ### Database configuration
 While installation you can choose to get the database setup managed by the installation. In this case you just have to provide a database password. The installation then creates a postgresql database called `osiam`, on the same machine and imports the basic database schema.
-If you prefer to do the database configuration by hand, simply choose this option and edit the /etc/*.properties files after installation.
+If you prefer to do the database configuration by hand, simply choose this option and edit the `/etc/*.properties` files after installation.
 
 ### Import basic data
 If you want to have basic data for testing, execute the following sqls:
