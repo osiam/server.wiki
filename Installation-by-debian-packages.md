@@ -1,6 +1,27 @@
 TODO: update with repository location as soon, as we have published the debian packages.
 
-For a simple installation we provide *.deb packages.
+For a simple installation we provide *.deb packages. They should work on all recent debian based distributions and are mostly tested with ubuntu 12.04 and debian weezy.  
+
+## Installation:
+
+### With OSIAM apt repository
+
+    TODO ...
+    sudo apt-get install osiam
+
+### With downloaded packages
+    sudo dpkg -i osiam-*.deb
+    sudo apt-get install -f
+
+### Database configuration
+While installation you can choose to get the database setup managed by the installation. In this case you just have to provide a database password. The installation then creates a postgresql database called `osiam`, on the same machine and imports the basic database schema.
+If you prefer to do the database configuration by hand, simply choose this option and edit the /etc/*.properties files after installation.
+
+### Import basic data
+If you want to have basic data for testing, execute the following sqls:
+
+    sudo -u postgres psql osiam < /usr/share/osiam/sql/osiam-resource-server/example_data.sql
+    sudo -u postgres psql osiam < /usr/share/osiam/sql/osiam-auth-server/example_data.sql
 
 ## Basic Installation Architecture
 ### Packages
@@ -34,24 +55,3 @@ You can find the logfiles at:
 
 ### Tomcat configuration
 OSIAM uses the distributions tomcat7 packages, but with an own configuration. You can modify the osiam tomcat configuration by editing the `/etc/osiam/tomcat-conf/`
-
-## Installation:
-
-### With OSIAM apt repository
-
-    TODO ...
-    sudo apt-get install osiam
-
-### With downloaded packages
-    sudo dpkg -i osiam-*.deb
-    sudo apt-get install -f
-
-### Database configuration
-While installation you can choose to get the database setup managed by the installation. In this case you just have to provide a database password. The installation then creates a postgresql database called `osiam`, on the same machine and imports the basic database schema.
-If you prefer to do the database configuration by hand, simply choose this option and edit the /etc/*.properties files after installation.
-
-### Import basic data
-If you want to have basic data for testing, execute the following sqls:
-
-    sudo -u postgres psql osiam < /usr/share/osiam/sql/osiam-resource-server/example_data.sql
-    sudo -u postgres psql osiam < /usr/share/osiam/sql/osiam-auth-server/example_data.sql 
