@@ -375,11 +375,11 @@ The attributes are explained [here](https://github.com/osiam/server/wiki/api_doc
 
 If the user who redirect to the **/oauth/authorize** is not logged in, he will be redirect to the login page of the OSIAM auth-server. If you configured the server like recommended [here](https://github.com/osiam/server/wiki/detailed_reference_installation#deployment-into-the-application-server), the not logged in user will be land on this login page: /osiam-auth-server/login which is made with the template engine [thymeleaf](http://www.thymeleaf.org/) and the [bootstrap css framework](http://getbootstrap.com/).
 
-If you like to customize the files just edit them or create your own. Just have a look at the folder [/auth-server/templates/web](https://github.com/osiam/server/tree/master/auth-server/defaultConfiguration/auth-server/templates/web). There are three HTML files, which will be rendered for the specific case.
+If you like to customize the files just edit them or create your own. Just have a look at the folder [/auth-server/templates/web](https://github.com/osiam/server/tree/master/auth-server/src/main/deploy/auth-server/templates/web). There are three HTML files, which will be rendered for the specific case.
 
-The [login.html](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/templates/web/login.html) shows the two import fields to log in as a user: username and password. Also an login provider pick list will be shown when the LDAP login is activated (described below).
+The [login.html](https://github.com/osiam/server/blob/master/auth-server/src/main/deploy/auth-server/templates/web/login.html) shows the two import fields to log in as a user: username and password. Also an login provider pick list will be shown when the LDAP login is activated (described below).
 
-If the login failed, an error will be shown above the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the [/auth-server/l10n/login.properties](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/l10n/login.properties). This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. 
+If the login failed, an error will be shown above the form, but only if the attribute 'loginError' is true. The message 'login.error' comes from the language message property file. You can find the message key in the [/auth-server/l10n/login.properties](https://github.com/osiam/server/blob/master/auth-server/src/main/deploy/auth-server/l10n/login.properties). This file is for the standard language english. In the login.html you have access to all message keys with the thymeleaf expression language '#{message.key}', which you specify in the message files. You can write your own messages in the files or also support new languages by create e.g. login_es_ES.properties. 
 
 I you like to enable the LDAP login you have to set the correct [configuration](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-ldap-login). 
 
@@ -389,7 +389,7 @@ If you create your own login.html file, just be sure that you set the correct ac
 
 If you don't set this field the default selection will be "internal" for the internal authentication. 
 
-The [access_confirmation.html](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/templates/web/access_confirmation.html) will be rendered if the user should give your application the access to his data (mostly his access token). This page only show two buttons. One for authorize and the other to deny the access to his data by your application. If you create your own page, please be sure to send the decision of the user to the endpoint /osiam-auth-server/oauth/authorize as POST with the parameter 'user_oauth_approval' which can be true or false. If there is any internal error and the user comes to this page, it will be shown an error which has access to the current client object: 
+The [access_confirmation.html](https://github.com/osiam/server/blob/master/auth-server/src/main/deploy/auth-server/templates/web/access_confirmation.html) will be rendered if the user should give your application the access to his data (mostly his access token). This page only show two buttons. One for authorize and the other to deny the access to his data by your application. If you create your own page, please be sure to send the decision of the user to the endpoint /osiam-auth-server/oauth/authorize as POST with the parameter 'user_oauth_approval' which can be true or false. If there is any internal error and the user comes to this page, it will be shown an error which has access to the current client object: 
 
 `<p th:text="#{confirmation.request.description(${client.clientId})}">`
 
@@ -399,7 +399,7 @@ In this case the message key 'confirmation.request.description' is called like a
 
 If you like to add more information, you have access to the whole client object!
 
-The last template file [oauth_error.html](https://github.com/osiam/server/blob/master/auth-server/defaultConfiguration/auth-server/templates/web/oauth_error.html) you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
+The last template file [oauth_error.html](https://github.com/osiam/server/blob/master/auth-server/src/main/deploy/auth-server/templates/web/oauth_error.html) you can modify or replace, just shown a unspecific error to the user if any internal error appears. You can show your own message if you change the message of the key 'oauth.error.message'
 
 So if the user comes from your application and logged in correct, he will redirect to the /osiam-auth-server/oauth/confirm_access page if the implicit approval is set to false where he could confirm the access to his datas or if implicit approval set to true he will directly redirect back to your application.
 
