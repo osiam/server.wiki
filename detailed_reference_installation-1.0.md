@@ -249,6 +249,8 @@ org.osiam.auth-server.db.password=<YOUR_PASSWORD>
 # OSIAM authentication-server configuration
 # Home URL (needed for self reference)
 org.osiam.auth-server.home=http://localhost:8080/osiam-auth-server
+org.osiam.auth-server.tempLock.count:<Number of attempts>
+org.osiam.auth-server.tempLock.timeout:<Time user is blocked in seconds>
 
 # OSIAM resource server configuration
 org.osiam.resource-server.home=http://localhost:8080/osiam-resource-server
