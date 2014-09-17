@@ -201,6 +201,7 @@ INTEGER (BigInteger)
 REFERENCE (URI)
 ```
 
+If you want to use MySQL insead PostgreSQL, then check this [page](https://github.com/bufka/server/wiki/Create-and-initialize-MySQL-Database-for-OSIAM-server) 
 ## Configuring OSIAM
 
 OSIAM needs to be instructed on how to connect to the database and some additional information. Create the file 
