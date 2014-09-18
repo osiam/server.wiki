@@ -91,6 +91,9 @@ and unpack the sources
 
 ## Database setup
 
+NOTE: This section describes setting up the databse using PostgreSQL. If you want to use MySQL instead PostgreSQL, then check this [page](https://github.com/bufka/server/wiki/Create-and-initialize-MySQL-Database-for-OSIAM-server) 
+
+
 First add the user osiam and the database osiam to the PostgreSQL database.
 
 Start the database commandline:
@@ -201,7 +204,6 @@ INTEGER (BigInteger)
 REFERENCE (URI)
 ```
 
-If you want to use MySQL insead PostgreSQL, then check this [page](https://github.com/bufka/server/wiki/Create-and-initialize-MySQL-Database-for-OSIAM-server) 
 ## Configuring OSIAM
 
 OSIAM needs to be instructed on how to connect to the database and some additional information. Create the file 
