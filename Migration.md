@@ -1,3 +1,5 @@
+##from 1.2 to 1.3
+
 ## from 0.21 to 1.0
 * You have to run the auth server sql script (ATTENTION!): https://github.com/osiam/server/blob/master/auth-server/src/main/sql/migration/from_0_20_to_0_21.sql
 * The validation token endpoint changed. Put the token you want to validate directly in the authorization header instead of putting in the URI.
