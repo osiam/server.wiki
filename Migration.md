@@ -1,4 +1,24 @@
-##from 1.2 to 1.3
+## from 1.2 to 1.3
+The localization files are now named to "i18n" instead of "l10n".
+Also now they have additional descriptions in the middle of a expression.
+
+<table>
+    <tr>
+        <th> Before: </th>
+        <th> After: </th>
+    </tr>
+    <tr>
+        <td> registration.title </td>
+        <td> registration.headline </td>
+        <td> registration.userName </td>
+        <td> Email.registrationUser.email </td>
+    </tr>
+    <tr>
+        <td> registration.html.title </td>
+        <td> registration.html.headline </td>
+        <td> registration.user.userName </td>
+        <td> registration.validation.email </td>
+    </tr>
 
 ## from 0.21 to 1.0
 * You have to run the auth server sql script (ATTENTION!): https://github.com/osiam/server/blob/master/auth-server/src/main/sql/migration/from_0_20_to_0_21.sql
