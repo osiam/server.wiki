@@ -9,16 +9,20 @@ Also now they have additional descriptions in the middle of a expression.
     </tr>
     <tr>
         <td> registration.title </td>
-        <td> registration.headline </td>
-        <td> registration.userName </td>
-        <td> Email.registrationUser.email </td>
+        <td> registration.html.title </td>
     </tr>
     <tr>
-        <td> registration.html.title </td>
+        <td> registration.headline </td>
         <td> registration.html.headline </td>
+    <tr>
+        <td> registration.userName </td>
         <td> registration.user.userName </td>
+    </tr>
+    <tr>
+        <td> Email.registrationUser.email </td>
         <td> registration.validation.email </td>
     </tr>
+</table>
 
 ## from 0.21 to 1.0
 * You have to run the auth server sql script (ATTENTION!): https://github.com/osiam/server/blob/master/auth-server/src/main/sql/migration/from_0_20_to_0_21.sql
