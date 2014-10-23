@@ -2,6 +2,8 @@
 The localization files are now named to "i18n" instead of "l10n".
 Also now they have additional descriptions in the middle of a expression.
 
+Here are a few examples:
+
 <table>
     <tr>
         <th> Before: </th>
