@@ -122,10 +122,7 @@ Now initialize the database by calling
 
 Next you need to insert some basic data to the database by calling, 
 
-**but please change the auth server client secret!**
-
 	$ psql -f ./resource-server/src/main/sql/init_data.sql -U osiam
-	$ psql -f ./auth-server/src/main/sql/init_data.sql -U osiam
 
 If you want to setup a test environment where you have some basic data to play with, you can create some scopes, grants, a test client and a simple user by calling
 
