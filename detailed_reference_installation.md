@@ -93,7 +93,7 @@ and unpack the sources
 
 **NOTE:** This section describes setting up the databse using PostgreSQL. If you want to use MySQL instead PostgreSQL, then check this [page](https://github.com/osiam/server/wiki/Create-and-initialize-MySQL-Database-for-OSIAM-server) 
 
-First add the user osiam and the database osiam to the PostgreSQL database.
+First add the user ong and the database ong to the PostgreSQL database.
 
 Start the database commandline:
 
@@ -101,37 +101,37 @@ Start the database commandline:
 
 and run the following commands:
 
-	postgres=# CREATE USER osiam WITH PASSWORD '<YOURPASSWORD>';
-	postgres=# CREATE DATABASE osiam;
-	postgres=# GRANT ALL PRIVILEGES ON DATABASE osiam TO osiam;
+	postgres=# CREATE USER ong WITH PASSWORD '<YOURPASSWORD>';
+	postgres=# CREATE DATABASE ong;
+	postgres=# GRANT ALL PRIVILEGES ON DATABASE ong TO ong;
 	postgres=# \q
 
 to create the user and the database, granting the user full access to the database and finally quitting the database commandline.
 
-Go to the directory where you unpacked the sources. **Note:** The following statements have to be executed as the osiam database user.
+Go to the directory where you unpacked the sources. **Note:** The following statements have to be executed as the ong database user.
 
 If you already have an old setup delete all tables by calling 
 
-	$ psql -f ./resource-server/src/main/sql/drop_all.sql -U osiam
-	$ psql -f ./auth-server/src/main/sql/drop_all.sql -U osiam
+	$ psql -f ./resource-server/src/main/sql/drop_all.sql -U ong
+	$ psql -f ./auth-server/src/main/sql/drop_all.sql -U ong
 
 Now initialize the database by calling 
 
-	$ psql -f ./resource-server/src/main/sql/init_ddl.sql -U osiam
-	$ psql -f ./auth-server/src/main/sql/init_ddl.sql -U osiam
+	$ psql -f ./resource-server/src/main/sql/init_ddl.sql -U ong
+	$ psql -f ./auth-server/src/main/sql/init_ddl.sql -U ong
 
 Next you need to insert some basic data to the database by calling, 
 
-	$ psql -f ./resource-server/src/main/sql/init_data.sql -U osiam
+	$ psql -f ./resource-server/src/main/sql/init_data.sql -U ong
 
 If you want to setup a test environment where you have some basic data to play with, you can create some scopes, grants, a test client and a simple user by calling
 
-	$ psql -f ./resource-server/src/main/sql/example_data.sql -U osiam
-	$ psql -f ./auth-server/src/main/sql/example_data.sql -U osiam
+	$ psql -f ./resource-server/src/main/sql/example_data.sql -U ong
+	$ psql -f ./auth-server/src/main/sql/example_data.sql -U ong
 
-If your Linux user is not 'osiam' you may get an an error message like
+If your Linux user is not 'ong' you may get an an error message like
 
-	psql: FATAL:  Peer authentication failed for user "osiam"
+	psql: FATAL:  Peer authentication failed for user "ong"
 
 In that case you must change the local authentication method for postgreSQL in
 
@@ -162,7 +162,7 @@ The auth-server/src/main/sql/example_data.sql script sets an default client in t
 <tr><td>Client scopes</td><td>GET POST PUT PATCH DELETE</td></tr>
 </table>
 
-The base64 encoded value for the default client's ID and secrect is ``ZXhhbXBsZS1jbGllbnQ6c2VjcmV0``
+The base64 encoded value for the default client's ID and secret is ``ZXhhbXBsZS1jbGllbnQ6c2VjcmV0``
 
 ## Configuring Scim Extension
 The previously executed init script will also add the tables to manage scim extensions.
