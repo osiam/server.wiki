@@ -1,3 +1,38 @@
+## from 1.3.x to 1.4
+
+Flyway was added to support schema upgrades for the next versions. To distinguish between the currently supported database systems you have to change the files `/etc/osiam/resource-server.properties` and `/etc/osiam/auth-server.properties` like this:
+
+**NOTE:** these steps must be taken **BEFORE** the deployment of the new web apps!
+
+In `/etc/osiam/resource-server.properties` add a line containing
+
+    org.osiam.resource-server.db.vendor=<database vendor>
+
+`<database vendor>` can be one of:
+
+* postgresql
+* mysql
+
+Repeat this process for the file `/etc/osiam/auth-server.properties`, but this time add a line containing
+
+    org.osiam.auth-server.db.vendor=<database vendor>
+
+The possible values for `<database vendor>` are the same as above. You have to restart Tomcat (or any other Servlet container you're using) after this.
+
+If you have an existing database and cannot "throw your data away" (or backup and restore it) use the following instructions to migrate your database to be ready for Flyway. Otherwise, purge all data in your database and deploy the new web apps using your favorite way of deployment.
+
+### Migrate existing database
+
+Get the Flyway command line client from http://flywaydb.org/getstarted/download.html. Download the `flyway-commandline-X.X.X.tar.gz (without JRE)` package. Unpack the archive on a server that has access to your database and change dir into the unpacked folder. Now, edit the file `conf/flyway.conf` and change the property `flyway.url` to suit your needs. You can copy the JDBC connection URL from `/etc/osiam/resource-server.properties`. Next, set `flyway.user` and `flyway.password` using the settings from `/etc/osiam/resource-server.properties` like before. Uncomment and set the property `flyway.table` to `resource_server_schema_version`. Now it's time to run the baseline process:
+
+    $ ./flyway baseline
+
+This process must now be repeated for the `auth-server`. Edit the file `conf/flyway.conf` and change the property `flyway.url`. This time, copy the JDBC connection URL from `/etc/osiam/auth-server.properties`. Next, set `flyway.user` and `flyway.password` using the settings from `/etc/osiam/auth-server.properties` like before. Uncomment and set the property `flyway.table` to `auth_server_schema_version`. After that, run the baseline process:
+
+    $ ./flyway baseline
+
+You can now deploy the new web apps using your favorite way of deployment.
+
 ## from 1.2 to 1.3
 The localization files are now named to "i18n" instead of "l10n".
 Also now they have additional descriptions in the middle of a expression.
